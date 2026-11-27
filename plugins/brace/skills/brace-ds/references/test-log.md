@@ -20,3 +20,7 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 14 | `Test 14 / Settings List` | `23:609` | `List item` rows (`56 px` height) stacked cleanly with `Show Chevron=true`. | Каталог: `List item` (`Show Chevron=true`) |
 | 15 | `Test 15 / Plan Toggle` | `23:634` | `Tabs/Toggle` (`Active=First`, `44 px`) + `Card` with renewal price. | Продуктовое правило 6 + Железное правило 4 |
 | 16 | `Test 16 / 320px Quiz Option Cards` | `23:654` | Quiz `Option Card` wrapped cleanly on `320 px` width without clipping. | Продуктовое правило 7 (`Option Card` для квиза) |
+| 17 | `Test 17 / Active Profile Tab` | `32:499` | `BottomTabBar` variant `Active=Profile` highlights Profile tab cleanly. | Каталог: `BottomTabBar` (`Active=Courses|Practice|Profile`) |
+| 18 | `Test 18 / OAuth Icons Swap` | `32:523` | `Show Icon=true` + `Icon` instance swap renders GitHub & linear Google `G` aligned. | Железное правило 10 (`Show Icon=true` + `Icon` swap) |
+| 19 | `Test 19 / Input Border & Disabled Button` | `32:541` | `Input Default` uses `border/strong` (3.86:1); `Button Disabled` uses `text/disabled` on `bg/elevated`. | Проверено в таблице контраста `tokens.md` |
+| 20 | `Test 20 / Modal Backdrop Overlay` | `32:561` | Modal backdrop bound to `bg/overlay` (`#0A0D11B8`, 72% alpha). | Железное правило 11 (`bg/overlay` для модалок) |

@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.1.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.1.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -19,6 +19,8 @@ description: "v1.1.0 — Design system skill for Brace (coding school mobile app
 7. **Используй суффиксные ключи свойств при вызове `setProperties`:** читай `componentPropertyDefinitions` (например, `Label#9:0`, `Title#9:97`) вместо голых имён для TEXT/BOOLEAN/INSTANCE_SWAP, иначе API выбросит ошибку.
 8. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках-расписаниях без Data Table задавай короткой левой колонке фиксированную ширину (`40 px`), а основной колонке `FILL`.
 9. **Используй нейтральные или вымышленные данные:** для профилей используй `student@brace.edu` и вымышленные имена вроде `Aliya Nurgalieva` — без реальных персональных данных.
+10. **Передавай иконку в `Button` через instance swap (`Show Icon=true` + `Icon`):** для отображения иконки обязательно включай `Show Icon#9:28 = true` и передавай `nodeId` иконки из `icons.md` в `Icon#9:56`, иначе иконка останется скрытой.
+11. **Используй `bg/overlay` (`#0A0D11B8`) для затемнения под модалкой:** не задавай прозрачность чёрного фона вручную.
 
 ## Продуктовые правила (из UX Research)
 
@@ -39,7 +41,7 @@ description: "v1.1.0 — Design system skill for Brace (coding school mobile app
 | Поле ввода | `Input` | `State=Default` (`Label`, `Value`) |
 | Выбор цели / ответа квиза | `Option Card` | `Selected=False` (`Title`, `Subtitle`) |
 | Шапка экрана | `TopAppBar` | `Show Back=true` (`Title`) |
-| Нижняя навигация | `BottomTabBar` | `Courses` активен |
+| Нижняя навигация | `BottomTabBar` | `Active=Courses` (`Courses|Practice|Profile`) |
 | Карточка курса / плана | `Card` | `Title`, `Subtitle`, `Meta` |
 | Блок кода | `Code Window` | `Filename`, `Code` (`Body/Code` 14/24) |
 | ИИ-подсказка | `AI Prompt Chip` | `Label` |

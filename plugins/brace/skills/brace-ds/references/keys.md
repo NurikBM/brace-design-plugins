@@ -11,7 +11,7 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `Input` | `COMPONENT_SET` | `9:132` | `9a8eed369b75156fa5eaebe4178a2ad28c5270c5` | `State` (Default/Focused/Error), `Label#9:89` (TEXT), `Value#9:93` (TEXT) |
 | `TopAppBar` | `COMPONENT` | `9:133` | `2c0af8d43766c2db433bb00f90102dfbb0bbf474` | `Title#9:97` (TEXT), `Show Back#9:98` (BOOLEAN) |
 | `Tab` | `COMPONENT_SET` | `9:146` | `3c3e7bebc0bde0255a1641ea6302d7b7cc8e56ad` | `Active` (True/False), `Label#9:99` (TEXT), `Icon#9:102` (INSTANCE_SWAP) |
-| `BottomTabBar` | `COMPONENT` | `9:147` | `c2dd36271cefe7dd66fb044467a42158727d905d` | 3 `Tab` instances (`Courses`, `Practice`, `Profile`) |
+| `BottomTabBar` | `COMPONENT_SET` | `32:80` | `c2dd36271cefe7dd66fb044467a42158727d905d` | `Active` (Courses/Practice/Profile) |
 | `Card` | `COMPONENT` | `9:163` | `18e8ad25df0bd11cd4d23d42d1e93f41b45ca268` | `Title#9:105` (TEXT), `Subtitle#9:106` (TEXT), `Meta#9:107` (TEXT) |
 | `ProgressBar` | `COMPONENT` | `9:167` | `4215528c27c64f3d67b2f55f84fe5159f244dc44` | `Label#9:108` (TEXT) |
 | `Checkbox` | `COMPONENT_SET` | `18:301` | `e3811ae8f89e468a33f55fdb33b71ae2046c01db` | `Checked` (True/False), `Label#18:0` (TEXT) |
@@ -78,3 +78,6 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `Option Card / Selected=False` | `18:314` | `9652cfbff619d13e271d1f495d3539b99fbd158f` |
 | `Tabs/Toggle / Active=First` | `23:445` | `ef85c0a224043e398ef2080908d628d813393150` |
 | `Tabs/Toggle / Active=Second` | `23:450` | `63af17333ddc9a1655c8976b1b9650af66b91950` |
+| `BottomTabBar / Active=Courses` | `9:147` | `c2dd36271cefe7dd66fb044467a42158727d905d` |
+| `BottomTabBar / Active=Practice` | `32:48` | `9157d2c79ee7893af6eaf2633d99aa2c8f1c17db` |
+| `BottomTabBar / Active=Profile` | `32:64` | `7d9689083b213c02964489afde83a7e6e8856340` |

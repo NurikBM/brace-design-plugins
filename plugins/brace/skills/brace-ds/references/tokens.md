@@ -10,7 +10,7 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz`.
 | `bg/canvas` | `VariableID:8:40` | `4124fca11892c585b5fe7099a297bcc979090456` | `#0E1116` (`obsidian/950`) |
 | `bg/surface` | `VariableID:8:41` | `cdac37893dd562150830b5dc7bf95a5a05089ac7` | `#171B24` (`obsidian/900`) |
 | `bg/elevated` | `VariableID:8:42` | `333412231cdd0638bc146ed89fd209fb7cf9e894` | `#1F2430` (`obsidian/800`) |
-| `bg/overlay` | `VariableID:18:192` | `3014cb83d1953de706b77236d765ff7d53e4db8c` | `#0E1116` (`obsidian/950`) |
+| `bg/overlay` | `VariableID:18:192` | `3014cb83d1953de706b77236d765ff7d53e4db8c` | `#0A0D11B8` (`obsidian/overlay`, 72% alpha) |
 | `text/primary` | `VariableID:8:43` | `477b028c19aeda829e71bcc895bb3809968af2f9` | `#E8ECF3` (`obsidian/50`) |
 | `text/secondary` | `VariableID:8:44` | `8d0724894d704563632289b70d7548b383348938` | `#C9D0DD` (`obsidian/200`) |
 | `text/muted` | `VariableID:8:45` | `2f8e6dccc54e2d5095a0542d66a3336c06da5a27` | `#8A93A6` (`obsidian/400`) |
@@ -49,9 +49,13 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz`.
 | `text/secondary` on `bg/surface` | `#C9D0DD` / `#171B24` | `11.12:1` | `4.5:1` | ✅ |
 | `text/muted` on `bg/canvas` | `#8A93A6` / `#0E1116` | `6.13:1` | `4.5:1` | ✅ |
 | `text/muted` on `bg/surface` | `#8A93A6` / `#171B24` | `5.58:1` | `4.5:1` | ✅ |
+| `text/muted` on `bg/elevated` | `#8A93A6` / `#1F2430` | `5.03:1` | `4.5:1` | ✅ |
 | `text/on-accent` on `accent/primary` | `#0E1116` / `#B8F34A` | `14.37:1` | `4.5:1` | ✅ |
 | `text/on-accent` on `accent/secondary` | `#0E1116` / `#A58FFF` | `7.18:1` | `4.5:1` | ✅ |
+| `text/primary` on `accent/soft` | `#E8ECF3` / `#2E3929` | `10.22:1` | `4.5:1` | ✅ |
+| `text/secondary` on `accent/soft` | `#C9D0DD` / `#2E3929` | `7.82:1` | `4.5:1` | ✅ |
 | `text/primary` on `accent/secondary-soft` | `#E8ECF3` / `#252443` | `12.55:1` | `4.5:1` | ✅ |
+| `text/primary` on `status/success-subtle` | `#E8ECF3` / `#14332A` | `11.53:1` | `4.5:1` | ✅ |
 | `text/on-status` on `status/success` | `#0E1116` / `#3DDC97` | `10.70:1` | `4.5:1` | ✅ |
 | `text/on-status` on `status/warning` | `#0E1116` / `#FFC857` | `12.29:1` | `4.5:1` | ✅ |
 | `text/on-status` on `status/error` | `#0E1116` / `#FF5D5D` | `6.28:1` | `4.5:1` | ✅ |
