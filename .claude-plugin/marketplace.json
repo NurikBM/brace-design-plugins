@@ -1,0 +1,14 @@
+{
+  "name": "brace-design-plugins",
+  "description": "Claude Code plugin marketplace for Brace design system (coding school mobile app, Figma tokens, components, and UI rules).",
+  "owner": {
+    "name": "NurikBM"
+  },
+  "plugins": [
+    {
+      "name": "brace",
+      "source": "./plugins/brace",
+      "description": "Brace mobile design system skill and Figma token/component references."
+    }
+  ]
+}
