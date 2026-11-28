@@ -1,19 +1,18 @@
-# Brace — Component Keys (Complete)
+# Brace — Component Keys (Complete, v1.2.0)
 
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
+Generated programmatically from Figma `node.key` and `componentPropertyDefinitions`.
 
-## Components & Component Sets (18)
+## Public Components & Component Sets (24)
 
 | Component | Type | Node ID | Key | Properties (with API suffix) |
 |---|---|---|---|---|
-| `Button` | `COMPONENT_SET` | `9:110` | `e6a65deef06848f4af611d68a01b9c91db423de8` | `Variant` (Primary/Secondary/Ghost), `Size` (sm/md/lg), `State` (Default/Pressed/Disabled), `Label#9:0` (TEXT), `Show Icon#9:28` (BOOLEAN), `Icon#9:56` (INSTANCE_SWAP) |
+| `Button` | `COMPONENT_SET` | `9:110` | `e6a65deef06848f4af611d68a01b9c91db423de8` | `Variant` (Primary/Secondary/Ghost), `Size` (md/lg), `State` (Default/Pressed/Disabled), `Label#9:0` (TEXT), `Show Icon#9:28` (BOOLEAN), `Icon#9:56` (INSTANCE_SWAP) |
 | `Badge` | `COMPONENT_SET` | `9:119` | `9968e3ab6e21438021e638f29f9a6205b2924b1b` | `Tone` (Accent/Success/Warning/Error), `Label#9:84` (TEXT) |
-| `Input` | `COMPONENT_SET` | `9:132` | `9a8eed369b75156fa5eaebe4178a2ad28c5270c5` | `State` (Default/Focused/Error), `Label#9:89` (TEXT), `Value#9:93` (TEXT) |
+| `Input` | `COMPONENT_SET` | `9:132` | `9a8eed369b75156fa5eaebe4178a2ad28c5270c5` | `State` (Default/Focused/Error/Disabled), `Label#9:89` (TEXT), `Value#9:93` (TEXT), `Show Trailing Icon#44:3` (BOOLEAN), `Trailing Icon#44:8` (INSTANCE_SWAP), `Show Helper#44:13` (BOOLEAN), `Helper#44:18` (TEXT) |
 | `TopAppBar` | `COMPONENT` | `9:133` | `2c0af8d43766c2db433bb00f90102dfbb0bbf474` | `Title#9:97` (TEXT), `Show Back#9:98` (BOOLEAN) |
-| `Tab` | `COMPONENT_SET` | `9:146` | `3c3e7bebc0bde0255a1641ea6302d7b7cc8e56ad` | `Active` (True/False), `Label#9:99` (TEXT), `Icon#9:102` (INSTANCE_SWAP) |
-| `BottomTabBar` | `COMPONENT_SET` | `32:80` | `c2dd36271cefe7dd66fb044467a42158727d905d` | `Active` (Courses/Practice/Profile) |
 | `Card` | `COMPONENT` | `9:163` | `18e8ad25df0bd11cd4d23d42d1e93f41b45ca268` | `Title#9:105` (TEXT), `Subtitle#9:106` (TEXT), `Meta#9:107` (TEXT) |
-| `ProgressBar` | `COMPONENT` | `9:167` | `4215528c27c64f3d67b2f55f84fe5159f244dc44` | `Label#9:108` (TEXT) |
+| `ProgressBar` | `COMPONENT` | `9:167` | `4215528c27c64f3d67b2f55f84fe5159f244dc44` | `Label#9:108` (TEXT), `Complete#44:0` (BOOLEAN) |
 | `Checkbox` | `COMPONENT_SET` | `18:301` | `e3811ae8f89e468a33f55fdb33b71ae2046c01db` | `Checked` (True/False), `Label#18:0` (TEXT) |
 | `Switch` | `COMPONENT_SET` | `18:310` | `f178bbaff4a76eb0db26011ca84b9281871136b6` | `On` (True/False), `Label#18:3` (TEXT) |
 | `Option Card` | `COMPONENT_SET` | `18:317` | `dc12b3eac047415e8b09f9895a57fd5906fb9a96` | `Selected` (True/False), `Title#18:6` (TEXT), `Subtitle#18:9` (TEXT) |
@@ -24,32 +23,31 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `Tabs/Toggle` | `COMPONENT_SET` | `23:455` | `e0e6f5113fc11b6e0fb70fa32474783c6d622219` | `Active` (First/Second), `First#23:0` (TEXT), `Second#23:3` (TEXT) |
 | `List item` | `COMPONENT` | `23:456` | `f5b6479dc9c2e58297d4a6a217d6d65e0e2449ca` | `Title#23:6` (TEXT), `Subtitle#23:7` (TEXT), `Show Chevron#23:8` (BOOLEAN) |
 | `Heatmap` | `COMPONENT` | `23:462` | `0ba6b4e85c6a2fbe45728869ea0eceb8a3d8b8a2` | — |
+| `BottomTabBar` | `COMPONENT_SET` | `32:80` | `99b5ea9fb8532b27c726c10831804fc3fcdb7df3` | `Active` (Courses/Practice/Profile) |
+| `Heading` | `COMPONENT_SET` | `45:41` | `e2bb93b9199cac4d5af71ec3834ac6140f44f2aa` | `Level` (H1/H2), `Title#45:0` (TEXT), `Show Subtitle#45:3` (BOOLEAN), `Subtitle#45:6` (TEXT) |
+| `ModalDialog` | `COMPONENT` | `45:42` | `6e06b11f0f518d5384d48c3313559094ef590f2f` | `Show Badge#45:9` (BOOLEAN), `Badge Label#45:10` (TEXT), `Title#45:11` (TEXT), `Body#45:12` (TEXT), `Primary Label#45:13` (TEXT), `Secondary Label#45:14` (TEXT), `Show Secondary#45:15` (BOOLEAN) |
+| `SkeletonBlock` | `COMPONENT_SET` | `45:63` | `2f0006fe980b0cf604318b2169a9aa0091bad24f` | `Height` (80/120) |
+| `EmptyState` | `COMPONENT` | `45:64` | `f0db594d953a0f8ecf9b141566b0729570c649cc` | `Icon#45:16` (INSTANCE_SWAP), `Title#45:17` (TEXT), `Body#45:18` (TEXT), `Show Action#45:19` (BOOLEAN) |
+| `Avatar` | `COMPONENT_SET` | `45:78` | `cbd1e88f24d5565fb7531d09ca3d164aacda6ee8` | `Size` (40/64), `Initials#45:20` (TEXT) |
+| `StatusBar` | `COMPONENT` | `45:79` | `7a22f8fc3c0c5c15c48b8c960c20422f619fd5a6` | — |
+| `HomeIndicator` | `COMPONENT` | `45:85` | `7af01032811dc8afd649a9a6f67815e3f90286d0` | — |
 
-## Button Variants (All 27)
+## Button Variants (18)
 
 | Variant | Node ID | Key |
 |---|---|---|
-| `Variant=Primary, Size=sm, State=Default` | `9:2` | `030305ef47a492c198eccbfa4ba191af0a7b31df` |
-| `Variant=Primary, Size=sm, State=Pressed` | `9:6` | `6d8e02d246d1caab24433dc5424b1e1140200a38` |
-| `Variant=Primary, Size=sm, State=Disabled` | `9:10` | `d0791d742547915c32210a4b7f76362904c2f092` |
 | `Variant=Primary, Size=md, State=Default` | `9:14` | `12a217762e4a07f2d7a27ad22d18544d20bdbdda` |
 | `Variant=Primary, Size=md, State=Pressed` | `9:18` | `f6787184083e2fa5adc54a5ab5c28744645c74d1` |
 | `Variant=Primary, Size=md, State=Disabled` | `9:22` | `9ff1feeda966d042157e49006125f0e01eac70c1` |
 | `Variant=Primary, Size=lg, State=Default` | `9:26` | `d74a30642da239466730895b7937aca19cd41c9f` |
 | `Variant=Primary, Size=lg, State=Pressed` | `9:30` | `756325f36270b31919ca45fe954e7310aab5fa4c` |
 | `Variant=Primary, Size=lg, State=Disabled` | `9:34` | `2a0ab9145d6a2532c07f2ca5e4cf2eaf44efbaa9` |
-| `Variant=Secondary, Size=sm, State=Default` | `9:38` | `847c8ec0d176f9c9a62bca38006a77cf2ca2fc24` |
-| `Variant=Secondary, Size=sm, State=Pressed` | `9:42` | `6cf7685dc2b845ca164d572fa7efab201c322fcb` |
-| `Variant=Secondary, Size=sm, State=Disabled` | `9:46` | `43c7572509bda833deb9ef9fdb053d78008a64b7` |
 | `Variant=Secondary, Size=md, State=Default` | `9:50` | `623eb9b672f2cc2a65ec9b18bc97a288ac259478` |
 | `Variant=Secondary, Size=md, State=Pressed` | `9:54` | `9d3b5ecc2b70337e4c35ed863de2cf49003482a9` |
 | `Variant=Secondary, Size=md, State=Disabled` | `9:58` | `f2d1954c74a4fede15c64c53a642fe491a460560` |
 | `Variant=Secondary, Size=lg, State=Default` | `9:62` | `fb1b7611b144ac675bd66f76efce9bdbb56404e3` |
 | `Variant=Secondary, Size=lg, State=Pressed` | `9:66` | `39bb51069dd1b0c53d005e0c612a9818cb2cad0b` |
 | `Variant=Secondary, Size=lg, State=Disabled` | `9:70` | `22e3a3d70feb66cf7919a41e9870e0b4f26c6977` |
-| `Variant=Ghost, Size=sm, State=Default` | `9:74` | `db368b59082887d88738d2629c31051ef21431ba` |
-| `Variant=Ghost, Size=sm, State=Pressed` | `9:78` | `278cb7b27704c048af36003831e2c51e7b2db47d` |
-| `Variant=Ghost, Size=sm, State=Disabled` | `9:82` | `a2e91887c7bbb0a8849f94ea43fbcf0cf425a4a0` |
 | `Variant=Ghost, Size=md, State=Default` | `9:86` | `def7c457cf8c671facf322d583b23d406139e1ff` |
 | `Variant=Ghost, Size=md, State=Pressed` | `9:90` | `058d018b3bea55559640b1b4af50918f34bd7e32` |
 | `Variant=Ghost, Size=md, State=Disabled` | `9:94` | `116e4f7d6a94710a411fc04fd66e04c55acbc2fe` |
@@ -57,7 +55,7 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `Variant=Ghost, Size=lg, State=Pressed` | `9:102` | `f05bdc5c460f73eead78c3418b8ead7d30c3fce0` |
 | `Variant=Ghost, Size=lg, State=Disabled` | `9:106` | `39c405baa59859fc729302a1b7756570e8c916c7` |
 
-## Other Component Set Variants (17)
+## Other Component Set Variants (25)
 
 | Component / Variant | Node ID | Key |
 |---|---|---|
@@ -68,8 +66,7 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `Input / State=Default` | `9:120` | `39998cddbf18026637f5b57171dcccc6ec3c4f92` |
 | `Input / State=Focused` | `9:124` | `ba1578a1cb1db4921305486bddd3f31c8863fd8b` |
 | `Input / State=Error` | `9:128` | `426ed6522c819c8186c734599fd1a9c29942eec0` |
-| `Tab / Active=True` | `9:138` | `eb12b35a6765b5ea7f70dfa6406bbb89493d739f` |
-| `Tab / Active=False` | `9:142` | `e49e8a27efea23c4db5209bb0b555ad437a90a90` |
+| `Input / State=Disabled` | `44:307` | `310b55a88c374f8a2faf48b1c85a96333cd92cd7` |
 | `Checkbox / Checked=True` | `18:293` | `0b9e60c0df809107933939d597e6b49c8909caae` |
 | `Checkbox / Checked=False` | `18:298` | `78c7121873758868607cb5f2e60af418fc268999` |
 | `Switch / On=True` | `18:302` | `ba3aa7259a6648f8c96273c0f4df917293a56f5f` |
@@ -81,3 +78,9 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 | `BottomTabBar / Active=Courses` | `9:147` | `c2dd36271cefe7dd66fb044467a42158727d905d` |
 | `BottomTabBar / Active=Practice` | `32:48` | `9157d2c79ee7893af6eaf2633d99aa2c8f1c17db` |
 | `BottomTabBar / Active=Profile` | `32:64` | `7d9689083b213c02964489afde83a7e6e8856340` |
+| `Heading / Level=H1` | `45:35` | `581413772051b567065864b3ac901aeb0396c514` |
+| `Heading / Level=H2` | `45:38` | `4a190f0c064bbbd714237dad42619f8f3111ac68` |
+| `SkeletonBlock / Height=80` | `45:57` | `f89427fe490911af23857463e06dbc0a761b034f` |
+| `SkeletonBlock / Height=120` | `45:60` | `8e066d9981ae7490c6c23630f2302a1fa176b7a0` |
+| `Avatar / Size=40` | `45:74` | `d7aa03b244a648b06cdad4bd769b98f90c3dc11b` |
+| `Avatar / Size=64` | `45:76` | `b76a95dd4b7a675ac870d6a6b4377668599afdaf` |

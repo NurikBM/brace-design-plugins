@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.1.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.2.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -10,77 +10,77 @@ description: "v1.1.1 — Design system skill for Brace (coding school mobile app
 
 ## Железные правила
 
-1. **Никаких сырых HEX и чисел:** всегда привязывай цвета, отступы и радиусы к переменным из `Theme` и `Spacing & Sizing`, потому что иначе ломается единая сетка 4 px и контраст.
+1. **Никаких сырых HEX и чисел:** всегда привязывай цвета, отступы и радиусы к переменным из `Theme` и `Spacing & Sizing`, потому что иначе ломается сетка 4 px и контраст.
 2. **Не используй `Primitives` напрямую:** бери только семантические токены `Theme`, потому что `Primitives` скрыты от публикации.
-3. **Не детачь компоненты:** собирай экраны только из инстансов и меняй контент через свойства, потому что детач рвёт обновления библиотеки.
-4. **Соблюдай тач-зону ≥ 44 px:** на мобильных экранах используй `Button` размера `md` (44 px) или `lg` (52 px), `Input` (48 px), `Checkbox`/`Switch`/`Tabs/Toggle` (44 px), `List item` (56 px) и `Tab` (48 px), чтобы пользователь не промахивался пальцем.
-5. **Всегда ставь `layoutSizingVertical = "HUG"` на `Card`, `TopAppBar`, `Code Window` и `Option Card`:** это гарантирует, что длинные заголовки и код переносятся без обрезки и наезда на ширине 320 px.
-6. **Максимум 1 Primary CTA на экран:** для второстепенных действий бери `Secondary` или `Ghost`, чтобы не размывать фокус пользователя.
-7. **Используй суффиксные ключи свойств при вызове `setProperties`:** читай `componentPropertyDefinitions` (например, `Label#9:0`, `Title#9:97`) вместо голых имён для TEXT/BOOLEAN/INSTANCE_SWAP, иначе API выбросит ошибку.
-8. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках-расписаниях без Data Table задавай короткой левой колонке фиксированную ширину (`40 px`), а основной колонке `FILL`.
-9. **Используй нейтральные или вымышленные данные:** для профилей используй `student@brace.edu` и вымышленные имена вроде `Aliya Nurgalieva` — без реальных персональных данных.
-10. **Передавай иконку в `Button` через instance swap (`Show Icon=true` + `Icon`):** для отображения иконки обязательно включай `Show Icon#9:28 = true` и передавай `nodeId` иконки из `icons.md` в `Icon#9:56`, иначе иконка останется скрытой.
-11. **Используй `bg/overlay` (`#0A0D11B8`) для затемнения под модалкой:** не задавай прозрачность чёрного фона вручную.
+3. **Не детачь компоненты и не используй `.`-компоненты / `Archive/sandbox`:** бери только публичные компоненты (запрещены `.Tab`, `.legacy/*` и всё из `Archive/sandbox`).
+4. **Соблюдай тач-зону ≥ 44 px:** используй `Button` (`md` 44 px / `lg` 52 px), `Input` (48 px), `Checkbox`/`Switch`/`Tabs/Toggle` (44 px), `List item` (56 px) и `BottomTabBar` (48 px).
+5. **Всегда ставь `StatusBar` (47 px) сверху и `HomeIndicator` (34 px) снизу на экранах `375×812`:** исключение — модальные оверлеи (`bg/overlay`); `BottomTabBar` и `HomeIndicator` не должны перекрываться.
+6. **Используй `Heading`, `ModalDialog`, `EmptyState`, `SkeletonBlock` и `Avatar` вместо сырых конструкций:** не верстай заголовки, модалки, пустые состояния, скелетоны и аватары вручную.
+7. **Всегда ставь `layoutSizingVertical = "HUG"` на `Heading`, `Card`, `TopAppBar`, `Code Window`, `Option Card`, `ModalDialog`, `EmptyState`:** длинный текст не должен обрезаться на `320 px`.
+8. **Максимум 1 Primary CTA на экран:** для второстепенных действий бери `Secondary` или `Ghost`.
+9. **Используй суффиксные ключи свойств при вызове `setProperties`:** читай `componentPropertyDefinitions` (например, `Label#9:0`, `Title#9:97`), иначе API выбросит ошибку.
+10. **Передавай иконку в `Button` и `Input` через `Show Icon=true` / `Show Trailing Icon=true` + instance swap:** иначе иконка останется скрытой.
+11. **`ProgressBar` по умолчанию `accent/primary`, `Complete=true` → `status/success`:** не привязывай к прогрессу произвольные цвета и не оставляй висящих подписей между карточками.
+12. **Для модального оверлея используй `bg/overlay` (`#0A0D11B8`):** не задавай прозрачность чёрного вручную.
+13. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках без Data Table задавай короткой левой колонке ширину `40 px`, а основной `FILL`.
+14. **Используй нейтральные или вымышленные данные:** `student@brace.edu`, `Aliya Nurgalieva` — без реальных персональных данных.
 
 ## Продуктовые правила (из UX Research)
 
-1. **Никаких upsell-кнопок на экране урока:** экран `Lesson` сфокусирован на коде и квизе, чтобы не отвлекать от обучения.
-2. **OAuth выше формы входа:** на `Login` и `Sign Up` кнопки GitHub и Google располагай над полями Email/Password для снижения трения.
-3. **Онбординг с прогрессом, «Назад» и «Пропустить»:** всегда показывай `ProgressBar`, кнопку `Back` в `TopAppBar` и `Ghost`-кнопку `Skip for now`, чтобы студент не чувствовал себя запертым.
-4. **Skeleton вместо пустого экрана загрузки:** при загрузке данных показывай плейсхолдеры `bg/surface` / `bg/elevated`, а не пустой фон.
-5. **AI Prompt Chips на экране урока:** добавляй готовые чипы подсказок (`AI Prompt Chip`), чтобы студент мог задать вопрос ИИ-ментору в один тап.
-6. **Полная стоимость продления внутри карточки тарифа:** на `Plans` / `Checkout` пиши цену продления и условия отмены прямо в `Card`, чтобы не было скрытых платежей.
-7. **В квизах используй `Option Card`, а не `Button`:** варианты ответа в тестах содержат заголовок и пояснение, поэтому для них берётся `Option Card` (`Selected=True/False`).
+1. **Никаких upsell-кнопок на экране урока:** экран `Lesson` сфокусирован на коде и квизе.
+2. **OAuth выше формы входа:** на `Login` и `Sign Up` кнопки GitHub и Google стоят над Email/Password.
+3. **Онбординг с прогрессом, «Назад» и «Пропустить»:** показывай `ProgressBar`, `Back` в `TopAppBar` и `Ghost` «Skip for now».
+4. **SkeletonBlock вместо пустого экрана загрузки:** используй `SkeletonBlock` (`Height=80|120`).
+5. **AI Prompt Chips на экране урока:** добавляй готовые чипы подсказок (`AI Prompt Chip`).
+6. **Полная стоимость продления внутри карточки тарифа:** пиши цену продления и условия отмены прямо в `Card`.
+7. **В квизах используй `Option Card`, а не `Button`:** варианты ответа содержат заголовок и пояснение.
 
 ## Каталог: что когда брать
 
 | Задача | Компонент | Вариант по умолчанию |
 |---|---|---|
-| Главная кнопка экрана | `Button` | `Variant=Primary, Size=lg, State=Default` |
+| Главная кнопка | `Button` | `Variant=Primary, Size=lg, State=Default` |
 | Второстепенное действие / OAuth | `Button` | `Variant=Secondary, Size=md, State=Default` |
-| Поле ввода | `Input` | `State=Default` (`Label`, `Value`) |
+| Заголовок экрана / секции | `Heading` | `Level=H1` (`Title`, `Show Subtitle`) |
+| Поле ввода (и пароль с `Eye`) | `Input` | `State=Default` (`Helper`, `Show Trailing Icon`) |
 | Выбор цели / ответа квиза | `Option Card` | `Selected=False` (`Title`, `Subtitle`) |
-| Шапка экрана | `TopAppBar` | `Show Back=true` (`Title`) |
+| Шапка экрана / безопасные зоны | `TopAppBar` / `StatusBar` / `HomeIndicator` | `Show Back=true` / `47 px` / `34 px` |
 | Нижняя навигация | `BottomTabBar` | `Active=Courses` (`Courses|Practice|Profile`) |
 | Карточка курса / плана | `Card` | `Title`, `Subtitle`, `Meta` |
-| Блок кода | `Code Window` | `Filename`, `Code` (`Body/Code` 14/24) |
-| ИИ-подсказка | `AI Prompt Chip` | `Label` |
-| Статус / тег | `Badge` | `Tone=Accent` (`Label`) |
-| Прогресс | `ProgressBar` | `Label` |
-| Чекбокс / переключатель | `Checkbox` / `Switch` | `Checked=False` / `On=True` |
-| Переключатель тарифов / режимов | `Tabs/Toggle` | `Active=First` (`First`, `Second`) |
-| Строка настроек / меню | `List item` | `Show Chevron=true` (`Title`, `Subtitle`) |
-| Полоса активности (стрик) | `Heatmap` | 7 дней (`heatmap/0..3`) |
+| Модалка / пустое состояние / загрузка | `ModalDialog` / `EmptyState` / `SkeletonBlock` | `Show Badge=true` / `Action / Search` / `Height=120` |
+| Аватар / стрик | `Avatar` / `Heatmap` | `Size=64` (`Initials`) / 7 дней |
+| Код / ИИ-чип | `Code Window` / `AI Prompt Chip` | `Body/Code` 14/24 / `Label` |
+| Статус / прогресс | `Badge` / `ProgressBar` | `Tone=Accent` / `Complete=false` |
+| Чекбокс / тумблер / тоггл / строка | `Checkbox` / `Switch` / `Tabs/Toggle` / `List item` | `Checked=False` / `On=True` / `First` / `Show Chevron=true` |
 | Уведомление / разделитель | `Toast` / `Divider` | `Message` / `1 px border/default` |
 
 ## Размеры
 
-- Базовый экран: **375 × 812** (обязательная проверка на **320 px**).
-- Отступы: `space/lg` (**16 px**) для экранов и карточек; `space/xl` (**24 px**) между секциями.
-- Радиусы: `radius/sm` (8 px), `radius/md` (12 px), `radius/lg` (16 px), `radius/full` (9999 px).
+- Базовый экран: **375 × 812** (проверка на **320 px**). `StatusBar` = 47 px, `HomeIndicator` = 34 px.
+- Отступы: `space/lg` (**16 px**), `space/xl` (**24 px**). Радиусы: `sm` 8, `md` 12, `lg` 16, `full` 9999.
 - Текстовые стили: `Display` (28/36), `H1` (24/32), `H2` (18/24), `H3` (16/24), `Body` (16/24), `Body/Code` (14/24), `Label` (14/20), `Caption` (12/16).
 
 ## Чего в системе нет
 
-- Таблиц данных (Data Table) — на мобильных заменяются `Card` или строками с `Auto Layout`.
-- Отдельного компонента `ModalDialog` — собирается из `bg/surface` + `radius/lg` + `Button`.
+- Таблиц данных (Data Table) — заменяются `Card` или строками `Auto Layout`.
 - Светлой темы (`Light`) и десктопных сайдбаров (`Header/App` 1440 px адаптирован в `TopAppBar` + `BottomTabBar`).
-- Локальных одиночных блоков вроде `Card/Completion` (встречается на 1 экране — не выносится в библиотеку).
+- Локальных одиночных блоков вроде `Card/Completion` (1 экран — остаётся локальным).
 
 ## Порядок работы
 
-1. Прочитай нужный справочник из таблицы ниже.
-2. Создай фрейм `375 × 812` с `Auto Layout` (Vertical) и фоном `Theme / bg/canvas`.
-3. Добавь `TopAppBar`, контейнер `Content` (`padding = space/lg`, `gap = space/lg`, `FILL`) и `BottomTabBar` для верхнеуровневых экранов.
-4. Меняй свойства инстансов через суффиксные ключи из `componentPropertyDefinitions` (см. правило 7).
-5. Проверь экран на `320 px` и убедись, что справа нет сырых HEX/чисел.
+1. Открой `screens.md` и выбери ближайший эталон.
+2. Сверь ключи в `keys.md`, `tokens.md`, `icons.md` и паттерны в `recipes.md`.
+3. Собери экран `375 × 812` со `StatusBar` + `TopAppBar` + `Content` (`FILL`) + `HomeIndicator`.
+4. Проверь на `320 px` и убедись, что нет сырых HEX/чисел.
 
 ## Справочники
 
 | Файл | Когда открывать |
 |---|---|
-| [references/keys.md](references/keys.md) | Перед вставкой любого компонента или варианта (`nodeId`, `key`, свойства `Label#...`) |
-| [references/tokens.md](references/tokens.md) | При привязке цветов `Theme`, отступов `Spacing & Sizing` и текстовых стилей |
+| [references/keys.md](references/keys.md) | Перед вставкой любого компонента (`nodeId`, `key`, свойства `Label#...`) |
+| [references/tokens.md](references/tokens.md) | При привязке цветов `Theme`, `Spacing & Sizing` и текстовых стилей |
 | [references/icons.md](references/icons.md) | Когда нужна иконка Lucide 24×24 (`nodeId` и `key`) |
-| [references/test-log.md](references/test-log.md) | Для проверки истории багов и добавленных правил |
+| [references/screens.md](references/screens.md) | Перед созданием нового экрана — выбрать эталон из `Templates` |
+| [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
+| [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |

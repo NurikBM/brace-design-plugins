@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0] - 2026-11-28
+
+### Added
+- **New components:** `Heading` (`45:41`), `ModalDialog` (`45:42`), `SkeletonBlock` (`45:63`), `EmptyState` (`45:64`), `Avatar` (`45:78`), `StatusBar` (`45:79`), `HomeIndicator` (`45:85`) + individual `Doc / ...` cards.
+- **New references:** `references/screens.md` (16 template screens) and `references/recipes.md` (verified Plugin API snippets).
+- **Regression tests:** `Test 21`–`Test 26` (`46:868`–`46:926`) on `Tests` page (`14:2`).
+- **Foundations:** full 32-token `Colors` grid, `Typography` (8 styles), and `Spacing & Radius` visual samples on `Foundations` (`8:2`).
+
+### Fixed
+- **Critical `keys.md` fix:** corrected `BottomTabBar` `COMPONENT_SET` key from `c2dd36271cefe7dd66fb044467a42158727d905d` (which was the `Active=Courses` variant key) to `99b5ea9fb8532b27c726c10831804fc3fcdb7df3`.
+- **Legacy cleanup:** prefixed `Controls/Button/Primary` (`1:33`) and `Controls/Button/Secondary` (`1:35`) in `Archive/sandbox` as `.legacy/Button/*` and renamed `Tab` (`9:146`) to `.Tab` so internal/legacy components are excluded from publishing.
+- **Component refinements:** removed 9 unused `Button Size=sm` variants; added `State=Disabled`, `Helper`, `Show Helper`, `Trailing Icon`, `Show Trailing Icon` to `Input`; added `Complete` (`status/success`) to `ProgressBar` (default `accent/primary`); bound `Switch` padding to `space/xs`; switched `Practice` tab icon to `Code / Terminal`.
+- **Templates:** added `StatusBar`/`HomeIndicator` to all `Templates`, updated `01 / Login` (Forgot password, Create account, Heading, Password Eye), `02 / Course List` (attached ProgressBar), `06 / Empty State` (`EmptyState`), `07 / Profile` (`Avatar` + `This week` label), and promoted `10 / Sign Up`–`15 / Lesson AI` from `Tests`.
+
 ## [1.1.1] - 2026-11-27
 
 ### Fixed

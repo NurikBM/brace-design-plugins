@@ -23,4 +23,14 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 17 | `Test 17 / Active Profile Tab` | `32:499` | `BottomTabBar` variant `Active=Profile` highlights Profile tab cleanly. | Каталог: `BottomTabBar` (`Active=Courses|Practice|Profile`) |
 | 18 | `Test 18 / OAuth Icons Swap` | `32:523` | `Show Icon=true` + `Icon` instance swap renders GitHub & linear Google `G` aligned. | Железное правило 10 (`Show Icon=true` + `Icon` swap) |
 | 19 | `Test 19 / Input Border & Disabled Button` | `32:541` | `Input Default` uses `border/strong` (3.86:1); `Button Disabled` uses `text/disabled` on `bg/elevated`. | Проверено в таблице контраста `tokens.md` |
-| 20 | `Test 20 / Modal Backdrop Overlay` | `32:561` | Modal backdrop bound to `bg/overlay` (`#0A0D11B8`, 72% alpha). | Железное правило 11 (`bg/overlay` для модалок) |
+| 20 | `Test 20 / Modal Backdrop Overlay` | `32:561` | Modal backdrop bound to `bg/overlay` (`#0A0D11B8`, 72% alpha) + `ModalDialog` instance. | Железное правило 12 (`bg/overlay`) и 6 (`ModalDialog`) |
+| 21 | `Test 21 / Heading Levels` | `46:868` | `Heading` `Level=H1|H2` with `Show Subtitle` hugs vertically cleanly. | Железное правило 6 (`Heading`) и 7 (`HUG`) |
+| 22 | `Test 22 / Avatar Sizes` | `46:876` | `Avatar` `Size=40|64` renders initials on `accent/secondary-soft`. | Железное правило 6 (`Avatar`) |
+| 23 | `Test 23 / StatusBar & HomeIndicator` | `46:882` | `StatusBar` (47 px) and `HomeIndicator` (34 px) frame safe areas cleanly. | Железное правило 5 (`StatusBar` / `HomeIndicator`) |
+| 24 | `Test 24 / Input Helper & Disabled` | `46:897` | `Input` `Error` shows `status/error` helper; `Disabled` uses `text/disabled`. | Железное правило 10 (`Input` Helper/Trailing) |
+| 25 | `Test 25 / ProgressBar Complete` | `46:914` | `ProgressBar` switches from `accent/primary` to `status/success` on `Complete=true`. | Железное правило 11 (`ProgressBar` `Complete`) |
+| 26 | `Test 26 / 320px StatusBar` | `46:926` | `StatusBar` and `HomeIndicator` adapt to `320 px` without clipping. | Железное правило 5 и проверка `320 px` |
+
+## Key Verification (B2)
+
+- Automated `use_figma` + PowerShell audit of `references/keys.md` and `references/icons.md`: **67 / 67 keys matched Figma `node.key` (100%)**.
