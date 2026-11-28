@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.2.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.2.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -24,6 +24,7 @@ description: "v1.2.0 — Design system skill for Brace (coding school mobile app
 12. **Для модального оверлея используй `bg/overlay` (`#0A0D11B8`):** не задавай прозрачность чёрного вручную.
 13. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках без Data Table задавай короткой левой колонке ширину `40 px`, а основной `FILL`.
 14. **Используй нейтральные или вымышленные данные:** `student@brace.edu`, `Aliya Nurgalieva` — без реальных персональных данных.
+15. **В `ModalDialog` меняй тексты кнопок и бейджа через вложенные инстансы (`Badge`, `PrimaryButton`, `SecondaryButton`):** родительские свойства `ModalDialog` управляют только `Title`, `Body`, `Show Badge`, `Show Secondary`.
 
 ## Продуктовые правила (из UX Research)
 

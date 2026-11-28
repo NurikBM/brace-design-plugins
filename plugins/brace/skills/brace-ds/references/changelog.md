@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-11-28
+
+### Fixed
+- Removed 3 unreferenced properties (`Badge Label`, `Primary Label`, `Secondary Label`) from `ModalDialog` (`45:42`) so all 24 public components publish cleanly (`CURRENT`), and synced `references/keys.md`.
+- Verified **69 / 69** live library imports in empty sandbox file `Brace Test Sandbox` (`ONxeQLa5r1EXiN5gSDHU6g`) with 0 errors.
+- Ran 10 blind screen tests + `320 px` check in `ONxeQLa5r1EXiN5gSDHU6g` (9/10 zero-edit pass); added Rule 15 to `SKILL.md` for overriding nested `ModalDialog` instances.
+
 ## [1.2.0] - 2026-11-28
 
 ### Added

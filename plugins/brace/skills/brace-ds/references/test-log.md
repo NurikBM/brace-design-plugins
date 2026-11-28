@@ -31,6 +31,23 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 25 | `Test 25 / ProgressBar Complete` | `46:914` | `ProgressBar` switches from `accent/primary` to `status/success` on `Complete=true`. | Железное правило 11 (`ProgressBar` `Complete`) |
 | 26 | `Test 26 / 320px StatusBar` | `46:926` | `StatusBar` and `HomeIndicator` adapt to `320 px` without clipping. | Железное правило 5 и проверка `320 px` |
 
-## Key Verification (B2)
+## Key Verification & Publish Audit (B2, D2)
 
-- Automated `use_figma` + PowerShell audit of `references/keys.md` and `references/icons.md`: **67 / 67 keys matched Figma `node.key` (100%)**.
+- Automated `use_figma` + PowerShell audit of `references/keys.md` and `references/icons.md`: **85 / 85 keys matched Figma `node.key` (100%)**.
+- Live network import in empty sandbox `ONxeQLa5r1EXiN5gSDHU6g`: **69 / 69 imported without errors** (13 components, 11 sets, 11 variants, 18 icons, 8 variables, 8 text styles).
+
+## Blind Tests in Sandbox (`ONxeQLa5r1EXiN5gSDHU6g`, Stage E)
+
+| # | Screen | Node ID | Errors found | Rule added |
+|---|---|---|---|---|
+| 1 | `01 / Forgot Password` | `2:273` | None | — |
+| 2 | `02 / Course Details` | `2:305` | None | — |
+| 3 | `03 / Lesson Complete` | `2:347` | None | — |
+| 4 | `04 / Notifications` | `2:377` | None | — |
+| 5 | `05 / Billing History` | `2:432` | None | — |
+| 6 | `06 / Edit Profile` | `2:466` | None | — |
+| 7 | `07 / Offline State` | `2:506` | None | — |
+| 8 | `08 / Empty Search` | `2:537` | None | — |
+| 9 | `09 / Quiz Wrong Answer` | `2:593` | None | — |
+| 10 | `10 / Delete Account Modal` | `2:629` | Nested `Badge`/`PrimaryButton`/`SecondaryButton` kept default text | Rule 15: override nested instances inside `ModalDialog` |
+| 11 | `11 / Course Catalog (F3)` | `—` | Post-install verification screen | — |

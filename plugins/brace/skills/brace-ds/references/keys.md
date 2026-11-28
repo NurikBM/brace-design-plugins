@@ -25,7 +25,7 @@ Generated programmatically from Figma `node.key` and `componentPropertyDefinitio
 | `Heatmap` | `COMPONENT` | `23:462` | `0ba6b4e85c6a2fbe45728869ea0eceb8a3d8b8a2` | — |
 | `BottomTabBar` | `COMPONENT_SET` | `32:80` | `99b5ea9fb8532b27c726c10831804fc3fcdb7df3` | `Active` (Courses/Practice/Profile) |
 | `Heading` | `COMPONENT_SET` | `45:41` | `e2bb93b9199cac4d5af71ec3834ac6140f44f2aa` | `Level` (H1/H2), `Title#45:0` (TEXT), `Show Subtitle#45:3` (BOOLEAN), `Subtitle#45:6` (TEXT) |
-| `ModalDialog` | `COMPONENT` | `45:42` | `6e06b11f0f518d5384d48c3313559094ef590f2f` | `Show Badge#45:9` (BOOLEAN), `Badge Label#45:10` (TEXT), `Title#45:11` (TEXT), `Body#45:12` (TEXT), `Primary Label#45:13` (TEXT), `Secondary Label#45:14` (TEXT), `Show Secondary#45:15` (BOOLEAN) |
+| `ModalDialog` | `COMPONENT` | `45:42` | `6e06b11f0f518d5384d48c3313559094ef590f2f` | `Show Badge#45:9` (BOOLEAN), `Title#45:11` (TEXT), `Body#45:12` (TEXT), `Show Secondary#45:15` (BOOLEAN) |
 | `SkeletonBlock` | `COMPONENT_SET` | `45:63` | `2f0006fe980b0cf604318b2169a9aa0091bad24f` | `Height` (80/120) |
 | `EmptyState` | `COMPONENT` | `45:64` | `f0db594d953a0f8ecf9b141566b0729570c649cc` | `Icon#45:16` (INSTANCE_SWAP), `Title#45:17` (TEXT), `Body#45:18` (TEXT), `Show Action#45:19` (BOOLEAN) |
 | `Avatar` | `COMPONENT_SET` | `45:78` | `cbd1e88f24d5565fb7531d09ca3d164aacda6ee8` | `Size` (40/64), `Initials#45:20` (TEXT) |
