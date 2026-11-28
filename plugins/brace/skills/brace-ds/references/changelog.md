@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.2] - 2026-11-28
+
+### Fixed
+- Exposed nested instances (`Badge`, `PrimaryButton`, `SecondaryButton` on `ModalDialog` `45:42`; `ActionButton` on `EmptyState` `45:64`) via `isExposedInstance = true` and updated `Doc / ModalDialog` and `Doc / EmptyState`.
+- Removed duplicate `"75% complete"` from `02 / Course List` (`11:32`) first card `Meta`; aligned `"This week"` and `Heatmap` inside `WeeklyActivity` on `07 / Profile` (`11:180`).
+- Deleted unused `height/button-sm` (`VariableID:8:65`) and `size/button-sm` (`VariableID:8:34`); updated `tokens.md` and `keys.md`.
+- Rewrote `references/recipes.md` with self-contained screen skeleton and verified `exposedInstances`, `Input` Helper/Trailing, and `Heading`/`ProgressBar` snippets in `ONxeQLa5r1EXiN5gSDHU6g`.
+- Added Rule 16 (never build from raw frames or detach when component/variant is missing) and updated Rule 15 in `SKILL.md`; added `Test 27` (`58:797`), `Test 28` (`58:812`), and node ID `4:284` to `test-log.md`.
+
 ## [1.2.1] - 2026-11-28
 
 ### Fixed

@@ -30,6 +30,8 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 24 | `Test 24 / Input Helper & Disabled` | `46:897` | `Input` `Error` shows `status/error` helper; `Disabled` uses `text/disabled`. | Железное правило 10 (`Input` Helper/Trailing) |
 | 25 | `Test 25 / ProgressBar Complete` | `46:914` | `ProgressBar` switches from `accent/primary` to `status/success` on `Complete=true`. | Железное правило 11 (`ProgressBar` `Complete`) |
 | 26 | `Test 26 / 320px StatusBar` | `46:926` | `StatusBar` and `HomeIndicator` adapt to `320 px` without clipping. | Железное правило 5 и проверка `320 px` |
+| 27 | `Test 27 / ModalDialog Exposed Props` | `58:797` | `ModalDialog` nested `Badge`, `PrimaryButton`, `SecondaryButton` overridden via `exposedInstances`. | Железное правило 15 (`exposedInstances`) |
+| 28 | `Test 28 / EmptyState Exposed 320px` | `58:812` | `EmptyState` `ActionButton` overridden via `exposedInstances`; wraps cleanly at `320 px`. | Железное правило 15 (`exposedInstances`) |
 
 ## Key Verification & Publish Audit (B2, D2)
 
@@ -50,4 +52,4 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 8 | `08 / Empty Search` | `2:537` | None | — |
 | 9 | `09 / Quiz Wrong Answer` | `2:593` | None | — |
 | 10 | `10 / Delete Account Modal` | `2:629` | Nested `Badge`/`PrimaryButton`/`SecondaryButton` kept default text | Rule 15: override nested instances inside `ModalDialog` |
-| 11 | `11 / Course Catalog (F3)` | `—` | Post-install verification screen | — |
+| 11 | `11 / Course Catalog (F3)` | `4:284` | Post-install verification screen | — |

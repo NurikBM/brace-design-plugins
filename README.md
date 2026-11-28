@@ -21,6 +21,6 @@ Add the marketplace and install the plugin in Claude Code:
 ## Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`name`: `brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.2.1`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.2.2`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — main design system skill
 - `plugins/brace/skills/brace-ds/references/` — Figma keys, tokens, icons, screens, recipes, test log, and changelog

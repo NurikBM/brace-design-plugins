@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.2.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.2.2 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -24,7 +24,8 @@ description: "v1.2.1 — Design system skill for Brace (coding school mobile app
 12. **Для модального оверлея используй `bg/overlay` (`#0A0D11B8`):** не задавай прозрачность чёрного вручную.
 13. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках без Data Table задавай короткой левой колонке ширину `40 px`, а основной `FILL`.
 14. **Используй нейтральные или вымышленные данные:** `student@brace.edu`, `Aliya Nurgalieva` — без реальных персональных данных.
-15. **В `ModalDialog` меняй тексты кнопок и бейджа через вложенные инстансы (`Badge`, `PrimaryButton`, `SecondaryButton`):** родительские свойства `ModalDialog` управляют только `Title`, `Body`, `Show Badge`, `Show Secondary`.
+15. **В `ModalDialog` и `EmptyState` меняй тексты кнопок и бейджа через `exposedInstances` (`Badge`, `PrimaryButton`, `SecondaryButton`, `ActionButton`):** Figma не позволяет пробросить текст вложенного инстанса напрямую в родительское `TEXT`-свойство, поэтому они открыты как `exposedInstances`.
+16. **Если нужного компонента, варианта или свойства нет, не собирай его из фреймов и не детачь:** скажи, чего не хватает, и предложи ближайший существующий компонент, потому что иначе макет расходится с библиотекой.
 
 ## Продуктовые правила (из UX Research)
 
@@ -48,7 +49,7 @@ description: "v1.2.1 — Design system skill for Brace (coding school mobile app
 | Шапка экрана / безопасные зоны | `TopAppBar` / `StatusBar` / `HomeIndicator` | `Show Back=true` / `47 px` / `34 px` |
 | Нижняя навигация | `BottomTabBar` | `Active=Courses` (`Courses|Practice|Profile`) |
 | Карточка курса / плана | `Card` | `Title`, `Subtitle`, `Meta` |
-| Модалка / пустое состояние / загрузка | `ModalDialog` / `EmptyState` / `SkeletonBlock` | `Show Badge=true` / `Action / Search` / `Height=120` |
+| Модалка / пустое состояние / загрузка | `ModalDialog` / `EmptyState` / `SkeletonBlock` | `Show Badge=true` / `Action / Search` (+ `ActionButton`) / `Height=120` |
 | Аватар / стрик | `Avatar` / `Heatmap` | `Size=64` (`Initials`) / 7 дней |
 | Код / ИИ-чип | `Code Window` / `AI Prompt Chip` | `Body/Code` 14/24 / `Label` |
 | Статус / прогресс | `Badge` / `ProgressBar` | `Tone=Accent` / `Complete=false` |

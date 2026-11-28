@@ -81,7 +81,6 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz`.
 | `radius/md` | `VariableID:8:62` | `4455bb13011a9fcd110c9e23039be3555be0b00f` | `12` |
 | `radius/lg` | `VariableID:8:63` | `77bbfb08fa5e76ad844eb0948cbac2f6aff72487` | `16` |
 | `radius/full` | `VariableID:8:64` | `6dd08f48b6cffe8fbee225d6becbbd177c420c85` | `9999` |
-| `height/button-sm` | `VariableID:8:65` | `7804fbb74b2a8155111cf112e7e1db7e8740e59a` | `36` |
 | `height/button-md` | `VariableID:8:66` | `db3fbebbdeae5bb799f1ec727b987f7e9d838405` | `44` |
 | `height/button-lg` | `VariableID:8:67` | `d777e82437b832fa543105954ed97a8ec13b6986` | `52` |
 | `height/input` | `VariableID:8:68` | `5f503e5576a9b320b9b2235ae5d8705b599411f1` | `48` |
