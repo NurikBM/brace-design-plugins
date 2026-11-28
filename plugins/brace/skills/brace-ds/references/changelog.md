@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0] - 2026-11-28
+
+### Added
+- `references/flows.md`: draft prototype navigation map across all 16 templates (marked planned, unverified).
+- Antigravity installation section in `README.md` (`.agents/skills/brace-ds/`, `~/.gemini/config/skills/brace-ds/`, `agy plugin install`), plus reserved tokens list and note that Claude Code CLI was not tested by the author.
+- New 6-screen blind run in `Brace v1.3.0 Blind Run` (`jzINbRSxiH3oHDsoNyicWd`) with zero audit defects.
+
+### Fixed
+- Wrapped `Card` + `ProgressBar` in `CourseGroup` (`space/xs`) on `02 / Course List` (`11:32`) and verified `02 / Course Catalog` (`1:332` in `zEKTDW52GxOIzrHZxxJyTO`).
+- Stretched `Heatmap` (`23:462`) with `SPACE_BETWEEN` across full `WeeklyActivity` width on `07 / Profile` (`11:180`).
+- Fixed nested instance labels on `10 / Delete Account Modal` (`2:629` -> `2:631`) and `EmptyState` (`2:506`, `2:537`) in `ONxeQLa5r1EXiN5gSDHU6g`; updated Rule 15 (`SKILL.md`) and `recipes.md` to use `findAll` + `await getMainComponentAsync()` instead of sync `mainComponent`.
+- Made all 9 snippets in `references/recipes.md` fully self-contained and executed them in `ONxeQLa5r1EXiN5gSDHU6g`.
+
 ## [1.2.3] - 2026-11-28
 
 ### Added

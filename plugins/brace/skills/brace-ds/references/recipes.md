@@ -1,4 +1,6 @@
-# Brace — Figma Plugin API Recipes (Verified in `ONxeQLa5r1EXiN5gSDHU6g`)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.3.0)
+
+Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
 ## 1. Import Component or Variant by Key
 
@@ -13,7 +15,10 @@ const primaryLg = await figma.importComponentByKeyAsync("d74a30642da239466730895
 ```js
 const bgCanvas = await figma.variables.importVariableByKeyAsync("4124fca11892c585b5fe7099a297bcc979090456");
 const spaceLg = await figma.variables.importVariableByKeyAsync("39ddb1a75c7bb6e5ddac55c141cdc59ee9fc93d6");
-function bp(vr) { return figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0.5, g: 0.5, b: 0.5 } }, "color", vr); }
+const frame = figma.createFrame();
+frame.layoutMode = "VERTICAL";
+frame.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgCanvas)];
+frame.setBoundVariable("paddingLeft", spaceLg);
 ```
 
 ## 3. Apply Text Style by Key
@@ -21,14 +26,16 @@ function bp(vr) { return figma.variables.setBoundVariableForPaint({ type: "SOLID
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
 const bodyStyle = await figma.importStyleByKeyAsync("201404de57c40ef2c9c64dc8f5a2936ff05eede2");
-await textNode.setTextStyleIdAsync(bodyStyle.id);
+const txt = figma.createText();
+await txt.setTextStyleIdAsync(bodyStyle.id);
+txt.characters = "Hello Brace";
 ```
 
-## 4. Safe `setProperties` Helper
+## 4. Async `setProps` Helper (`await getMainComponentAsync()`)
 
 ```js
-function setProps(inst, map) {
-  const mc = inst.mainComponent;
+async function setProps(inst, map) {
+  const mc = await inst.getMainComponentAsync();
   const owner = mc.parent && mc.parent.type === "COMPONENT_SET" ? mc.parent : mc;
   const defs = owner.componentPropertyDefinitions;
   const resolved = {};
@@ -40,7 +47,7 @@ function setProps(inst, map) {
 }
 ```
 
-## 5. Self-Contained Mobile Screen Skeleton (375×812 + StatusBar + HomeIndicator)
+## 5. Self-Contained Mobile Screen Skeleton (`375×812` + `StatusBar` + `HomeIndicator`)
 
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
@@ -68,53 +75,96 @@ scr.appendChild(content); content.layoutSizingHorizontal = "FILL"; content.layou
 const hi = hiComp.createInstance(); scr.appendChild(hi); hi.layoutSizingHorizontal = "FILL";
 ```
 
-## 6. ModalDialog & EmptyState via `exposedInstances`
+## 6. `ModalDialog` & `EmptyState` Nested Overrides (Self-Contained)
 
 ```js
-const md = modalComp.createInstance();
-setProps(md, { Title: "Delete account?", Body: "This cannot be undone.", "Show Badge": true, "Show Secondary": true });
-for (const sub of md.exposedInstances) {
-  if (sub.name === "Badge") setProps(sub, { Label: "Danger zone" });
-  if (sub.name === "PrimaryButton") setProps(sub, { Label: "Cancel" });
-  if (sub.name === "SecondaryButton") setProps(sub, { Label: "Delete" });
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+await figma.loadFontAsync({ family: "Inter", style: "Semi Bold" });
+async function setProps(inst, map) {
+  const mc = await inst.getMainComponentAsync();
+  const owner = mc.parent && mc.parent.type === "COMPONENT_SET" ? mc.parent : mc;
+  const defs = owner.componentPropertyDefinitions;
+  const resolved = {};
+  for (const [k, v] of Object.entries(map)) {
+    const fk = Object.keys(defs).find(x => x === k || x.startsWith(k + "#"));
+    if (fk) resolved[fk] = v;
+  }
+  inst.setProperties(resolved);
 }
 
-const es = emptyComp.createInstance();
-setProps(es, { Title: "No offline modules", Body: "Download lessons over Wi-Fi." });
-for (const sub of es.exposedInstances) {
-  if (sub.name === "ActionButton") setProps(sub, { Label: "Explore Catalog" });
+const modalComp = await figma.importComponentByKeyAsync("6e06b11f0f518d5384d48c3313559094ef590f2f");
+const md = modalComp.createInstance();
+await setProps(md, { Title: "Delete account?", Body: "This cannot be undone.", "Show Badge": true, "Show Secondary": true });
+for (const sub of md.findAll(n => n.type === "INSTANCE")) {
+  if (sub.name === "Badge") await setProps(sub, { Label: "Danger zone" });
+  if (sub.name === "PrimaryButton") await setProps(sub, { Label: "Cancel" });
+  if (sub.name === "SecondaryButton") await setProps(sub, { Label: "Delete" });
 }
+
+const emptyComp = await figma.importComponentByKeyAsync("f0db594d953a0f8ecf9b141566b0729570c649cc");
+const es = emptyComp.createInstance();
+await setProps(es, { Title: "No offline modules", Body: "Download lessons over Wi-Fi." });
+const act = es.findOne(n => n.type === "INSTANCE" && n.name === "ActionButton");
+if (act) await setProps(act, { Label: "Explore Catalog" });
 ```
 
-## 7. Input with Helper & Trailing Icon
+## 7. `Input` with `Helper` & `Trailing Icon` (Self-Contained)
 
 ```js
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+await figma.loadFontAsync({ family: "Inter", style: "Semi Bold" });
+async function setProps(inst, map) {
+  const mc = await inst.getMainComponentAsync();
+  const owner = mc.parent && mc.parent.type === "COMPONENT_SET" ? mc.parent : mc;
+  const defs = owner.componentPropertyDefinitions;
+  const resolved = {};
+  for (const [k, v] of Object.entries(map)) {
+    const fk = Object.keys(defs).find(x => x === k || x.startsWith(k + "#"));
+    if (fk) resolved[fk] = v;
+  }
+  inst.setProperties(resolved);
+}
 const iconEye = await figma.importComponentByKeyAsync("3fb7a2ddaf8fe707611ce456a3608b3f9d0f7508");
 const inpErr = await figma.importComponentByKeyAsync("426ed6522c819c8186c734599fd1a9c29942eec0");
 const inp = inpErr.createInstance();
-setProps(inp, { Label: "Password", Value: "123", "Show Helper": true, Helper: "Min 8 chars", "Show Trailing Icon": true, "Trailing Icon": iconEye.id });
-content.appendChild(inp); inp.layoutSizingHorizontal = "FILL";
+await setProps(inp, { Label: "Password", Value: "123", "Show Helper": true, Helper: "Min 8 chars", "Show Trailing Icon": true, "Trailing Icon": iconEye.id });
 ```
 
-## 8. Heading Level & ProgressBar Complete
+## 8. `Heading` Level & `ProgressBar` Complete (Self-Contained)
 
 ```js
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+await figma.loadFontAsync({ family: "Inter", style: "Semi Bold" });
+async function setProps(inst, map) {
+  const mc = await inst.getMainComponentAsync();
+  const owner = mc.parent && mc.parent.type === "COMPONENT_SET" ? mc.parent : mc;
+  const defs = owner.componentPropertyDefinitions;
+  const resolved = {};
+  for (const [k, v] of Object.entries(map)) {
+    const fk = Object.keys(defs).find(x => x === k || x.startsWith(k + "#"));
+    if (fk) resolved[fk] = v;
+  }
+  inst.setProperties(resolved);
+}
 const h2Comp = await figma.importComponentByKeyAsync("4a190f0c064bbbd714237dad42619f8f3111ac68");
 const progComp = await figma.importComponentByKeyAsync("4215528c27c64f3d67b2f55f84fe5159f244dc44");
-const h2 = h2Comp.createInstance(); setProps(h2, { Title: "Section", "Show Subtitle": false });
-const prog = progComp.createInstance(); setProps(prog, { Label: "100% Complete", Complete: true });
+const h2 = h2Comp.createInstance(); await setProps(h2, { Title: "Section", "Show Subtitle": false });
+const prog = progComp.createInstance(); await setProps(prog, { Label: "100% Complete", Complete: true });
 ```
 
-## 9. CourseGroup (`Card` + `ProgressBar`) & `ProfileHeader`
+## 9. `CourseGroup` (`Card` + `ProgressBar` with `space/xs`, Self-Contained)
 
 ```js
-// Group Card + ProgressBar with space/xs so progress visually belongs to its card
 const spaceXs = await figma.variables.importVariableByKeyAsync("6d3ac8d7860356ffb20f22534b9ac9a02bd2f556");
+const cardComp = await figma.importComponentByKeyAsync("18e8ad25df0bd11cd4d23d42d1e93f41b45ca268");
+const progComp = await figma.importComponentByKeyAsync("4215528c27c64f3d67b2f55f84fe5159f244dc44");
+
 const grp = figma.createFrame();
 grp.name = "CourseGroup"; grp.layoutMode = "VERTICAL";
 grp.primaryAxisSizingMode = "AUTO"; grp.counterAxisSizingMode = "FIXED";
 grp.setBoundVariable("itemSpacing", spaceXs); grp.fills = [];
-content.appendChild(grp); grp.layoutSizingHorizontal = "FILL";
+const cardInst = cardComp.createInstance();
+const progInst = progComp.createInstance();
 grp.appendChild(cardInst); cardInst.layoutSizingHorizontal = "FILL"; cardInst.layoutSizingVertical = "HUG";
 grp.appendChild(progInst); progInst.layoutSizingHorizontal = "FILL";
 ```

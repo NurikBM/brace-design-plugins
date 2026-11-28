@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.2.3 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.3.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -18,13 +18,13 @@ description: "v1.2.3 — Design system skill for Brace (coding school mobile app
 6. **Используй `Heading`, `ModalDialog`, `EmptyState`, `SkeletonBlock` и `Avatar` вместо сырых конструкций:** не верстай заголовки, модалки, пустые состояния, скелетоны и аватары вручную.
 7. **Всегда ставь `layoutSizingVertical = "HUG"` на `Heading`, `Card`, `TopAppBar`, `Code Window`, `Option Card`, `ModalDialog`, `EmptyState`:** длинный текст не должен обрезаться на `320 px`.
 8. **Максимум 1 Primary CTA на экран:** для второстепенных действий бери `Secondary` или `Ghost`.
-9. **Используй суффиксные ключи свойств при вызове `setProperties`:** читай `componentPropertyDefinitions` (например, `Label#9:0`, `Title#9:97`), иначе API выбросит ошибку.
+9. **Используй суффиксные ключи свойств и `await inst.getMainComponentAsync()` при вызове `setProperties`:** читай `componentPropertyDefinitions` через асинхронный `getMainComponentAsync()`, иначе API выбросит ошибку.
 10. **Передавай иконку в `Button` и `Input` через `Show Icon=true` / `Show Trailing Icon=true` + instance swap:** иначе иконка останется скрытой.
 11. **`ProgressBar` по умолчанию `accent/primary`, `Complete=true` → `status/success`:** не привязывай к прогрессу произвольные цвета и не оставляй висящих подписей между карточками.
 12. **Для модального оверлея используй `bg/overlay` (`#0A0D11B8`):** не задавай прозрачность чёрного вручную.
 13. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках без Data Table задавай короткой левой колонке ширину `40 px`, а основной `FILL`.
 14. **Используй нейтральные или вымышленные данные:** `student@brace.edu`, `Aliya Nurgalieva` — без реальных персональных данных.
-15. **В `ModalDialog` и `EmptyState` меняй тексты кнопок и бейджа через `exposedInstances` (`Badge`, `PrimaryButton`, `SecondaryButton`, `ActionButton`):** Figma не позволяет пробросить текст вложенного инстанса напрямую в родительское `TEXT`-свойство, поэтому они открыты как `exposedInstances`.
+15. **В `ModalDialog` и `EmptyState` меняй тексты кнопок и бейджа через вложенные инстансы (`findAll(n => n.type === "INSTANCE")` + `await getMainComponentAsync()`):** обращайся по имени слоя (`Badge`, `PrimaryButton`, `SecondaryButton`, `ActionButton`), так как `exposedInstances` может быть пустым на старых инстансах.
 16. **Если нужного компонента, варианта или свойства нет, не собирай его из фреймов и не детачь:** скажи, чего не хватает, и предложи ближайший существующий компонент, потому что иначе макет расходится с библиотекой.
 17. **В `Profile` группируй `Avatar (64)` + `Card` в `ProfileHeader` (`HORIZONTAL`, `space/md`), а `Heatmap` с подписью `This week` оборачивай в `WeeklyActivity` (`bg/surface`):** так профиль остаётся выровненным по ширине контента.
 18. **Группируй `Card` и связанный `ProgressBar` в вертикальный контейнер с `space/xs`:** иначе при общем отступе `space/md` прогресс-бар визуально «висит» между двумя карточками.
@@ -86,5 +86,6 @@ description: "v1.2.3 — Design system skill for Brace (coding school mobile app
 | [references/icons.md](references/icons.md) | Когда нужна иконка Lucide 24×24 (`nodeId` и `key`) |
 | [references/screens.md](references/screens.md) | Перед созданием нового экрана — выбрать эталон из `Templates` |
 | [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
+| [references/flows.md](references/flows.md) | Черновик карты переходов и прототипирования (запланировано) |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |

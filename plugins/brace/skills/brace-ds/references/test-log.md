@@ -59,3 +59,9 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - Built 5 core screens (`01 / Login` `1:274`, `02 / Course Catalog` `1:332`, `03 / Lesson` `1:392`, `04 / Quiz` `1:429`, `05 / Profile` `1:463`) using only installed `brace-ds` plugin keys.
 - Finding: `ProgressBar` under `Card` looked equidistant between two cards with `space/md`; grouped into `CourseGroup` (`space/xs`) -> added Rule 18 (`SKILL.md`) & Recipe 9 (`recipes.md`).
 - Finding: `ProfileHeader` and `WeeklyActivity` layout patterns formalized -> added Rule 17 (`SKILL.md`).
+
+## v1.3.0 Honest Correction & Verification (`2:629`, `recipes.md`, `jzINbRSxiH3oHDsoNyicWd`)
+
+- **Honest correction on `10 / Delete Account Modal` (`2:629` in `ONxeQLa5r1EXiN5gSDHU6g`):** Earlier claim of updating nested labels on `2:632` was inaccurate because the actual `ModalDialog` instance ID was `2:631`, and because `2:629` was created before `isExposedInstance = true`, `md.exposedInstances` returned `[]`. Fixed in v1.3.0 using `findAll(n => n.type === "INSTANCE")` + `await inst.getMainComponentAsync()`, updated `Badge` (`Permanent action`), `PrimaryButton` (`Cancel`), `SecondaryButton` (`Delete Account`), and verified via `get_screenshot` (`2:629`). Also updated `EmptyState` `ActionButton` in `2:506` (`Retry Sync`) and `2:537` (`Clear Search`).
+- **Recipes verification:** All 9 self-contained snippets in `references/recipes.md` executed cleanly in `ONxeQLa5r1EXiN5gSDHU6g` (`all9RecipesPassed: true`).
+- **New 6-screen blind run (`Brace v1.3.0 Blind Run`, `jzINbRSxiH3oHDsoNyicWd`):** `01 / Sign Up` (`1:273`), `02 / Settings` (`1:323`), `03 / Checkout` (`1:355`), `04 / Onboarding` (`1:387`), `05 / Empty State` (`1:425`), `06 / Exit Modal` (`1:477`). Audit: `rawFills: 0`, `unstyledTexts: 0`, `defaultNames: 0`, `unboundPadding: 0`.
