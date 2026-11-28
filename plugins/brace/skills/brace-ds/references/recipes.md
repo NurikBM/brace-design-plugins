@@ -104,3 +104,17 @@ const progComp = await figma.importComponentByKeyAsync("4215528c27c64f3d67b2f55f
 const h2 = h2Comp.createInstance(); setProps(h2, { Title: "Section", "Show Subtitle": false });
 const prog = progComp.createInstance(); setProps(prog, { Label: "100% Complete", Complete: true });
 ```
+
+## 9. CourseGroup (`Card` + `ProgressBar`) & `ProfileHeader`
+
+```js
+// Group Card + ProgressBar with space/xs so progress visually belongs to its card
+const spaceXs = await figma.variables.importVariableByKeyAsync("6d3ac8d7860356ffb20f22534b9ac9a02bd2f556");
+const grp = figma.createFrame();
+grp.name = "CourseGroup"; grp.layoutMode = "VERTICAL";
+grp.primaryAxisSizingMode = "AUTO"; grp.counterAxisSizingMode = "FIXED";
+grp.setBoundVariable("itemSpacing", spaceXs); grp.fills = [];
+content.appendChild(grp); grp.layoutSizingHorizontal = "FILL";
+grp.appendChild(cardInst); cardInst.layoutSizingHorizontal = "FILL"; cardInst.layoutSizingVertical = "HUG";
+grp.appendChild(progInst); progInst.layoutSizingHorizontal = "FILL";
+```

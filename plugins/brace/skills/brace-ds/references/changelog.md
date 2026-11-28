@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3] - 2026-11-28
+
+### Added
+- Ran full 5-screen designer walkthrough in fresh Figma file `Brace Designer Walkthrough` (`zEKTDW52GxOIzrHZxxJyTO`) using only the installed `brace-ds` plugin.
+- Added Rules 17 (`ProfileHeader` & `WeeklyActivity`) and 18 (`CourseGroup` with `space/xs` for `Card` + `ProgressBar`) to `SKILL.md`.
+- Added Recipe 9 (`CourseGroup`) to `references/recipes.md` and walkthrough notes to `references/test-log.md`.
+
 ## [1.2.2] - 2026-11-28
 
 ### Fixed

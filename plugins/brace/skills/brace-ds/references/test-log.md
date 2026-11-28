@@ -53,3 +53,9 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 | 9 | `09 / Quiz Wrong Answer` | `2:593` | None | — |
 | 10 | `10 / Delete Account Modal` | `2:629` | Nested `Badge`/`PrimaryButton`/`SecondaryButton` kept default text | Rule 15: override nested instances inside `ModalDialog` |
 | 11 | `11 / Course Catalog (F3)` | `4:284` | Post-install verification screen | — |
+
+## Designer Walkthrough (`zEKTDW52GxOIzrHZxxJyTO`, v1.2.3)
+
+- Built 5 core screens (`01 / Login` `1:274`, `02 / Course Catalog` `1:332`, `03 / Lesson` `1:392`, `04 / Quiz` `1:429`, `05 / Profile` `1:463`) using only installed `brace-ds` plugin keys.
+- Finding: `ProgressBar` under `Card` looked equidistant between two cards with `space/md`; grouped into `CourseGroup` (`space/xs`) -> added Rule 18 (`SKILL.md`) & Recipe 9 (`recipes.md`).
+- Finding: `ProfileHeader` and `WeeklyActivity` layout patterns formalized -> added Rule 17 (`SKILL.md`).
