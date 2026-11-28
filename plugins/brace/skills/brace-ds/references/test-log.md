@@ -81,3 +81,10 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
   - `v1.4.0 Blind Run` (`bFnesb69aNT1RpI2kXj55c`, 6 screens): found **1** overflow on `03 / Lesson AI` (`1:307`) — `AI Prompt Chip` (`1:325`, fixed `180 px`) had `"Why does range(3) stop at 2?"` (`textWidth: 169`, `textX: 37`, overflowing `maxInner: 156`). Fixed `1:325` via `layoutSizingHorizontal = "FILL"` (`343 px`), re-verified `overflows: []` and visually confirmed on `docs/preview/blind-03-lesson-ai.png`.
 - **Full Library Freeze Audit (`X5s743ne0xaIgKKMMCRaTz`):** `Components` (`8:3`) and `Templates` (`1:37`) returned `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `reactionCount: 33`, `brokenLinks: []`, `publicCompCount: 24`, `varCount: 81`, `textStyleCount: 8`.
 - **Preview Export:** captured 16 template PNGs (`01-login.png`..`16-check-320px.png`) and 6 blind run PNGs (`blind-01-plans.png`..`blind-06-certificate.png`) into `docs/preview/` via Figma `get_screenshot`.
+
+## v1.4.2 Verification (Main File Templates & Tests Overflow Scan)
+
+- **Scope Correction:** the v1.4.1 overflow scan covered only the 3 run files (`zEKTDW52GxOIzrHZxxJyTO`, `jzINbRSxiH3oHDsoNyicWd`, `bFnesb69aNT1RpI2kXj55c`), not the primary file `X5s743ne0xaIgKKMMCRaTz`.
+- **Main File `X5s743ne0xaIgKKMMCRaTz` Full Overflow Scan:**
+  - `Templates` (`1:37`, 16 frames): fixed `AI Prompt Chip` (`46:539`) on `15 / Lesson AI` (`46:521`) from fixed `180 px` to `layoutSizingHorizontal = "FILL"` (`343 px`). Re-scan across all 16 templates returned `0` overflows. Re-exported `docs/preview/15-lesson-ai.png` via `get_screenshot`.
+  - `Tests` (`14:2`, 28 frames): found **1** overflow on `Test 11 / Lesson AI Open` (`20:185`) — `AI Prompt Chip` (`20:197`, fixed `180 px`, `"Why does range(3) stop at 2?"`, `textWidth: 169 > maxInner: 156`). Fixed `20:197` via `layoutSizingHorizontal = "FILL"` (`343 px`); re-scan across all 28 test frames returned `0` overflows.

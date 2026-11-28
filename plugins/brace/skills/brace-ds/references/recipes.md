@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.1)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.2)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 

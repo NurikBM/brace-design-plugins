@@ -1,4 +1,4 @@
-# Brace — Prototype Flows (Verified v1.4.0)
+# Brace — Prototype Flows (Verified v1.4.2)
 
 > **Статус: проверено на `Templates` (`1:37`) в `X5s743ne0xaIgKKMMCRaTz` — 33 реакции, 0 битых ссылок.**
 

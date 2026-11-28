@@ -1,4 +1,4 @@
-# Brace Design System Plugin (`v1.4.1`)
+# Brace Design System Plugin (`v1.4.2`)
 
 Agent skill and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
@@ -61,7 +61,7 @@ Tokens intentionally kept in `Theme` / `Spacing & Sizing` for future scenarios: 
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.4.1`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.4.2`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
 - `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `test-log.md`, `changelog.md`
 - `docs/preview/` — PNG previews of all 16 templates and 6 blind run screens

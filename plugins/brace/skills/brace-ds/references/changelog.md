@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2] - 2026-11-28
+
+### Fixed
+- **`X5s743ne0xaIgKKMMCRaTz` (`15 / Lesson AI` `46:521` & `Test 11 / Lesson AI Open` `20:185`):** set `layoutSizingHorizontal = "FILL"` (`343 px`) on `AI Prompt Chip` (`46:539`, `20:197`) to eliminate text overflow (`"Why does range(3) stop at 2?"`).
+- **Main File Overflow Scan:** scanned all 16 `Templates` (`1:37`) and all 28 `Tests` (`14:2`) frames in `X5s743ne0xaIgKKMMCRaTz` (`0` remaining overflows) and re-exported `docs/preview/15-lesson-ai.png`.
+- **Version Sync:** bumped version to `1.4.2` across `README.md`, `SUBMISSION.md`, `plugin.json`, `marketplace.json`, `SKILL.md`, `recipes.md`, `flows.md`, and `changelog.md`.
+
 ## [1.4.1] - 2026-11-28
 
 ### Added

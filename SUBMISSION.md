@@ -1,6 +1,6 @@
-# Brace Design System Skill — Submission (`v1.4.1`)
+# Brace Design System Skill — Submission (`v1.4.2`)
 
-- **Repository:** `https://github.com/NurikBM/brace-design-plugins` (`v1.4.1`)
+- **Repository:** `https://github.com/NurikBM/brace-design-plugins` (`v1.4.2`)
 - **Requirements:** Access to the published **Brace Mobile** Figma library and templates file (`X5s743ne0xaIgKKMMCRaTz`), from which the agent reads exact copy, spacing, and reference layouts by node ID.
 - **Figma Library (`X5s743ne0xaIgKKMMCRaTz`):** 24 public components (43 variants), 18 icons, 32 `Theme` + 14 `Spacing & Sizing` tokens, 8 text styles, 16 `Templates` (`1:37`).
 - **Audit (`X5s743ne0xaIgKKMMCRaTz`):** `0` raw fills, `0` raw strokes, `0` unstyled texts across `Components` (`8:3`) and `Templates` (`1:37`); `33` prototype reactions with `0` broken links; 100% key parity with `keys.md` and `tokens.md`.
