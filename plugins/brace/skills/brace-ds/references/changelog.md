@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0] - 2026-11-28
+
+### Added
+- **Rules 19–22 (`SKILL.md`):** modal-over-real-background (`BackgroundScreen` + `bg/overlay`), `TopAppBar` title / `BottomTabBar` tab consistency, `Checkout` promo `Toast` above CTA + `Expiry`/`CVC` fields, and `setReactionsAsync` prototype wiring for multi-screen flows.
+- **Recipes 10–11 (`references/recipes.md`):** self-contained `BackgroundScreen` modal overlay and `setReactionsAsync` (`actions: [...]`) snippets.
+- **`SUBMISSION.md`** and rewritten **`README.md`** (EN primary + short RU block, verified `agy plugin install`).
+- **6-screen blind run (`Brace v1.4.0 Blind Run`, `bFnesb69aNT1RpI2kXj55c`):** `Plans`, `Quiz Result`, `Lesson AI`, `Skeleton`, `Dashboard`, `Certificate` with `0` audit defects and screenshot verification.
+- **Clean install verification:** isolated `.agents/skills/brace-ds/` workspace test (`HLo5UGGt1xr4hHHYdbg0RG`) + `agy plugin install` verification.
+
+### Fixed
+- **Templates (`X5s743ne0xaIgKKMMCRaTz` `1:37`):** rebuilt `13 / Exit Modal` (`46:466`) over cloned `BackgroundScreen` + `bg/overlay`, aligned `06 / Empty State` (`11:151`) `TopAppBar` title to `Practice`, moved `Toast` above CTA and added `Expiry`/`CVC` inputs on `11 / Checkout` (`46:396`), and added `Language` row + `Sign Out` button on `12 / Settings` (`46:428`).
+- **Prototype Flows (`references/flows.md`):** wired and verified `33` reactions across all 16 templates in `X5s743ne0xaIgKKMMCRaTz` (`0` broken links).
+
 ## [1.3.0] - 2026-11-28
 
 ### Added

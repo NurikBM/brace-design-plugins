@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.3.0)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.0)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -167,4 +167,60 @@ const cardInst = cardComp.createInstance();
 const progInst = progComp.createInstance();
 grp.appendChild(cardInst); cardInst.layoutSizingHorizontal = "FILL"; cardInst.layoutSizingVertical = "HUG";
 grp.appendChild(progInst); progInst.layoutSizingHorizontal = "FILL";
+```
+
+## 10. Modal Screen over Real Background (`BackgroundScreen` + `bg/overlay` + `ModalDialog`)
+
+```js
+const bgOverlay = await figma.variables.importVariableByKeyAsync("3014cb83d1953de706b77236d765ff7d53e4db8c");
+const spaceLg = await figma.variables.importVariableByKeyAsync("39ddb1a75c7bb6e5ddac55c141cdc59ee9fc93d6");
+const modalComp = await figma.importComponentByKeyAsync("6e06b11f0f518d5384d48c3313559094ef590f2f");
+
+// Clone or reference the underlying screen (375x812) as BackgroundScreen
+const modalScreen = figma.createFrame();
+modalScreen.name = "13 / Exit Modal";
+modalScreen.resize(375, 812);
+modalScreen.clipsContent = true;
+
+const bgClone = sourceScreen.clone();
+bgClone.name = "BackgroundScreen";
+bgClone.x = 0; bgClone.y = 0;
+modalScreen.appendChild(bgClone);
+
+const overlay = figma.createFrame();
+overlay.name = "Overlay";
+overlay.resize(375, 812);
+overlay.layoutMode = "VERTICAL";
+overlay.primaryAxisAlignItems = "CENTER";
+overlay.counterAxisAlignItems = "CENTER";
+overlay.setBoundVariable("paddingLeft", spaceLg);
+overlay.setBoundVariable("paddingRight", spaceLg);
+overlay.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgOverlay)];
+modalScreen.appendChild(overlay);
+
+const md = modalComp.createInstance();
+overlay.appendChild(md);
+md.layoutSizingHorizontal = "FILL";
+md.layoutSizingVertical = "HUG";
+```
+
+## 11. Prototype Reactions (`setReactionsAsync` with `actions: [...]`)
+
+```js
+await triggerNode.setReactionsAsync([{
+  trigger: { type: "ON_CLICK" },
+  actions: [{
+    type: "NODE",
+    destinationId: targetScreen.id,
+    navigation: "NAVIGATE",
+    transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.25 },
+    preserveScrollPosition: false
+  }]
+}]);
+
+// Back button in TopAppBar
+await topBarNode.setReactionsAsync([{
+  trigger: { type: "ON_CLICK" },
+  actions: [{ type: "BACK" }]
+}]);
 ```

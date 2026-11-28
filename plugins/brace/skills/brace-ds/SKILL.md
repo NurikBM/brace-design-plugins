@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.3.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.4.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -28,6 +28,10 @@ description: "v1.3.0 — Design system skill for Brace (coding school mobile app
 16. **Если нужного компонента, варианта или свойства нет, не собирай его из фреймов и не детачь:** скажи, чего не хватает, и предложи ближайший существующий компонент, потому что иначе макет расходится с библиотекой.
 17. **В `Profile` группируй `Avatar (64)` + `Card` в `ProfileHeader` (`HORIZONTAL`, `space/md`), а `Heatmap` с подписью `This week` оборачивай в `WeeklyActivity` (`bg/surface`):** так профиль остаётся выровненным по ширине контента.
 18. **Группируй `Card` и связанный `ProgressBar` в вертикальный контейнер с `space/xs`:** иначе при общем отступе `space/md` прогресс-бар визуально «висит» между двумя карточками.
+19. **Строй модальный экран поверх реального экрана-фона:** подкладывай копию родительского экрана (`BackgroundScreen`) и слой `bg/overlay` (`#0A0D11B8`), а не пустой `bg/canvas`.
+20. **Согласовывай заголовок `TopAppBar` с активной вкладкой `BottomTabBar`:** например, при `Active=Practice` заголовок экрана — `Practice`, а не `Saved`.
+21. **На экране `Checkout` ставь промо-`Toast` выше основной CTA-кнопки и включай поля `Expiry` / `CVC`:** пользователь должен видеть скидку и полную форму карты до нажатия оплаты.
+22. **При сборке многоэкранных сценариев привязывай переходы через `setReactionsAsync` (`actions: [...]`):** используй `SMART_ANIMATE` (`EASE_OUT`, `0.25s`) и `BACK` на `TopAppBar`.
 
 ## Продуктовые правила (из UX Research)
 
@@ -86,6 +90,6 @@ description: "v1.3.0 — Design system skill for Brace (coding school mobile app
 | [references/icons.md](references/icons.md) | Когда нужна иконка Lucide 24×24 (`nodeId` и `key`) |
 | [references/screens.md](references/screens.md) | Перед созданием нового экрана — выбрать эталон из `Templates` |
 | [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
-| [references/flows.md](references/flows.md) | Черновик карты переходов и прототипирования (запланировано) |
+| [references/flows.md](references/flows.md) | Карта переходов между 16 шаблонами и правила прототипирования (проверено) |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |
