@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.1] - 2026-11-28
+
+### Added
+- **Rule 23 (`SKILL.md`):** set `layoutSizingHorizontal = "FILL"` on `AI Prompt Chip` (`18:318` defaults to fixed `180 px`) and keep chip prompts to one concise line.
+- **Recipe 12 (`references/recipes.md`):** added text-overflow check (`n.width > parent.width` / `maxInner`) to the screen audit script.
+- **`USAGE.md`:** 1-page designer guide covering installation, `/brace-ds`, 3 ready prompts, capabilities/limitations, and prototype wiring.
+- **Requirements & Node ID Guidance:** documented access requirement for `X5s743ne0xaIgKKMMCRaTz` in `README.md` and `SUBMISSION.md`, and node-ID lookup note in `references/screens.md`.
+- **`docs/preview/` & `README.md` Preview Section:** exported 16 template PNGs and 6 blind run PNGs directly from Figma.
+
+### Fixed
+- **`03 / Lesson AI` (`1:307` in `bFnesb69aNT1RpI2kXj55c`):** fixed `AI Prompt Chip` (`1:325`) text overflow by setting `layoutSizingHorizontal = "FILL"` (`343 px`).
+- **`README.md`:** removed `"not tested by author"` under Claude Code and removed the `"Кратко на русском"` section.
+
 ## [1.4.0] - 2026-11-28
 
 ### Added

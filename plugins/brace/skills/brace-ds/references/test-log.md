@@ -72,3 +72,12 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **v1.4.0 6-Screen Blind Run (`Brace v1.4.0 Blind Run`, `bFnesb69aNT1RpI2kXj55c`):** `01 / Plans` (`1:240`), `02 / Quiz Result` (`1:272`), `03 / Lesson AI` (`1:307`), `04 / Skeleton` (`1:336`), `05 / Dashboard` (`1:382`), `06 / Certificate` (`1:432`). Audit: `rawFills: 0`, `unstyledTexts: 0`, `defaultNames: 0`, `badChromeOrder: 0`. Visually inspected `v140_dashboard.png` (`1:382`) and `v140_cert.png` (`1:432`).
 - **Prototype Reactions (`X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`):** Wired `33` reactions across all 16 templates with `0` broken links. Note: Figma Plugin API rejects `navigation: "OVERLAY"` when `overlayPositionType` is read-only (`NONE`), so `03 / Lesson` and `04 / Quiz` `TopAppBar` navigate to `13 / Exit Modal` (`46:466`, which renders over `BackgroundScreen` + `bg/overlay`) using `NAVIGATE` (`SMART_ANIMATE`, `EASE_OUT`, `0.25s`).
 - **Full Library Audit (`X5s743ne0xaIgKKMMCRaTz`):** `Components` (`8:3`) and `Templates` (`1:37`) both returned `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`; 25 components (24 public + `.Tab`), 81 variables, and 8 text styles match `keys.md` and `tokens.md` 100%.
+
+## v1.4.1 Verification (Text Overflow Pass, AI Prompt Chip Fix & Freeze Audit)
+
+- **Text Overflow Scan & Screenshot Pass (17 screens across 3 run files):**
+  - `Walkthrough` (`zEKTDW52GxOIzrHZxxJyTO`, 5 screens: `1:274`, `1:332`, `1:392`, `1:429`, `1:463`): `0` text overflows.
+  - `v1.3.0 Blind Run` (`jzINbRSxiH3oHDsoNyicWd`, 6 screens: `1:273`, `1:323`, `1:355`, `1:387`, `1:425`, `1:477`): `0` text overflows.
+  - `v1.4.0 Blind Run` (`bFnesb69aNT1RpI2kXj55c`, 6 screens): found **1** overflow on `03 / Lesson AI` (`1:307`) — `AI Prompt Chip` (`1:325`, fixed `180 px`) had `"Why does range(3) stop at 2?"` (`textWidth: 169`, `textX: 37`, overflowing `maxInner: 156`). Fixed `1:325` via `layoutSizingHorizontal = "FILL"` (`343 px`), re-verified `overflows: []` and visually confirmed on `docs/preview/blind-03-lesson-ai.png`.
+- **Full Library Freeze Audit (`X5s743ne0xaIgKKMMCRaTz`):** `Components` (`8:3`) and `Templates` (`1:37`) returned `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `reactionCount: 33`, `brokenLinks: []`, `publicCompCount: 24`, `varCount: 81`, `textStyleCount: 8`.
+- **Preview Export:** captured 16 template PNGs (`01-login.png`..`16-check-320px.png`) and 6 blind run PNGs (`blind-01-plans.png`..`blind-06-certificate.png`) into `docs/preview/` via Figma `get_screenshot`.

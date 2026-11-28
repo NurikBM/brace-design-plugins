@@ -1,6 +1,7 @@
 # Brace — Reference Screens (Templates `1:37`)
 
 Rule: **Always assemble a new screen by cloning or following the nearest reference template below.**
+For exact copy, spacing, and layout structure, **open the matching reference template by its `Node ID`** in `X5s743ne0xaIgKKMMCRaTz`.
 All screens (except modal overlays) include `StatusBar` (`47 px`) at the top and `HomeIndicator` (`34 px`) at the bottom, within a `375 × 812` Dark frame.
 
 | Screen | Node ID | Purpose | Key Components Used |

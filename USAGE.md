@@ -1,0 +1,42 @@
+# Brace Design System — Designer Guide (`USAGE.md`)
+
+## 1. Установка
+
+- **Antigravity CLI:**
+  ```bash
+  agy plugin install https://github.com/NurikBM/brace-design-plugins
+  ```
+- **Вручную (текущий воркспейс):** скопируйте `plugins/brace/skills/brace-ds/` в `.agents/skills/brace-ds/`.
+- **Требование:** у вашего Figma-аккаунта должен быть доступ к опубликованной библиотеке **Brace Mobile** и файлу шаблонов (`X5s743ne0xaIgKKMMCRaTz`).
+
+## 2. Как вызвать
+
+Откройте чат агента в воркспейсе и вызовите скилл командой **`/brace-ds`** (или просто попросите собрать экран Brace — скилл подхватится из Customizations автоматически).
+
+## 3. Три готовых промпта
+
+1. **Новый экран:**
+   > `/brace-ds` Собери экран «Lesson Complete» (`375×812`) в новом Figma-файле: поздравление, заработанные XP, `ProgressBar` 100%, кнопка `Next Lesson` (`Primary lg`) и `Back to Courses` (`Ghost`). Ориентируйся на эталон `05 / Quiz Result` (`11:129`) и проверь на `320 px`.
+2. **Правка экрана:**
+   > `/brace-ds` В файле `<fileKey>` на экране `<nodeId>` выровняй ширину `AI Prompt Chip` по контенту (`FILL`), убери дублирующий текст прогресса и проверь переполнение текста.
+3. **Проверка экрана на соответствие:**
+   > `/brace-ds` Проверь экран `<nodeId>` в файле `<fileKey>` по правилам Brace: 0 сырых HEX/чисел, 0 текстовых слоёв без стиля, нет обрезания/выхода текста за контейнер, порядок `StatusBar` → `TopAppBar` → `Content` → `HomeIndicator`.
+
+## 4. Что скилл умеет и чего не умеет
+
+**Умеет:**
+- Собирать мобильные экраны `375×812` (Dark theme) строго из 24 публичных компонентов и 18 иконок Lucide (`X5s743ne0xaIgKKMMCRaTz`), с привязкой к переменным `Theme` / `Spacing & Sizing` и текстовым стилям.
+- Переопределять вложенные инстансы (`ModalDialog`, `EmptyState`, `Input` с `Helper` и иконкой), оборачивать `Card + ProgressBar` в `CourseGroup`, строить модалки поверх `BackgroundScreen` + `bg/overlay` и проводить аудит на `320 px` / overflow текста.
+
+**Чего в системе нет (не делает):**
+- Таблиц данных (`Data Table`) — заменяются `Card` или строками Auto Layout.
+- Светлой темы (`Light`) и десктопных сайдбаров (`Header/App` 1440 px).
+- Локальных одиночных блоков вроде `Card/Completion` (не вынесены в библиотеку).
+- Создания новых вариантов/компонентов «с нуля» из сырых фреймов или детача инстансов (если компонента нет — агент сообщает, чего не хватает).
+
+## 5. Как собрать переходы (Prototype)
+
+Попросите агента связать экраны по карте [references/flows.md](plugins/brace/skills/brace-ds/references/flows.md) через `setReactionsAsync`:
+- Переходы между экранами используют `actions: [{ type: "NODE", destinationId, navigation: "NAVIGATE", transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.25 } }]`.
+- Кнопка назад в `TopAppBar` использует `{ type: "BACK" }`.
+- Модалка строится поверх `BackgroundScreen` + `bg/overlay` и закрывается через `CLOSE` (или `BACK` при `NAVIGATE`).

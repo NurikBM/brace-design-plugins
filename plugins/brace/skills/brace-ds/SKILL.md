@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.4.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.4.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -32,6 +32,7 @@ description: "v1.4.0 — Design system skill for Brace (coding school mobile app
 20. **Согласовывай заголовок `TopAppBar` с активной вкладкой `BottomTabBar`:** например, при `Active=Practice` заголовок экрана — `Practice`, а не `Saved`.
 21. **На экране `Checkout` ставь промо-`Toast` выше основной CTA-кнопки и включай поля `Expiry` / `CVC`:** пользователь должен видеть скидку и полную форму карты до нажатия оплаты.
 22. **При сборке многоэкранных сценариев привязывай переходы через `setReactionsAsync` (`actions: [...]`):** используй `SMART_ANIMATE` (`EASE_OUT`, `0.25s`) и `BACK` на `TopAppBar`.
+23. **Задавай `layoutSizingHorizontal = "FILL"` для `AI Prompt Chip` и следи за длиной текста:** компонент имеет фиксированную ширину `180 px` по умолчанию, поэтому длинный текст (больше ~20 символов) выходит за границы; ставь `FILL` на экране и держи подсказку в одну короткую строку (иначе переноси подробный текст в `Card`).
 
 ## Продуктовые правила (из UX Research)
 

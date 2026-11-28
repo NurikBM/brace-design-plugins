@@ -1,12 +1,10 @@
-# Brace Design System Skill — Submission (`v1.4.0`)
+# Brace Design System Skill — Submission (`v1.4.1`)
 
-- **Repository:** `https://github.com/NurikBM/brace-design-plugins` (`v1.4.0`)
+- **Repository:** `https://github.com/NurikBM/brace-design-plugins` (`v1.4.1`)
+- **Requirements:** Access to the published **Brace Mobile** Figma library and templates file (`X5s743ne0xaIgKKMMCRaTz`), from which the agent reads exact copy, spacing, and reference layouts by node ID.
 - **Figma Library (`X5s743ne0xaIgKKMMCRaTz`):** 24 public components (43 variants), 18 icons, 32 `Theme` + 14 `Spacing & Sizing` tokens, 8 text styles, 16 `Templates` (`1:37`).
-- **Audit (`X5s743ne0xaIgKKMMCRaTz`):** `0` raw fills, `0` raw strokes, `0` unstyled texts across `Components` (`8:3`) and `Templates` (`1:37`); 100% key parity with `keys.md` and `tokens.md`.
-- **Prototype Flows (`flows.md`):** 33 reactions wired across `Templates` (`1:37`) with `0` broken links (`SMART_ANIMATE`, `0.25s`, `EASE_OUT`).
-- **Clean Install Verification:** verified `agy plugin install` and isolated `.agents/skills/brace-ds/` workspace auto-discovery (`HLo5UGGt1xr4hHHYdbg0RG`: `09 / Plans`, `05 / Quiz Result`).
-- **v1.4.0 Blind Run (`bFnesb69aNT1RpI2kXj55c`):** 6 screens (`Plans`, `Quiz Result`, `Lesson AI`, `Skeleton`, `Dashboard`, `Certificate`) built strictly via `brace-ds` with `0` audit defects and visually verified screenshots.
-- **Rules Added (`SKILL.md`):** 22 iron rules + 7 UX rules covering modal-over-background (`bg/overlay`), title/tab consistency, Checkout toast placement + Expiry/CVC, `CourseGroup`, `exposedInstances` fallback, and prototype reactions.
-- **Self-Contained Recipes (`recipes.md`):** 11 verified Plugin API snippets including `BackgroundScreen` modal overlay and `setReactionsAsync`.
+- **Audit (`X5s743ne0xaIgKKMMCRaTz`):** `0` raw fills, `0` raw strokes, `0` unstyled texts across `Components` (`8:3`) and `Templates` (`1:37`); `33` prototype reactions with `0` broken links; 100% key parity with `keys.md` and `tokens.md`.
+- **Clean Install & Blind Runs:** verified `agy plugin install`, isolated `.agents/skills/brace-ds/` workspace (`HLo5UGGt1xr4hHHYdbg0RG`), and overflow-free 17-screen check across `zEKTDW52GxOIzrHZxxJyTO`, `jzINbRSxiH3oHDsoNyicWd`, and `bFnesb69aNT1RpI2kXj55c` after fixing `AI Prompt Chip` (`1:325`) on `03 / Lesson AI`.
+- **Rules & Recipes (`SKILL.md`, `recipes.md`):** 23 iron rules + 7 UX rules + 12 self-contained Plugin API recipes (including `BackgroundScreen` modal overlay, `setReactionsAsync`, and text-overflow audit).
+- **Designer Docs & Previews:** added [USAGE.md](USAGE.md) and 22 PNG previews in [docs/preview/](docs/preview/).
 - **Installation:** `agy plugin install https://github.com/NurikBM/brace-design-plugins` or copy `plugins/brace/skills/brace-ds/` into `.agents/skills/brace-ds/`.
-- **Known Limitation:** Claude Code CLI installation is documented from official format but not directly tested by the author (verified in Antigravity).

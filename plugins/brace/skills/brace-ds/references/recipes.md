@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.0)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.1)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -223,4 +223,47 @@ await topBarNode.setReactionsAsync([{
   trigger: { type: "ON_CLICK" },
   actions: [{ type: "BACK" }]
 }]);
+```
+
+## 12. Screen Audit (Raw Fills/Strokes, Unstyled Text, Text Overflow)
+
+```js
+function auditScreens(page) {
+  let rawFills = 0, rawStrokes = 0, unstyledTexts = 0;
+  const overflows = [];
+  for (const screen of page.children) {
+    if (screen.type !== "FRAME") continue;
+    const walk = (n) => {
+      if ("fills" in n && Array.isArray(n.fills)) {
+        const bf = n.boundVariables?.fills || [];
+        for (let i = 0; i < n.fills.length; i++) {
+          const f = n.fills[i];
+          if (f.visible !== false && f.type === "SOLID" && !f.boundVariables?.color && !bf[i]) rawFills++;
+        }
+      }
+      if ("strokes" in n && Array.isArray(n.strokes)) {
+        const bs = n.boundVariables?.strokes || [];
+        for (let i = 0; i < n.strokes.length; i++) {
+          const s = n.strokes[i];
+          if (s.visible !== false && s.type === "SOLID" && !s.boundVariables?.color && !bs[i]) rawStrokes++;
+        }
+      }
+      if (n.type === "TEXT" && n.visible !== false) {
+        if (!n.textStyleId) unstyledTexts++;
+        if (n.parent) {
+          const p = n.parent;
+          const pLeft = ("paddingLeft" in p ? p.paddingLeft : 0) || 0;
+          const pRight = ("paddingRight" in p ? p.paddingRight : 0) || 0;
+          const maxInner = p.width - pLeft - pRight;
+          if (n.width > p.width + 0.5 || n.width > maxInner + 1 || (n.x + n.width > p.width + 0.5)) {
+            overflows.push({ screen: screen.name, textId: n.id, textWidth: n.width, parentWidth: p.width, chars: n.characters });
+          }
+        }
+      }
+      if ("children" in n) for (const c of n.children) walk(c);
+    };
+    walk(screen);
+  }
+  return { rawFills, rawStrokes, unstyledTexts, overflows };
+}
 ```
