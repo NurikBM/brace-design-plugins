@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.2] - 2026-12-10
+
+### Fixed & Changed
+- **Zero-Overlap Adjacent Flow Map (`Templates` `1:37` in `X5s743ne0xaIgKKMMCRaTz`):** removed all 33 tangled connectors (`CURVED: 16`, `ELBOWED: 11`, `STRAIGHT: 6`) and kept **6** non-overlapping horizontal `STRAIGHT` connectors (`А1→А2`, `А2→А3`, `Б1→Б2`, `Б2→Б3`, `Б3→Б4`, `В3→В4`; `213 × 41 px`, inside the `225 px` column gutter). Moved `Г3` (`11:212`) back to `col 2` (`x = 1200`).
+- **Text Routing (`Далее:` + `Легенда`):** added explicit `Далее: ...` transitions inside 10 annotation `Card` `Meta` slots covering **14** non-adjacent reactions (`А1→Б1`, `А3→Б1`, `Б2→Б2.1/Б2.2`, `Б3→Б2.2`, `Б2.2→Б2`, `Б4→Б1`, `В1→А1`, `В2→А1`, `В4→Б1`, `Г2→Б1`), and added 1 top-left `Легенда · Навигация и возврат` `Card` (`x = -440, y = 0`) covering **13** `BottomTabBar` + `BACK` reactions (`33/33` coverage).
+- **Skill & Reference Sync ([SKILL.md](../../SKILL.md), [recipes.md](recipes.md), [flows.md](flows.md), [test-log.md](test-log.md)):** rewrote Rule 24 (`STRAIGHT` adjacent forward arrows + `Далее:` + `Легенда`, `0` bounding-box overlaps criterion), added `classifyReaction` & `findConnectorOverlaps` to Recipe 13, added `Показ` column & `Известные пробелы` to `flows.md`, corrected the inaccurate `v1.5.1` overlap claim (`10` frame overlaps before -> `0` after), and documented base `TopAppBar` `6 px` padding exception (`Components: 62`, `Templates: 32`, `Tests: 38` unboundSpacing). Re-exported `docs/preview/templates-overview.png` and `track-*.png`.
+
+### Audit Metrics (`Templates` `1:37`: Before `v1.5.1` -> After `v1.5.2`)
+- **Connectors:** `33` (`CURVED: 16, ELBOWED: 11, STRAIGHT: 6`) -> `6` (`STRAIGHT: 6`)
+- **Bounding-Box Overlaps (excl. endpoints):** `10` screen overlaps (`18` incl. annotations/headers) -> **`0`**
+- **Canvas Bounds:** `3504 × 6187 px` (`minX: -853`) -> **`2615 × 5856 px`** (`minX: -440`)
+- **New/Modified Layers:** `0` raw fills, `0` raw strokes, `0` unstyled text, `0` unbound spacing, `0` text overflows; `33` reactions, `0` broken links, `flowStartingPoints` (`11:15`, `18:382`) preserved.
+
 ## [1.5.1] - 2026-12-10
 
 ### Fixed & Improved

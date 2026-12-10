@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.5.1)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.5.2)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -268,31 +268,54 @@ function auditScreens(page) {
 }
 ```
 
-## 13. Clone `CONNECTOR` Arrows from Reactions Table (`Templates` `1:37`)
+## 13. Classify Reactions, Clone Adjacent `STRAIGHT` `CONNECTOR`s & Verify 0 Overlaps (`Templates` `1:37`)
 
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
 const tpl = figma.root.children.find(p => p.id === "1:37");
 await figma.setCurrentPageAsync(tpl);
 
-// Locate any existing CONNECTOR in the file (fail explicitly if missing)
-const proto = figma.root.findOne(n => n.type === "CONNECTOR");
+// 1. Locate existing CONNECTOR template OUTSIDE Templates (fail explicitly if missing)
+const proto = figma.root.findOne(n => n.type === "CONNECTOR" && n.parent?.id !== "1:37");
 if (!proto) {
-  throw new Error("No CONNECTOR node found in file. figma.createConnector() is unavailable in Plugin API; create one CONNECTOR in Figma UI or use fallback Line+ARROW_LINES.");
+  throw new Error("No CONNECTOR template found in file. figma.createConnector() is unavailable in Plugin API; create one CONNECTOR outside Templates or use fallback Line+ARROW_LINES.");
+}
+
+// 2. Reaction classifier: "стрелка" | "Далее" | "легенда"
+function classifyReaction(r, nodesById) {
+  if (r.action === "BACK" || r.triggerType === "BottomTabBar") return "легенда";
+  const src = nodesById.get(r.srcId);
+  const dst = nodesById.get(r.dstId);
+  if (!src || !dst) return "Далее";
+  const sameRow = Math.abs(src.y - dst.y) < 10;
+  const adjacentRight = Math.abs((dst.x - (src.x + src.width)) - 225) < 60;
+  return (sameRow && adjacentRight) ? "стрелка" : "Далее";
+}
+
+// 3. Bounding-box overlap checker (must return 0 for all remaining arrows)
+function findConnectorOverlaps(page, screenSet) {
+  const boxesOverlap = (a, b) => a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+  const obstacles = page.children.filter(c => screenSet.has(c.id) || c.name.startsWith("Аннотация") || c.name.startsWith("Легенда") || c.name.startsWith("Дорожка "));
+  const hits = [];
+  for (const conn of page.children.filter(c => c.type === "CONNECTOR")) {
+    const s = conn.connectorStart?.endpointNodeId, e = conn.connectorEnd?.endpointNodeId;
+    for (const obs of obstacles) {
+      if (obs.id === s || obs.id === e) continue;
+      if (boxesOverlap(conn.absoluteBoundingBox, obs.absoluteBoundingBox)) hits.push({ conn: conn.name, obstacle: obs.name });
+    }
+  }
+  return hits;
 }
 
 const accentSecondary = await figma.variables.importVariableByKeyAsync("1fbba309f8e71b5c4d1ec5ab63fdfd6d8ce716b4");
 const bgSurface = await figma.variables.importVariableByKeyAsync("cdac37893dd562150830b5dc7bf95a5a05089ac7");
 const textPrimary = await figma.variables.importVariableByKeyAsync("477b028c19aeda829e71bcc895bb3809968af2f9");
 
-// Example rows aligned with references/flows.md
-const edges = [
-  { srcId: "11:15", dstId: "46:348", startMag: "RIGHT", endMag: "LEFT", caption: "Нажал «Create account»" },
-  { srcId: "11:15", dstId: "11:32",  startMag: "BOTTOM", endMag: "TOP", caption: "Нажал «Sign In»" }
+// 4. Clone STRAIGHT arrows for adjacent horizontal edges (1 arrow per unique pair)
+const adjacentEdges = [
+  { srcId: "11:15", dstId: "46:348", sm: "RIGHT", em: "LEFT", caption: "Нажал «Create account»" }
 ];
-
-const created = [];
-for (const e of edges) {
+for (const e of adjacentEdges) {
   const conn = proto.clone();
   tpl.appendChild(conn);
   tpl.insertChild(0, conn);
@@ -302,13 +325,14 @@ for (const e of edges) {
   conn.connectorEndStrokeCap = "ARROW_LINES";
   conn.strokeWeight = 4;
   conn.strokes = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", accentSecondary)];
-  conn.connectorStart = { endpointNodeId: e.srcId, magnet: e.startMag };
-  conn.connectorEnd = { endpointNodeId: e.dstId, magnet: e.endMag };
+  conn.connectorStart = { endpointNodeId: e.srcId, magnet: e.sm };
+  conn.connectorEnd = { endpointNodeId: e.dstId, magnet: e.em };
   conn.text.fontName = { family: "Inter", style: "Regular" };
   conn.text.fontSize = 12;
   conn.text.characters = e.caption;
   conn.text.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", textPrimary)];
   conn.textBackground.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgSurface)];
-  created.push(conn.id);
 }
+const overlaps = findConnectorOverlaps(tpl, new Set(["11:15", "46:348"]));
+if (overlaps.length > 0) throw new Error("Connector overlaps detected: " + JSON.stringify(overlaps));
 ```

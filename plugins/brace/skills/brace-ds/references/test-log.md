@@ -71,7 +71,7 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Clean Workspace Install (`clean_ws/.agents/skills/brace-ds/`):** Isolated subagent without repo context auto-discovered `brace-ds` and generated `HLo5UGGt1xr4hHHYdbg0RG` (`09 / Plans` `1:156`, `05 / Quiz Result` `1:188`). `agy plugin install https://github.com/NurikBM/brace-design-plugins` also succeeded.
 - **v1.4.0 6-Screen Blind Run (`Brace v1.4.0 Blind Run`, `bFnesb69aNT1RpI2kXj55c`):** `01 / Plans` (`1:240`), `02 / Quiz Result` (`1:272`), `03 / Lesson AI` (`1:307`), `04 / Skeleton` (`1:336`), `05 / Dashboard` (`1:382`), `06 / Certificate` (`1:432`). Audit: `rawFills: 0`, `unstyledTexts: 0`, `defaultNames: 0`, `badChromeOrder: 0`. Visually inspected `v140_dashboard.png` (`1:382`) and `v140_cert.png` (`1:432`).
 - **Prototype Reactions (`X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`):** Wired `33` reactions across all 16 templates with `0` broken links. Note: Figma Plugin API rejects `navigation: "OVERLAY"` when `overlayPositionType` is read-only (`NONE`), so `03 / Lesson` and `04 / Quiz` `TopAppBar` navigate to `13 / Exit Modal` (`46:466`, which renders over `BackgroundScreen` + `bg/overlay`) using `NAVIGATE` (`SMART_ANIMATE`, `EASE_OUT`, `0.25s`).
-- **Full Library Audit (`X5s743ne0xaIgKKMMCRaTz`):** `Components` (`8:3`) and `Templates` (`1:37`) both returned `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`; 25 components (24 public + `.Tab`), 81 variables, and 8 text styles match `keys.md` and `tokens.md` 100%.
+- **Full Library Audit (`X5s743ne0xaIgKKMMCRaTz`):** `Components` (`8:3`) and `Templates` (`1:37`) both returned `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, known `TopAppBar` `6 px` `paddingTop/Bottom` exception (`unboundSpacing`: `Components 62`, `Templates 32`, `Tests 38` — components unchanged); 25 components (24 public + `.Tab`), 81 variables, and 8 text styles match `keys.md` and `tokens.md` 100%.
 
 ## v1.4.1 Verification (Text Overflow Pass, AI Prompt Chip Fix & Freeze Audit)
 
@@ -103,13 +103,22 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 
 - **References (`109:648` in `X5s743ne0xaIgKKMMCRaTz`):** moved all 11 user-uploaded child `RECTANGLE` images (`124:650`, `124:653`..`124:662`) + 2 remaining child duplicates (`124:648`, `124:649`) directly into their parent `375×812` frame `fills` with `scaleMode: "FIT"` and `clipsContent = true`, and removed the temporary child rectangles (`filled: 54`, `withChildren: 0`), visually verified via `get_screenshot` (`109:648`).
 - **Compact `Templates` (`1:37`) Grid & Connector Routing:** moved screens/notes cleanly into a `600 × 1200` grid (`33` cloned connectors re-tuned across `CURVED` `127:148`, `ELBOWED` `102:495`, and `STRAIGHT` `102:496`), headers `108:598`–`108:602` aligned above each row in 1 line. Post-edit checks: `reactionCount: 33`, `brokenLinks: []`, `flowStartingPoints: [{"nodeId":"11:15","name":"Flow 1"},{"nodeId":"18:382","name":"Flow 2"}]`, `connectorCount: 33`, `newRawFills: 0`, `newRawStrokes: 0`, `newUnstyled: 0`, `newUnbound: 0`.
-- **Visual Verification:** re-exported and inspected `templates-overview.png`, `track-a-auth.png`, and `track-v-account.png` (and updated `track-b-learning.png`, `track-g-states.png` in `docs/preview/`). Note: 2 outer return curves (`108:687` `В3->Б1`, `108:671` `Г3->Б1`) still brush the edge/top of intermediate screens (`В1` corner, `Б4/Б3` top) due to Figma `CONNECTOR` single-segment Bezier limits without intermediate waypoints.
+- **Visual Verification (superseded by `v1.5.2`):** re-exported and inspected `templates-overview.png`, `track-a-auth.png`, and `track-v-account.png`. **Correction:** the earlier claim that 31 of 33 connectors missed intermediate screens was inaccurate — an exact `connector.absoluteBoundingBox` audit ran in v1.5.2 Step 0 measured **10** connectors overlapping non-endpoint screens (**18** overlapping screens, annotations, or headers) with bounds extending to `minX: -853`.
+
+## v1.5.2 Verification (Zero-Overlap Flow Map, `Далее:` & `Легенда`)
+
+- **Baseline `Before` (`Templates` `1:37`):** `connectorCount: 33` (`CURVED: 16`, `ELBOWED: 11`, `STRAIGHT: 6`), `frameIntersections: 10`, `allObsIntersections: 18` (incl. `Аннотация` & `Дорожка`), `bounds: 3504 × 6187 px` (`minX: -853, minY: -194, maxX: 2651, maxY: 5993`).
+- **Choice Made on Vertical Adjacent Pairs (`А1→Б1`, `Б2→Б2.1`, `Б3→Б2.2`):** because each annotation `Card` (`y = frame.y + 832`) sits directly below its screen, any `BOTTOM→TOP` straight connector crosses that `Card` and fails criterion 4.1 (`0` overlaps). Per Step 1 (*"по пересечениям правило выше главное"*), vertical transitions (`А1→Б1`, `Б2→Б2.1`, `Б3→Б2.2`) were routed to `Далее:` lines inside the annotation cards, keeping **6** horizontal `STRAIGHT` connectors (`А1→А2`, `А2→А3`, `Б1→Б2`, `Б2→Б3`, `Б3→Б4`, `В3→В4`) + **14** reactions in `Далее:` + **13** (`BottomTabBar` + `BACK`) in top-left `Легенда` (`x = -440, y = 0`) = `33/33` covered.
+- **`After` Audit (`Templates` `1:37`):** `connectorCount: 6` (`STRAIGHT: 6`, `213 × 41 px`), `connOverlapsCount: 0`, `blockOverlapsCount: 0`, `cardOverflows: []`, `newRawFills: 0`, `newRawStrokes: 0`, `newUnstyled: 0`, `newUnboundSpacing: 0`, `reactionCount: 33`, `brokenLinks: []`, `flowStartingPoints: ["11:15", "18:382"]`, `bounds: 2615 × 5856 px` (`minX: -440, minY: -54, maxX: 2175, maxY: 5802`).
+- **Base Library `unboundSpacing` Exception:** `Components: 62`, `Templates: 32`, `Tests: 38` remain fixed `6 px` `paddingTop/Bottom` values inside `TopAppBar` (plus `COMPONENT_SET` wrappers); components were left untouched per v1.5.2 scope.
+- **Visual Verification:** re-exported and visually inspected `templates-overview.png`, `track-a-auth.png`, `track-b-learning.png`, `track-v-account.png`, and `track-g-states.png` (`docs/preview/`).
+- **Что НЕ проверено автоматически:** интерактивный проклик 33 реакций в Presentation Mode UI Figma (проверялись свойства `reactions` и `destinationId` через Plugin API), а также ручная визуальная приёмка человеком обновлённой `v1.5.2` карты `Templates`.
 
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
-| Читаемость всех подписей («Код · Название», «Когда: …», заметки и подписи стрелок) после сжатия `v1.5.1` | | | |
-| Стрелки (`CURVED` / `ELBOWED` / `STRAIGHT`) и визуальный вид обновлённой карты `Templates` | | | |
+| Читаемость всех подписей («Код · Название», «Когда: …», «Далее: …», `Легенда` и 6 стрелок) | | | |
+| Отсутствие пересечений стрелок с экранами, карточками и заголовками на `Templates` (`1:37`) | | | |
 | Все тексты на 16 экранах `Templates` и 28 фреймах `Tests` без обрезаний | | | |
-| Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Пользователь подтвердил все 54 гипотезы для `v1.6.0` и дозалил недостающие картинки |
+| Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Все 54 гипотезы и 54/54 кадра подтверждены пользователем в v1.5.1 |
