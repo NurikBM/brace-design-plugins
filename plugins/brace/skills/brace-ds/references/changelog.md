@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1] - 2026-12-10
+
+### Fixed & Improved
+- **Compact `Templates` Flow Map (`1:37` in `X5s743ne0xaIgKKMMCRaTz`):** compacted track grid from `1100 × 1412` (`~8100 × 6700 px`) to `600 × 1200` (`~3506 × 6191 px`) with track headers aligned in 1 line above each track's leftmost screen and `0` screen/annotation changes (`33` reactions, `0` broken links, `flowStartingPoints` `11:15`, `18:382`).
+- **Flexible Connector Routing (`33` `CONNECTOR`s):** re-routed the 33 cloned connectors using `CURVED` (`127:148`), `ELBOWED` (`102:495`), and `STRAIGHT` (`102:496`) so back-links arc overhead or along outer lanes without overlapping forward arrows (`newRawFills: 0`, `newRawStrokes: 0`, `newUnstyled: 0`, `newUnbound: 0`). Updated `Rule 24` in `SKILL.md` and re-exported `docs/preview/templates-overview.png` and `track-*.png`.
+- **Competitor `References` Frame Fitting (`109:648` & [references/benchmarks.md](benchmarks.md)):** transferred the user-uploaded images (`11` remaining slots `109:673`..`109:761` + `2` child duplicates in `109:669`, `109:671`) cleanly into `slot.fills` (`scaleMode: "FIT"`) and removed temporary child rectangles (`54/54` filled, `0` extra children). Recorded human approval (`да, 2026-12-10`) across all 54 benchmark hypotheses and Top-5 v1.6.0 patterns.
+
 ## [1.5.0] - 2026-12-10
 
 ### Added

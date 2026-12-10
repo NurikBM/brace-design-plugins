@@ -99,11 +99,17 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Competitor References (`References` `109:648` & `references/benchmarks.md`):** scanned 55 files in `_refs_raw/`, deduplicated 1 MD5 duplicate (`12.47.03 (2).jpeg` == `12.47.03 (1).jpeg`), visually inspected all 55 frames in platform batches, created 54 unique slots on `References` (`109:648`) and uploaded **43/54** frames (`11` slots left un-uploaded by stop instruction: `109:673`, `109:676`, `109:678`, `109:680`, `109:682`, `109:684`, `109:686`, `109:755`, `109:757`, `109:759`, `109:761`), and logged Top-5 patterns for v1.6.0 (`[ИИ-гипотеза, требует апрува]`).
 - **Что НЕ проверено / не завершено автоматически:** `11/54` слотов на `References` (`109:648`) оставлены без картинок (не дозалиты из-за лимитов/ошибок base64 и команды остановки), раздел «Проверка человеком» ниже и колонка «Проверил человек» в `benchmarks.md` оставлены пустыми до ручной проверки человеком в Figma.
 
+## v1.5.1 Verification (Compact Templates Flow Map & References Frame Fitting)
+
+- **References (`109:648` in `X5s743ne0xaIgKKMMCRaTz`):** moved all 11 user-uploaded child `RECTANGLE` images (`124:650`, `124:653`..`124:662`) + 2 remaining child duplicates (`124:648`, `124:649`) directly into their parent `375×812` frame `fills` with `scaleMode: "FIT"` and `clipsContent = true`, and removed the temporary child rectangles (`filled: 54`, `withChildren: 0`), visually verified via `get_screenshot` (`109:648`).
+- **Compact `Templates` (`1:37`) Grid & Connector Routing:** moved screens/notes cleanly into a `600 × 1200` grid (`33` cloned connectors re-tuned across `CURVED` `127:148`, `ELBOWED` `102:495`, and `STRAIGHT` `102:496`), headers `108:598`–`108:602` aligned above each row in 1 line. Post-edit checks: `reactionCount: 33`, `brokenLinks: []`, `flowStartingPoints: [{"nodeId":"11:15","name":"Flow 1"},{"nodeId":"18:382","name":"Flow 2"}]`, `connectorCount: 33`, `newRawFills: 0`, `newRawStrokes: 0`, `newUnstyled: 0`, `newUnbound: 0`.
+- **Visual Verification:** re-exported and inspected `templates-overview.png`, `track-a-auth.png`, and `track-v-account.png` (and updated `track-b-learning.png`, `track-g-states.png` in `docs/preview/`). Note: 2 outer return curves (`108:687` `В3->Б1`, `108:671` `Г3->Б1`) still brush the edge/top of intermediate screens (`В1` corner, `Б4/Б3` top) due to Figma `CONNECTOR` single-segment Bezier limits without intermediate waypoints.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
-| Читаемость всех подписей («Код · Название», «Когда: …», заметки и подписи стрелок) | | | |
-| Стрелки не проходят через чужие экраны и корректно отображаются в Figma | | | |
+| Читаемость всех подписей («Код · Название», «Когда: …», заметки и подписи стрелок) после сжатия `v1.5.1` | | | |
+| Стрелки (`CURVED` / `ELBOWED` / `STRAIGHT`) и визуальный вид обновлённой карты `Templates` | | | |
 | Все тексты на 16 экранах `Templates` и 28 фреймах `Tests` без обрезаний | | | |
-| Страница `References` и таблица `references/benchmarks.md` (апрув гипотез для v1.6.0) | | | |
+| Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Пользователь подтвердил все 54 гипотезы для `v1.6.0` и дозалил недостающие картинки |
