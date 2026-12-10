@@ -1,10 +1,10 @@
-# Brace Design System Plugin (`v1.4.2`)
+# Brace Design System Plugin (`v1.5.0`)
 
 Agent skill and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
 - **Figma System & Icons File:** `X5s743ne0xaIgKKMMCRaTz`
 - **Source Web Reference (Read-Only):** `S1yLTTLnRo0xlNJjWY6hxq`
-- **Design System Scale:** 24 public components (43 variants) + 18 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 16 verified template screens with 33 prototype reactions.
+- **Design System Scale:** 24 public components (43 variants) + 18 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 16 categorized template screens with 33 prototype reactions and 33 cloned `CONNECTOR` flow arrows, plus 54 competitor reference slots (43 uploaded, 11 pending) on `References` (`109:648`).
 
 ## Requirements
 
@@ -32,6 +32,14 @@ In Antigravity, the skill appears under Customizations and is invoked via `/brac
 ```
 
 ## Preview
+
+### Flows & Tracks Overview (`Templates` `1:37`)
+
+| View | Preview | View | Preview |
+|---|---|---|---|
+| Full Canvas (`Templates`) | [templates-overview.png](docs/preview/templates-overview.png) | Track В · Аккаунт и оплата | [track-v-account.png](docs/preview/track-v-account.png) |
+| Track А · Вход | [track-a-auth.png](docs/preview/track-a-auth.png) | Track Г · Состояния | [track-g-states.png](docs/preview/track-g-states.png) |
+| Track Б · Обучение | [track-b-learning.png](docs/preview/track-b-learning.png) | | |
 
 ### Reference Templates (`X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`)
 
@@ -61,9 +69,9 @@ Tokens intentionally kept in `Theme` / `Spacing & Sizing` for future scenarios: 
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.4.2`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.5.0`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
-- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `test-log.md`, `changelog.md`
+- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
 - `docs/preview/` — PNG previews of all 16 templates and 6 blind run screens
 - `USAGE.md` — designer quick-start guide & prompt examples
 - `SUBMISSION.md` — concise release summary for review

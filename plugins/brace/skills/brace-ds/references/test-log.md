@@ -88,3 +88,22 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Main File `X5s743ne0xaIgKKMMCRaTz` Full Overflow Scan:**
   - `Templates` (`1:37`, 16 frames): fixed `AI Prompt Chip` (`46:539`) on `15 / Lesson AI` (`46:521`) from fixed `180 px` to `layoutSizingHorizontal = "FILL"` (`343 px`). Re-scan across all 16 templates returned `0` overflows. Re-exported `docs/preview/15-lesson-ai.png` via `get_screenshot`.
   - `Tests` (`14:2`, 28 frames): found **1** overflow on `Test 11 / Lesson AI Open` (`20:185`) — `AI Prompt Chip` (`20:197`, fixed `180 px`, `"Why does range(3) stop at 2?"`, `textWidth: 169 > maxInner: 156`). Fixed `20:197` via `layoutSizingHorizontal = "FILL"` (`343 px`); re-scan across all 28 test frames returned `0` overflows.
+
+## v1.5.0 Verification (Track Layout, 33 Cloned Connectors & Competitor References)
+
+- **Audit Before -> After (`X5s743ne0xaIgKKMMCRaTz`):**
+  - `Components` (`8:3`): `rawFills: 0 -> 0`, `rawStrokes: 2 -> 2` (CONNECTOR templates `102:495`, `102:496`), `unstyledTexts: 0 -> 0`, `unboundSpacing: 62 -> 62`, `overflows: 0 -> 0`; `24` public components, `81` variables, `8` text styles verified.
+  - `Templates` (`1:37`): `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0`, `unstyledTexts: 0 -> 0`, `unboundSpacing: 32 -> 32` (`TopAppBar.paddingTop/Bottom=6`), `overflows: 0 -> 0`; **new layers (5 `Дорожка` headers, 16 `Card` annotations `А1`–`Г3`, 33 cloned `CONNECTOR`s): `0` raw fills, `0` raw strokes, `0` unstyled text, `0` unbound spacing, `0` overflows**; `33` prototype reactions, `0` broken links, `flowStartingPoints` preserved (`11:15` Flow 1, `18:382` Flow 2).
+  - `Tests` (`14:2`): `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0`, `unstyledTexts: 0 -> 0`, `unboundSpacing: 38 -> 38` (`TopAppBar`), `overflows: 0 -> 0`.
+- **Visual Check (`Templates` `1:37`):** captured & inspected `templates-overview.png`, `track-a-auth.png`, `track-b-learning.png`, `track-v-account.png`, and `track-g-states.png` (`docs/preview/`).
+- **Competitor References (`References` `109:648` & `references/benchmarks.md`):** scanned 55 files in `_refs_raw/`, deduplicated 1 MD5 duplicate (`12.47.03 (2).jpeg` == `12.47.03 (1).jpeg`), visually inspected all 55 frames in platform batches, created 54 unique slots on `References` (`109:648`) and uploaded **43/54** frames (`11` slots left un-uploaded by stop instruction: `109:673`, `109:676`, `109:678`, `109:680`, `109:682`, `109:684`, `109:686`, `109:755`, `109:757`, `109:759`, `109:761`), and logged Top-5 patterns for v1.6.0 (`[ИИ-гипотеза, требует апрува]`).
+- **Что НЕ проверено / не завершено автоматически:** `11/54` слотов на `References` (`109:648`) оставлены без картинок (не дозалиты из-за лимитов/ошибок base64 и команды остановки), раздел «Проверка человеком» ниже и колонка «Проверил человек» в `benchmarks.md` оставлены пустыми до ручной проверки человеком в Figma.
+
+## Проверка человеком
+
+| Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
+|---|---|---|---|
+| Читаемость всех подписей («Код · Название», «Когда: …», заметки и подписи стрелок) | | | |
+| Стрелки не проходят через чужие экраны и корректно отображаются в Figma | | | |
+| Все тексты на 16 экранах `Templates` и 28 фреймах `Tests` без обрезаний | | | |
+| Страница `References` и таблица `references/benchmarks.md` (апрув гипотез для v1.6.0) | | | |

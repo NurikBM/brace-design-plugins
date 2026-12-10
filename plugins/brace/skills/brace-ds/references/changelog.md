@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0] - 2026-12-10
+
+### Added
+- **Tracks & Screen Codes ([references/screens.md](screens.md), [references/flows.md](flows.md)):** added screen codes (`А1`–`Г3`), `"Когда:"` user-trigger descriptions, and `Код источника` / `Код цели` / `Подпись стрелки` columns across all 33 reactions.
+- **Templates Flow Map (`Templates` `1:37` in `X5s743ne0xaIgKKMMCRaTz`):** arranged the 16 unchanged screen frames into tracks А–Г (`1100 × 1412` spacing), added 5 track headers (`H1`), 16 `Card` annotations (`А1`–`Г3` + `Когда:` + note), and **33** cloned `CONNECTOR` nodes (`STRAIGHT`, `strokeWeight 4`, `ARROW_LINES` end cap, token strokes & caption pills) matching all 33 reactions.
+- **Competitor References (`References` page `109:648` & [references/benchmarks.md](benchmarks.md)):** added `_refs_raw/` to `.gitignore`, created 54 unique slots on `References` and uploaded 43/54 local screenshots (`31 Mimo + 12 Codecademy Go`; 11 slots left un-uploaded by user stop instruction; deduplicated 1 exact MD5 duplicate `12.47.03 (2).jpeg`), visually inspected all 55 frames in batches, documented `[ИИ-гипотеза, требует апрува]` decisions and Top-5 best practices for v1.6.0.
+- **Skill Rules & Audit/Connector Recipes ([SKILL.md](../../SKILL.md), [references/recipes.md](recipes.md), [references/test-log.md](test-log.md)):** added Rules **24** & **25**, Recipe **13** (self-contained `CONNECTOR` cloning with explicit error guard), empty `Проверка человеком` checklist in `test-log.md`, and track preview PNGs in `docs/preview/` (`templates-overview.png`, `track-*.png`).
+
+### Verification Audit (Before -> After in `X5s743ne0xaIgKKMMCRaTz`)
+- `Components` (`8:3`): `rawFills: 0 -> 0`, `rawStrokes: 2 -> 2` (`102:495`, `102:496`), `unstyledTexts: 0 -> 0`, `unboundSpacing: 62 -> 62`, `overflows: 0 -> 0`.
+- `Templates` (`1:37`): `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0`, `unstyledTexts: 0 -> 0`, `unboundSpacing: 32 -> 32` (`TopAppBar`), `overflows: 0 -> 0`; **new layers (headers, 16 `Card` annotations, 33 `CONNECTOR`s): `0` raw fills, `0` raw strokes, `0` unstyled text, `0` unbound spacing, `0` overflows**; `33` prototype reactions, `0` broken links, `flowStartingPoints` preserved (`11:15`, `18:382`).
+- `Tests` (`14:2`): `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0`, `unstyledTexts: 0 -> 0`, `unboundSpacing: 38 -> 38` (`TopAppBar`), `overflows: 0 -> 0`.
+
 ## [1.4.2] - 2026-11-28
 
 ### Fixed

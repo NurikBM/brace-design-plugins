@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.4.2)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.5.0)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -265,5 +265,50 @@ function auditScreens(page) {
     walk(screen);
   }
   return { rawFills, rawStrokes, unstyledTexts, overflows };
+}
+```
+
+## 13. Clone `CONNECTOR` Arrows from Reactions Table (`Templates` `1:37`)
+
+```js
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+const tpl = figma.root.children.find(p => p.id === "1:37");
+await figma.setCurrentPageAsync(tpl);
+
+// Locate any existing CONNECTOR in the file (fail explicitly if missing)
+const proto = figma.root.findOne(n => n.type === "CONNECTOR");
+if (!proto) {
+  throw new Error("No CONNECTOR node found in file. figma.createConnector() is unavailable in Plugin API; create one CONNECTOR in Figma UI or use fallback Line+ARROW_LINES.");
+}
+
+const accentSecondary = await figma.variables.importVariableByKeyAsync("1fbba309f8e71b5c4d1ec5ab63fdfd6d8ce716b4");
+const bgSurface = await figma.variables.importVariableByKeyAsync("cdac37893dd562150830b5dc7bf95a5a05089ac7");
+const textPrimary = await figma.variables.importVariableByKeyAsync("477b028c19aeda829e71bcc895bb3809968af2f9");
+
+// Example rows aligned with references/flows.md
+const edges = [
+  { srcId: "11:15", dstId: "46:348", startMag: "RIGHT", endMag: "LEFT", caption: "Нажал «Create account»" },
+  { srcId: "11:15", dstId: "11:32",  startMag: "BOTTOM", endMag: "TOP", caption: "Нажал «Sign In»" }
+];
+
+const created = [];
+for (const e of edges) {
+  const conn = proto.clone();
+  tpl.appendChild(conn);
+  tpl.insertChild(0, conn);
+  conn.name = "Стрелка · " + e.caption;
+  conn.connectorLineType = "STRAIGHT";
+  conn.connectorStartStrokeCap = "NONE";
+  conn.connectorEndStrokeCap = "ARROW_LINES";
+  conn.strokeWeight = 4;
+  conn.strokes = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", accentSecondary)];
+  conn.connectorStart = { endpointNodeId: e.srcId, magnet: e.startMag };
+  conn.connectorEnd = { endpointNodeId: e.dstId, magnet: e.endMag };
+  conn.text.fontName = { family: "Inter", style: "Regular" };
+  conn.text.fontSize = 12;
+  conn.text.characters = e.caption;
+  conn.text.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", textPrimary)];
+  conn.textBackground.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgSurface)];
+  created.push(conn.id);
 }
 ```

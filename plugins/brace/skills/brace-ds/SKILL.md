@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.4.2 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.5.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -33,6 +33,8 @@ description: "v1.4.2 — Design system skill for Brace (coding school mobile app
 21. **На экране `Checkout` ставь промо-`Toast` выше основной CTA-кнопки и включай поля `Expiry` / `CVC`:** пользователь должен видеть скидку и полную форму карты до нажатия оплаты.
 22. **При сборке многоэкранных сценариев привязывай переходы через `setReactionsAsync` (`actions: [...]`):** используй `SMART_ANIMATE` (`EASE_OUT`, `0.25s`) и `BACK` на `TopAppBar`.
 23. **Задавай `layoutSizingHorizontal = "FILL"` для `AI Prompt Chip` и следи за длиной текста:** компонент имеет фиксированную ширину `180 px` по умолчанию, поэтому длинный текст (больше ~20 символов) выходит за границы; ставь `FILL` на экране и держи подсказку в одну короткую строку (иначе переноси подробный текст в `Card`).
+24. **Строй обзорную карту `Templates` по дорожкам, кодам и живым стрелкам:** экраны группируй по дорожкам (шаг колонок `1100`, шаг рядов `высота + 600`, ветка под родительским экраном), не переименовывай фреймы, подписывай `Когда:` и краткой заметкой из `Card`, а стрелки клонируй **только из существующего `CONNECTOR`** (`STRAIGHT`, `strokeWeight 4`, наконечник на конце, цвет токеном, подпись словами пользователя, не пересекая чужие экраны; запасной вариант `Line + ARROW_LINES` допустим лишь при полном отсутствии `CONNECTOR` в файле).
+25. **Подкрепляй новые визуальные решения записью в `references/benchmarks.md` и апрувом человека:** ИИ не меняет шаблоны и не выбирает паттерны «по вкусу» без референса в `benchmarks.md` (`[ИИ-гипотеза, требует апрува]`) и явного «ок» от человека.
 
 ## Продуктовые правила (из UX Research)
 
@@ -92,5 +94,6 @@ description: "v1.4.2 — Design system skill for Brace (coding school mobile app
 | [references/screens.md](references/screens.md) | Перед созданием нового экрана — выбрать эталон из `Templates` |
 | [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
 | [references/flows.md](references/flows.md) | Карта переходов между 16 шаблонами и правила прототипирования (проверено) |
+| [references/benchmarks.md](references/benchmarks.md) | Скриншоты и паттерны конкурентов (`References` `109:648`), гипотезы для следующих версий |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |
