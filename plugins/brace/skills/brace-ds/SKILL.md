@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.6.1 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.7.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN): flow, секция, сценарий по брифу. Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -33,10 +33,11 @@ description: "v1.6.1 — Design system skill for Brace (coding school mobile app
 21. **На экране `Checkout` ставь промо-`Toast` выше основной CTA-кнопки и включай поля `Expiry` / `CVC`:** пользователь должен видеть скидку и полную форму карты до нажатия оплаты.
 22. **При сборке многоэкранных сценариев привязывай переходы через `setReactionsAsync` (`actions: [...]`):** используй `SMART_ANIMATE` (`EASE_OUT`, `0.25s`) и `BACK` на `TopAppBar`.
 23. **Задавай `layoutSizingHorizontal = "FILL"` для `AI Prompt Chip` и следи за длиной текста:** компонент имеет фиксированную ширину `180 px` по умолчанию, поэтому длинный текст (больше ~20 символов) выходит за границы; ставь `FILL` на экране и держи подсказку в одну короткую строку (иначе переноси подробный текст в `Card`).
-24. **Строй обзорную карту `Templates` по дорожкам, кодам, коротким стрелкам `STRAIGHT` и строкам «Далее:»:** экраны группируй по дорожкам (ориентир сетки `600 × 1200`, ветка под родительским экраном, заголовок над дорожкой), не переименовывай фреймы. Стрелки (`CONNECTOR`, клон с `strokeWeight 4`, `ARROW_LINES` на конце, цвет токеном, имя «Стрелка · <подпись>») рисуй **только `STRAIGHT`** и **только между соседними экранами сетки по горизонтали (`RIGHT→LEFT`) для переходов вперёд** (одинаковые пары `источник → цель` объединяй в 1 стрелку). Остальные переходы (`Далее`) пиши текстом в `Meta` карточки-заметки `Card` («Далее: <подпись> → <код цели>»), а все вкладки `BottomTabBar` и возвраты `BACK` выноси в одну карточку-легенду (`Card`) в левом верхнем углу вне сетки. **Критерий приёмки:** пересечений по `absoluteBoundingBox` стрелок с экранами, карточками, заголовками дорожек и легендой = `0`. Запасной вариант `Line + ARROW_LINES` допустим лишь при полном отсутствии `CONNECTOR` в файле.
+24. **Строй обзорную карту `Templates` по дорожкам, кодам, коротким стрелкам `STRAIGHT` и строкам «Далее:» ([references/arrows.md](references/arrows.md)):** экраны группируй по дорожкам (ориентир сетки `600 × 1200`, ветка под родительским экраном, заголовок над дорожкой), не переименовывай фреймы. Правила клонирования `CONNECTOR` (`strokeWeight 4`, `ARROW_LINES` на конце, цвет токеном, имя «Стрелка · <подпись>»), классификатор `стрелка / Далее / легенда` и проверка `0` пересечений по `absoluteBoundingBox` вынесены в [references/arrows.md](references/arrows.md); полная схема всех переходов живёт в FigJam.
 25. **Подкрепляй новые визуальные решения записью в `references/benchmarks.md` и апрувом человека:** ИИ не меняет шаблоны и не выбирает паттерны «по вкусу» без референса в `benchmarks.md` (`[ИИ-гипотеза, требует апрува]`) и явного «ок» от человека.
 26. **В квизах используй `Option Card` (`Result=None|Success|Error`), `Feedback Banner` и `Button State=Disabled` до выбора:** на стартовом `04 / Quiz` кнопка `Submit` неактивна при невыбранном ответе; на `16 / Quiz Feedback` неверный выбор отмечается `Result=Error`, верный — `Result=Success`, а пояснение выводится через `Feedback Banner` над `Continue`.
 27. **`Settings` всегда достижим из `Profile`, а рядом с CTA оплаты указывай снятие риска:** в `07 / Profile` включай `Show Trailing Action=true` с `Navigation / Settings` (`NAVIGATE -> 12 / Settings`), а на `Plans`/`Checkout` под кнопкой добавляй спокойную `Caption`-строку снятия риска без выдуманных цен и сроков.
+28. **Перед сборкой экранов фичи читай `features/<фича>/brief.md` и схему в FigJam:** бери коды экранов, сценарии, «Когда:» и подписи переходов из брифа и доски (`get_figjam`). Если брифа или схемы нет — предложи сначала запустить скилл `brace-brainstorm` и не собирай секцию по одному названию фичи.
 
 ## Продуктовые правила (из UX Research)
 
@@ -96,7 +97,8 @@ description: "v1.6.1 — Design system skill for Brace (coding school mobile app
 | [references/icons.md](references/icons.md) | Когда нужна иконка Lucide 24×24 (`nodeId` и `key`) |
 | [references/screens.md](references/screens.md) | Перед созданием нового экрана — выбрать эталон из `Templates` |
 | [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
-| [references/flows.md](references/flows.md) | Карта переходов между 16 шаблонами и правила прототипирования (проверено) |
+| [references/flows.md](references/flows.md) | Карта переходов между 18 шаблонами и 39 реакций прототипирования (проверено) |
+| [references/arrows.md](references/arrows.md) | Правила и скрипт клонирования `CONNECTOR`, классификатор `стрелка / Далее / легенда`, `0` пересечений |
 | [references/benchmarks.md](references/benchmarks.md) | Скриншоты и паттерны конкурентов (`References` `109:648`), гипотезы для следующих версий |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |

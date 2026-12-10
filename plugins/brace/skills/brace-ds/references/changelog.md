@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.7.0] - 2026-12-10
+
+### Added & Changed (Idea-to-Layout Workflow: `brace-brainstorm` + FigJam + `arrows.md`)
+- **Human Sign-Off Reconciliation (former `v1.6.2` documentation patch):** filled `2026-12-10 | подтвердил пользователь` across the 4 checked rows in [test-log.md](test-log.md) (`## Проверка человеком`) and marked `v1.6.1` human visual sign-off completed in [SUBMISSION.md](../../../../SUBMISSION.md).
+- **New Skill `brace-brainstorm`:** added [SKILL.md](../../brace-brainstorm/SKILL.md) (triggers: `брейншторм`, `идея`, `новая фича`, `сценарий`, `флоу`, `блок-схема`, `feature brief`; 8-step flow starting with 1-by-1 framing questions, `5+` options incl. subtract, assumption check, `"ок"` gate), [brief-template.md](../../brace-brainstorm/references/brief-template.md), and [flow-rules.md](../../brace-brainstorm/references/flow-rules.md).
+- **Feature Briefs & Editable FigJam Boards:**
+  - Added backdated brief [features/quiz-feedback/brief.md](../../../../features/quiz-feedback/brief.md) + [flow.mmd](../../../../features/quiz-feedback/flow.mmd) (`Б3`–`Б4`) grounded in `benchmarks.md` and `screens.md`.
+  - Generated & refined editable FigJam boards: [Brace Mobile — All 18 Screens & 39 Flows](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu) (`18/18` screens, `4` sections arranged cleanly in 2D grid, `39/39` transitions matching `flows.md`), and [Brace Empty Practice Flow (П1-П4)](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms) (`6` nodes, `5` connectors, expanded `296 px` clear horizontal gaps).
+  - Created [features/empty-practice/brief.md](../../../../features/empty-practice/brief.md) + [flow.mmd](../../../../features/empty-practice/flow.mmd) (`П1`–`П4`) after user `"ок"`.
+  - Fixed sandbox screen `01 / Forgot Password` (`2:273` in `ONxeQLa5r1EXiN5gSDHU6g`): switched `Input` (`2:290`) `layoutSizingVertical` `FIXED (76 px) -> HUG (92 px)`, giving clean `12 px` (`space/sm`) gap above `Send Reset Link` (`2:298`).
+  - Upgraded `Empty Practice (v1.7.0)` (`17:453` in `ONxeQLa5r1EXiN5gSDHU6g`) from fallback vectors to **live cloned `CONNECTOR`s** (`25:586`, `25:590`, `25:594`) from user sample `21:674` (`0` overlaps).
+- **Design Skill Extensions (`brace-ds`):** created [arrows.md](arrows.md) (`CONNECTOR` cloning rules, `Далее:`/`Легенда` handling, sandbox fallback `Line`/`Vector` rule), updated `Rule 24`, added **`Rule 28`** (mandatory brief + FigJam lookup before building feature screens), updated `SKILL.md` `description` triggers (`flow, секция, сценарий по брифу`), and updated [SUBMISSION.md](../../../../SUBMISSION.md), [README.md](../../../../README.md), and [USAGE.md](../../../../USAGE.md).
+
+### Audit Metrics (Before `v1.6.1` -> After `v1.7.0`)
+- **System & Skills:** skills `1 -> 2` (`brace-brainstorm`, `brace-ds`), iron rules `27 -> 28`, feature briefs `0 -> 2`, live FigJam boards `0 -> 2`.
+- **`X5s743ne0xaIgKKMMCRaTz` (`Templates` `1:37`):** `screens: 18 -> 18`, `reactions: 39 -> 39`, `brokenLinks: 0 -> 0`, `STRAIGHT` arrows `8 -> 8`, `connOverlaps: 0 -> 0`, `rawFills: 0 -> 0`, `rawStrokesUI: 0 -> 0`, `unstyledTexts: 0 -> 0`, `textOverflow: 0 -> 0`, `unboundSpacing: 36 -> 36` (`TopAppBar` `6 px`).
+- **Blind Verification (`ONxeQLa5r1EXiN5gSDHU6g`, section `17:453` `empty-practice`):** `4` screens (`П1`–`П4`), `56` instances (`0` detached), `4` reactions (`0` broken), `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `textOverflow: 0` (`375 px` & `320 px`), `verticalOverflow: 0`, `arrowOverlaps: 0`, `blockOverlaps: 0`, `unboundSpacing: 8` (`TopAppBar` `6 px` exception), `0` unbound spacing on custom wrappers/notes/labels; exported `docs/preview/empty-practice-*.png`.
+
 ## [1.6.1] - 2026-12-10
 
 ### Governance Lock & Fixes

@@ -1,0 +1,15 @@
+flowchart LR
+  start(["Открыл вкладку Practice"])
+  subgraph laneP ["П · Практика"]
+    p1["П1 · Practice Empty"]
+    p2["П2 · Course Catalog"]
+    p3["П3 · Lesson Save"]
+    p4["П4 · Practice Active"]
+  end
+  finish(["Начал практику"])
+
+  start --> p1
+  p1 -->|"Нажал «Browse Courses»"| p2
+  p2 -->|"Выбрал урок Python"| p3
+  p3 -->|"Нажал «Open Practice»"| p4
+  p4 -->|"Нажал «Start Practice»"| finish

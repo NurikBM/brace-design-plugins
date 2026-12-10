@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.6.1)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.7.0)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -269,6 +269,8 @@ function auditScreens(page) {
 ```
 
 ## 13. Classify Reactions, Clone Adjacent `STRAIGHT` `CONNECTOR`s & Verify 0 Overlaps (`Templates` `1:37`)
+
+> Канонические правила раскладки, классификатора `стрелка / Далее / легенда` и полного графа переходов в FigJam вынесены в [arrows.md](arrows.md).
 
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });

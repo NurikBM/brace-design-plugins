@@ -1,9 +1,11 @@
-# Brace Design System Plugin (`v1.6.1`)
+# Brace Design System Plugin (`v1.7.0`)
 
-Agent skill and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
+Agent skills (`brace-brainstorm` + `brace-ds`) and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
 - **Figma System & Icons File:** `X5s743ne0xaIgKKMMCRaTz`
 - **Source Web Reference (Read-Only):** `S1yLTTLnRo0xlNJjWY6hxq`
+- **FigJam Full Flow (18 Screens, 39 Transitions):** [Brace Mobile — All 18 Screens & 39 Flows](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
+- **FigJam Feature Flow (`empty-practice`, `П1`–`П4`):** [Brace Empty Practice Flow (П1-П4)](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)
 - **Design System Scale:** 25 public components (49 variants) + 19 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 18 categorized template screens with 39 prototype reactions (`8` adjacent `STRAIGHT` flow arrows, `18` `Далее:` links, `13` in `Легенда`), plus 54/54 competitor reference frames fitted in `References` (`109:648`).
 - **Known Spacing Exception:** base audit `unboundSpacing` (`Components: 62`, `Templates: 36`, `Tests: 48`) stems from fixed `6 px` top/bottom padding inside `TopAppBar` (plus `COMPONENT_SET` wrappers in `Components`); preserved unchanged without modifying components, while all new layers have `0` unbound spacing.
 
@@ -11,6 +13,15 @@ Agent skill and Figma token/component reference plugin for **Brace** — a dark-
 
 - Access to the published **Brace Mobile** Figma library and templates file (`X5s743ne0xaIgKKMMCRaTz`), from which the agent reads exact copy, spacing, and reference layouts by node ID.
 - Figma MCP integration (`use_figma`, `get_screenshot`, `create_new_file`).
+
+## Workflow: Two Skills Sequentially (`brace-brainstorm` → `brace-ds`)
+
+1. **`/brace-brainstorm`** — frames the problem one question at a time, diverges (`5+` solutions), validates assumptions, converges to a coded screen list (`А1`, `Б2.1`), waits for your `"ok"`, writes `features/<feature>/brief.md`, and generates the FigJam flowchart (`generate_diagram`).
+2. **`/brace-ds`** — reads `features/<feature>/brief.md` + the FigJam board (`get_figjam`), lays out the dark `375×812` section with lane headers, screen codes, `"Когда:"` labels, notes, `320 px` verification, and `STRAIGHT` arrows (`arrows.md`, `0` overlaps).
+
+Prompt sequence:
+- Step 1: `/brace-brainstorm Фича empty-practice: пустое состояние вкладки Practice и первый сохранённый урок`
+- Step 2 (after `brief.md` & FigJam link): `/brace-ds Собери секцию и экраны по features/empty-practice/brief.md и схеме FigJam`
 
 ## Installation
 
@@ -64,6 +75,9 @@ In Antigravity, the skill appears under Customizations and is invoked via `/brac
 | `02 / Quiz Result` | [blind-02-quiz-result.png](docs/preview/blind-02-quiz-result.png) | `05 / Dashboard` | [blind-05-dashboard.png](docs/preview/blind-05-dashboard.png) |
 | `03 / Lesson AI` | [blind-03-lesson-ai.png](docs/preview/blind-03-lesson-ai.png) | `06 / Certificate` | [blind-06-certificate.png](docs/preview/blind-06-certificate.png) |
 | `Quiz Wrong Feedback (v1.6.0)` | [blind-v160-quiz-feedback.png](docs/preview/blind-v160-quiz-feedback.png) | `Plans Benefits (v1.6.0)` | [blind-v160-plans.png](docs/preview/blind-v160-plans.png) |
+| `Empty Practice Section (v1.7.0)` | [empty-practice-section.png](docs/preview/empty-practice-section.png) | `П1 · Practice Empty` | [empty-practice-p1.png](docs/preview/empty-practice-p1.png) |
+| `П2 · Course Catalog` | [empty-practice-p2.png](docs/preview/empty-practice-p2.png) | `П3 · Lesson Save` | [empty-practice-p3.png](docs/preview/empty-practice-p3.png) |
+| `П4 · Practice Active` | [empty-practice-p4.png](docs/preview/empty-practice-p4.png) | | |
 
 ## Reserved Tokens
 
@@ -84,10 +98,12 @@ git config core.hooksPath .githooks
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.6.1`)
-- `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
-- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.7.0`)
+- `plugins/brace/skills/brace-brainstorm/` — product brainstorming skill (`SKILL.md`, `brief-template.md`, `flow-rules.md`)
+- `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules (`28` iron + `7` UX rules) & component catalog
+- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `arrows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
+- `features/` — feature briefs and Mermaid backups (`quiz-feedback/`, `empty-practice/`)
 - `AGENTS.md`, `.githooks/pre-commit`, `scripts/` — release governance lock & Git hook installers
-- `docs/preview/` — PNG previews of all templates and blind run screens
-- `USAGE.md` — designer quick-start guide & prompt examples
+- `docs/preview/` — PNG previews of templates, tracks, blind runs, and `empty-practice` section
+- `USAGE.md` — designer quick-start guide & sequential prompt examples
 - `SUBMISSION.md` — concise release summary for review

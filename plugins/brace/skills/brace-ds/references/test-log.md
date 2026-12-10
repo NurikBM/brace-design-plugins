@@ -164,12 +164,36 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
   - Интерактивный проклик 39 реакций и поведения `CLOSE` в Presentation Mode UI Figma не выполнялся программно.
   - Четыре пункта ручной приёмки в разделе «Проверка человеком» ниже оставлены пустыми до подтверждения пользователем.
 
+## v1.7.0 Verification (Idea-to-Layout Pipeline: `brace-brainstorm`, FigJam & `empty-practice` Blind Run)
+
+- **Baseline Before (`v1.6.1` in `X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`):** `screens: 18`, `connectors: 8` (`STRAIGHT`), `connOverlaps: 0`, `totalReactions: 39`, `brokenReactions: 0`, `flowStartingPoints: ["11:15", "18:382"]`, `rawFills: 0`, `rawStrokesUI: 0`, `unstyledTexts: 0`, `unboundSpacing: 36`, `textOverflow: 0`.
+- **FigJam Flow Verification (`use_figma` read-only):**
+  - Full Flow Board ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)): `nodeCount: 18` (`А1`–`Г3` `1:1` match with `screens.md`), `sections: ["А · Вход", "Б · Обучение", "В · Аккаунт и оплата", "Г · Состояния"]`, `connectorCount: 39` (all 39 actual transitions from `flows.md`; note prompt's `33` referred to `v1.5.2` count prior to `v1.6.0` `#34–#39`).
+  - `empty-practice` Board ([zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)): `nodeCount: 6` (`П1`–`П4` + `Start`/`Finish` ovals), `connectorCount: 5`, `sections: ["П · Практика"]`.
+- **Blind Subagent Run (`ONxeQLa5r1EXiN5gSDHU6g`, Page `17:452` `Empty Practice (v1.7.0)`, Section `17:453` `2303 × 1334`):**
+  - **Built via skill docs + `brief.md` + `get_figjam` (`П1` `17:455`, `П2` `17:509`, `П3` `17:571`, `П4` `17:618`):** `56` instances (`0` detached), `4` reactions (`П1 ActionButton -> П2`, `П2 Python Basics Card -> П3`, `П3 TopAppBar -> BACK`, `П3 Open Practice -> П4`, `0` broken).
+  - **Audit (`375×812` & temp `320×812` clones):** `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `textOverflow: 0` (`375` & `320 px`), `verticalOverflow: 0`, `arrowOverlaps: 0`, `blockOverlaps: 0`, `unboundSpacing: 8` (`TopAppBar` `6 px` exception across 4 screens; `0` on custom containers/headers/notes).
+  - **FigJam Layout & Readability Fixes (`use_figma` + `figma-use-figjam`):**
+    - `zCJLKUXPAL8o1H6w0iG8Ms` (`empty-practice`): expanded clear gaps between `П1`–`П4` shapes (`128 -> 296 px`) with `STRAIGHT` arrows (`4 px`), eliminating label collisions with node borders.
+    - `FSnmPb83JJXK1OjSTTprmu` (`18 Screens & 39 Flows`): compressed ELK's wide `5988 × 1017` layout into balanced 2D section grid (`А` top, `Г` left, `Б` middle, `В` bottom-left), recreated 39 connectors via `figma.createConnector()` without stale ELK waypoints, and separated magnets so forward/back labels don't overlap.
+  - **Live Cloned `CONNECTOR` Upgrade & `01 / Forgot Password` Fix (`ONxeQLa5r1EXiN5gSDHU6g`):**
+    - `01 / Forgot Password` (`2:273`): switched `Input` (`2:290`) `layoutSizingVertical` `FIXED -> HUG` (`76 -> 92 px`), separating `Helper` (`"Check spam folder if not received"`) from `Button` (`2:298`) by `12 px` (`gapPx: 12`, `fpOverflows: 0`).
+    - Replaced fallback `Vector` arrows (`18:573`–`18:575`) in section `17:453` with **3 live cloned `CONNECTOR`s** (`25:586`, `25:590`, `25:594`) from user-pasted `21:674` (`connectorCount: 3`, `arrowOverlaps: 0`). Post-final-edit audit on `17:453`: `instances: 56`, `detached: 0`, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `textOverflow: 0`, `topBarPadCount: 8`, `unboundSpacingOther: 0`, `totalReactions: 4`, `brokenReactions: 0`.
+    - Still observed on live test in `ONxeQLa5r1EXiN5gSDHU6g`: `text/secondary` (`8d072489...`) & `Action / Search` (`8bd1503a...`) direct `import*ByKeyAsync` return `not found` (keys verified present & publishable in `X5s743ne0xaIgKKMMCRaTz`, likely library publish/sync state in sandbox).
+  - **Previews saved & visually verified:** `docs/preview/empty-practice-section.png` (updated with live `CONNECTOR`s), `empty-practice-p1.png`..`p4.png`.
+- **Что НЕ проверено:**
+  - Интерактивный проклик 4 реакций `П1→П4` в Presentation Mode UI Figma (причина: проверялись программно `reactions`/`destinationId`, не кликом в Present).
+  - Прямой импорт `text/secondary` и `Action / Search` в `ONxeQLa5r1EXiN5gSDHU6g` после следующего Publish библиотеки `X5s743ne0xaIgKKMMCRaTz`.
+  - Две новые строки ручной приёмки в таблице ниже оставлены пустыми до подтверждения пользователем.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
-| `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | да | | |
-| `17 / Cheat Sheet` (`144:642`): отступы шторки поверх затемнённого `04 / Quiz`, список команд и кнопка `Close` | да | | |
-| `05 / Quiz Result` (`11:129`): читаемость 3 KPI-блоков и списка концептов `Success`/`Error` (вкл. `320 px`) | да | | |
-| `07 / Profile` + `12 / Settings` + `09 / Plans` (`11:180`, `46:428`, `18:382`): переход шестерёнкой, `Delete Account`, 4 преимущества Pro и подпись снятия риска | да | | |
+| `Доски FigJam` (`FSnmPb83JJXK1OjSTTprmu`, `zCJLKUXPAL8o1H6w0iG8Ms`) и брифы `features/quiz-feedback` + `features/empty-practice` | да | 2026-12-10 | подтвердил пользователь |
+| `Секция empty-practice` (`17:453` в `ONxeQLa5r1EXiN5gSDHU6g`): коды `П1`–`П4`, «Когда:», заметки, стрелки и превью `docs/preview/` | да | 2026-12-10 | подтвердил пользователь |
+| `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | да | 2026-12-10 | подтвердил пользователь |
+| `17 / Cheat Sheet` (`144:642`): отступы шторки поверх затемнённого `04 / Quiz`, список команд и кнопка `Close` | да | 2026-12-10 | подтвердил пользователь |
+| `05 / Quiz Result` (`11:129`): читаемость 3 KPI-блоков и списка концептов `Success`/`Error` (вкл. `320 px`) | да | 2026-12-10 | подтвердил пользователь |
+| `07 / Profile` + `12 / Settings` + `09 / Plans` (`11:180`, `46:428`, `18:382`): переход шестерёнкой, `Delete Account`, 4 преимущества Pro и подпись снятия риска | да | 2026-12-10 | подтвердил пользователь |
 | Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Все 54 гипотезы и 54/54 кадра подтверждены пользователем в v1.5.1 |
