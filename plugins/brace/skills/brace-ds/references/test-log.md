@@ -114,11 +114,40 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Visual Verification:** re-exported and visually inspected `templates-overview.png`, `track-a-auth.png`, `track-b-learning.png`, `track-v-account.png`, and `track-g-states.png` (`docs/preview/`).
 - **Что НЕ проверено автоматически:** интерактивный проклик 33 реакций в Presentation Mode UI Figma (проверялись свойства `reactions` и `destinationId` через Plugin API), а также ручная визуальная приёмка человеком обновлённой `v1.5.2` карты `Templates`.
 
+## v1.6.0 Phase 1 Verification (Before & After Audit, Pending Library Publish)
+
+- **Step 0 Baseline (`Before` v1.5.2 in `X5s743ne0xaIgKKMMCRaTz`):**
+  - Keys snapshot: `70` live keys verified matching `keys.md`.
+  - `Components` (`8:3`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 62` (`TopAppBar` `6 px` + `COMPONENT_SET` wrappers), `overflows: []`.
+  - `Templates` (`1:37`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 32`, `overflows: []`, `reactionCount: 33`, `connectorCount: 6`, `connOverlaps: 0`.
+  - `Tests` (`14:2`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 38`, `overflows: []`.
+- **Phase 1 Changes (`Steps 1–3`):**
+  - Components (`8:3`) & Icons (`8:87`): added `Navigation / Settings` (`143:930`, key `5d5bf936854f56d369ee3980a0926519fbc10e45`, icons `18 -> 19`), added `Result=None|Success|Error` variants on `Option Card` (`18:317`: `143:933`..`143:942`), added `Feedback Banner` (`143:957`: `Tone=Success|Error`, public components `24 -> 25`), added `Show Trailing Action#143:14` + `Trailing Icon#143:15` on `TopAppBar` (`9:133`); `Button` (`9:110`) already contained `State=Disabled` (`9:22`, `9:34`, `9:58`, `9:70`, `9:94`, `9:106`). Preserved all old keys (`mismatchedKeys: []`).
+  - Templates (`1:37`): added `16 / Quiz Feedback` (`144:589`, `Б3.1`) & `17 / Cheat Sheet` (`144:642`, `Б3.2`), updated `04 / Quiz` (`11:97` Disabled Submit + BookOpen), `05 / Quiz Result` (`11:129` 3 KPIs + Concepts), `07 / Profile` (`11:180` Settings action), `09 / Plans` (`18:382` 4 checkmarks + risk note), `11 / Checkout` (`46:396` risk note), `12 / Settings` (`46:428` Privacy Policy, Terms, Restore, Delete Account, `Brace v1.6.0`).
+  - Tests (`14:2`): added `Test 29` (`143:1057`), `Test 30` (`143:1094`), `Test 31` (`143:1137`), `Test 32` (`144:1242`, 320px Quiz Result), `Test 33` (`144:1293`, 320px Settings).
+- **Phase 1 Audit (`After` in `X5s743ne0xaIgKKMMCRaTz`):**
+  - `Components` (`8:3`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 62`, `overflows: []`.
+  - `Templates` (`1:37`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 36` (`+4` from `TopAppBar` `6 px` in `16 / Quiz Feedback` & `17 / Cheat Sheet` `BackgroundScreen`), `overflows: []`, `connectorCount: 8` (`STRAIGHT`), `connOverlaps: 0`, `blockOverlaps: 0`, `reactionCount: 39`, `brokenLinks: []`, `flowStartingPoints: ["11:15", "18:382"]`.
+  - `Tests` (`14:2`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 48` (`+10` from `TopAppBar` `6 px` across 5 new test screens), `overflows: []`.
+- **Visual Verification:** captured & inspected `16 / Quiz Feedback`, `17 / Cheat Sheet`, `05 / Quiz Result`, `07 / Profile`, `09 / Plans`, `11 / Checkout`, `12 / Settings`, and full `Templates` (`1:37`); caught and fixed missing `componentPropertyReferences` on cloned `Option Card` variants (`143:933`..`143:942`) and `17 / Cheat Sheet` `Overlay` bottom-sheet `FIXED 812 px` height.
+- **Pending Phase 2 (после Publish библиотеки):** сверка `get_libraries` / `search_design_system`, слепой прогон 2 экранов в песочнице/новом файле, экспорт финальных `docs/preview/*.png`, синхронизация `v1.6.0` и `git commit` / `tag`.
+
+## v1.6.0 Verification (Phase 2 — Published Library, Blind Run & Release)
+
+- **Published Library Verification (`get_libraries` + `search_design_system` on `Brace Mobile`):** confirmed updated assets (`Feedback Banner` `c9c1ea3b83812df96e48dee060aae46431582032`, `Option Card` `dc12b3eac047415e8b09f9895a57fd5906fb9a96`, `TopAppBar` `2c0af8d43766c2db433bb00f90102dfbb0bbf474`, `Navigation / Settings` `5d5bf936854f56d369ee3980a0926519fbc10e45`, `Button` `e6a65deef06848f4af611d68a01b9c91db423de8`) live in published library; [keys.md](keys.md) updated to `v1.6.0`.
+- **Blind Run in `Brace Test Sandbox` (`ONxeQLa5r1EXiN5gSDHU6g`, isolated subagent via `SKILL.md` only):**
+  - `12:423` (`Blind v1.6.0 / Quiz Wrong Feedback`): `13` instances, `0` detached, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 2` (`TopAppBar` `6 px` exception), `overflows: 0`, `verticalOverflow: 0` on both `375×812` and `320×812`.
+  - `12:489` (`Blind v1.6.0 / Plans Benefits`): `12` instances, `0` detached, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 2` (`TopAppBar` `6 px` exception), `overflows: 0`, `verticalOverflow: 0` on both `375×812` and `320×812`.
+  - Exported and inspected `docs/preview/blind-v160-quiz-feedback.png` and `docs/preview/blind-v160-plans.png`.
+- **Preview Exports (`docs/preview/`):** updated `04-quiz.png`, `05-quiz-result.png`, `07-profile.png`, `09-plans.png`, `11-checkout.png`, `12-settings.png`, `16-quiz-feedback.png`, `17-cheat-sheet.png`, `templates-overview.png`, `track-b-learning.png`, `track-v-account.png`.
+- **Что НЕ проверено автоматически:** интерактивный проклик всех 39 реакций в Figma Presentation Mode UI; ручная приёмка новых экранов человеком в таблице ниже.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
-| Читаемость всех подписей («Код · Название», «Когда: …», «Далее: …», `Легенда` и 6 стрелок) | | | |
-| Отсутствие пересечений стрелок с экранами, карточками и заголовками на `Templates` (`1:37`) | | | |
-| Все тексты на 16 экранах `Templates` и 28 фреймах `Tests` без обрезаний | | | |
+| `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | | | |
+| `17 / Cheat Sheet` (`144:642`): отступы шторки поверх затемнённого `04 / Quiz`, список команд и кнопка `Close` | | | |
+| `05 / Quiz Result` (`11:129`): читаемость 3 KPI-блоков и списка концептов `Success`/`Error` (вкл. `320 px`) | | | |
+| `07 / Profile` + `12 / Settings` + `09 / Plans` (`11:180`, `46:428`, `18:382`): переход шестерёнкой, `Delete Account`, 4 преимущества Pro и подпись снятия риска | | | |
 | Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Все 54 гипотезы и 54/54 кадра подтверждены пользователем в v1.5.1 |

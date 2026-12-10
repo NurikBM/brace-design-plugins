@@ -1,21 +1,21 @@
-# Brace — Component Keys (Complete, v1.2.2)
+# Brace — Component Keys (Complete, v1.6.0)
 
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
-Generated programmatically from Figma `node.key` and `componentPropertyDefinitions`.
+Verified against published library `Brace Mobile` (`search_design_system`) and `node.key` / `componentPropertyDefinitions`.
 
-## Public Components & Component Sets (24)
+## Public Components & Component Sets (25)
 
 | Component | Type | Node ID | Key | Properties (with API suffix) |
 |---|---|---|---|---|
 | `Button` | `COMPONENT_SET` | `9:110` | `e6a65deef06848f4af611d68a01b9c91db423de8` | `Variant` (Primary/Secondary/Ghost), `Size` (md/lg), `State` (Default/Pressed/Disabled), `Label#9:0` (TEXT), `Show Icon#9:28` (BOOLEAN), `Icon#9:56` (INSTANCE_SWAP) |
 | `Badge` | `COMPONENT_SET` | `9:119` | `9968e3ab6e21438021e638f29f9a6205b2924b1b` | `Tone` (Accent/Success/Warning/Error), `Label#9:84` (TEXT) |
 | `Input` | `COMPONENT_SET` | `9:132` | `9a8eed369b75156fa5eaebe4178a2ad28c5270c5` | `State` (Default/Focused/Error/Disabled), `Label#9:89` (TEXT), `Value#9:93` (TEXT), `Show Trailing Icon#44:3` (BOOLEAN), `Trailing Icon#44:8` (INSTANCE_SWAP), `Show Helper#44:13` (BOOLEAN), `Helper#44:18` (TEXT) |
-| `TopAppBar` | `COMPONENT` | `9:133` | `2c0af8d43766c2db433bb00f90102dfbb0bbf474` | `Title#9:97` (TEXT), `Show Back#9:98` (BOOLEAN) |
+| `TopAppBar` | `COMPONENT` | `9:133` | `2c0af8d43766c2db433bb00f90102dfbb0bbf474` | `Title#9:97` (TEXT), `Show Back#9:98` (BOOLEAN), `Show Trailing Action#143:14` (BOOLEAN), `Trailing Icon#143:15` (INSTANCE_SWAP) |
 | `Card` | `COMPONENT` | `9:163` | `18e8ad25df0bd11cd4d23d42d1e93f41b45ca268` | `Title#9:105` (TEXT), `Subtitle#9:106` (TEXT), `Meta#9:107` (TEXT) |
 | `ProgressBar` | `COMPONENT` | `9:167` | `4215528c27c64f3d67b2f55f84fe5159f244dc44` | `Label#9:108` (TEXT), `Complete#44:0` (BOOLEAN) |
 | `Checkbox` | `COMPONENT_SET` | `18:301` | `e3811ae8f89e468a33f55fdb33b71ae2046c01db` | `Checked` (True/False), `Label#18:0` (TEXT) |
 | `Switch` | `COMPONENT_SET` | `18:310` | `f178bbaff4a76eb0db26011ca84b9281871136b6` | `On` (True/False), `Label#18:3` (TEXT) |
-| `Option Card` | `COMPONENT_SET` | `18:317` | `dc12b3eac047415e8b09f9895a57fd5906fb9a96` | `Selected` (True/False), `Title#18:6` (TEXT), `Subtitle#18:9` (TEXT) |
+| `Option Card` | `COMPONENT_SET` | `18:317` | `dc12b3eac047415e8b09f9895a57fd5906fb9a96` | `Selected` (True/False), `Result` (None/Success/Error), `Title#18:6` (TEXT), `Subtitle#18:9` (TEXT) |
 | `AI Prompt Chip` | `COMPONENT` | `18:318` | `686986a31228a09ef1892425ae0e8d4076bd3988` | `Label#18:12` (TEXT) |
 | `Code Window` | `COMPONENT` | `18:322` | `d1327c245c7c1c181bccb3c6fa26eb56219fe2c9` | `Filename#18:13` (TEXT), `Code#18:14` (TEXT) |
 | `Divider` | `COMPONENT` | `18:327` | `b0dd8d0864c18f84d81727661155c84eead18d91` | — |
@@ -31,6 +31,7 @@ Generated programmatically from Figma `node.key` and `componentPropertyDefinitio
 | `Avatar` | `COMPONENT_SET` | `45:78` | `cbd1e88f24d5565fb7531d09ca3d164aacda6ee8` | `Size` (40/64), `Initials#45:20` (TEXT) |
 | `StatusBar` | `COMPONENT` | `45:79` | `7a22f8fc3c0c5c15c48b8c960c20422f619fd5a6` | — |
 | `HomeIndicator` | `COMPONENT` | `45:85` | `7af01032811dc8afd649a9a6f67815e3f90286d0` | — |
+| `Feedback Banner` | `COMPONENT_SET` | `143:957` | `c9c1ea3b83812df96e48dee060aae46431582032` | `Tone` (Success/Error), `Title#143:8` (TEXT), `Body#143:11` (TEXT) |
 
 ## Button Variants (18)
 
@@ -55,7 +56,7 @@ Generated programmatically from Figma `node.key` and `componentPropertyDefinitio
 | `Variant=Ghost, Size=lg, State=Pressed` | `9:102` | `f05bdc5c460f73eead78c3418b8ead7d30c3fce0` |
 | `Variant=Ghost, Size=lg, State=Disabled` | `9:106` | `39c405baa59859fc729302a1b7756570e8c916c7` |
 
-## Other Component Set Variants (25)
+## Other Component Set Variants (31)
 
 | Component / Variant | Node ID | Key |
 |---|---|---|
@@ -71,8 +72,14 @@ Generated programmatically from Figma `node.key` and `componentPropertyDefinitio
 | `Checkbox / Checked=False` | `18:298` | `78c7121873758868607cb5f2e60af418fc268999` |
 | `Switch / On=True` | `18:302` | `ba3aa7259a6648f8c96273c0f4df917293a56f5f` |
 | `Switch / On=False` | `18:306` | `eb9756b1c140451c970e0647d576bc0f6dfa7108` |
-| `Option Card / Selected=True` | `18:311` | `d55fdade21978f60fc3246548b3ade4139c6456f` |
-| `Option Card / Selected=False` | `18:314` | `9652cfbff619d13e271d1f495d3539b99fbd158f` |
+| `Option Card / Selected=True, Result=None` | `18:311` | `d55fdade21978f60fc3246548b3ade4139c6456f` |
+| `Option Card / Selected=False, Result=None` | `18:314` | `9652cfbff619d13e271d1f495d3539b99fbd158f` |
+| `Option Card / Selected=True, Result=Success` | `143:933` | `4c4862540facbcf0df5940409d0c6d6e4bc3ae36` |
+| `Option Card / Selected=False, Result=Success` | `143:936` | `cd027f5b0feaa769335b4ebf4147638c7b551b5f` |
+| `Option Card / Selected=True, Result=Error` | `143:939` | `64b66d9a4b61b3fa5eb3364a5fbefc38c773b897` |
+| `Option Card / Selected=False, Result=Error` | `143:942` | `dfc5612b32cc159a364186dd0b3e034a407622cc` |
+| `Feedback Banner / Tone=Success` | `143:945` | `20318214af66ad38f78f642f92495cfcc3d6f0a4` |
+| `Feedback Banner / Tone=Error` | `143:951` | `06c13d85012f55cf4443b93d1fca0c798074b1d4` |
 | `Tabs/Toggle / Active=First` | `23:445` | `ef85c0a224043e398ef2080908d628d813393150` |
 | `Tabs/Toggle / Active=Second` | `23:450` | `63af17333ddc9a1655c8976b1b9650af66b91950` |
 | `BottomTabBar / Active=Courses` | `9:147` | `c2dd36271cefe7dd66fb044467a42158727d905d` |

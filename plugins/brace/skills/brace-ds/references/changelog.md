@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.6.0] - 2026-12-10
+
+### Added & Changed (All 5 Approved Benchmark Patterns)
+- **Components & Icons (`X5s743ne0xaIgKKMMCRaTz`, `Components` `8:3` & `Foundations` `8:87`):**
+  - Added `Navigation / Settings` (`143:930`, key `5d5bf936854f56d369ee3980a0926519fbc10e45`, icons `18 -> 19`).
+  - Added `Result = None | Success | Error` variant property to `Option Card` (`18:317`: 4 new variants `143:933`..`143:942` using `status/success[-subtle]` & `status/error[-subtle]`; preserved keys of `18:311` and `18:314`).
+  - Added new `COMPONENT_SET` `Feedback Banner` (`143:957`, key `c9c1ea3b83812df96e48dee060aae46431582032`, `Tone=Success|Error`, `Title#143:8`, `Body#143:11`, public components `24 -> 25`).
+  - Added `Show Trailing Action#143:14` (`BOOLEAN`, default `false`) and `Trailing Icon#143:15` (`INSTANCE_SWAP`) to `TopAppBar` (`9:133`, preserving key `2c0af8...`).
+  - Added `Test 29`–`Test 33` (`143:1057`, `143:1094`, `143:1137`, `144:1242`, `144:1293`) on `Tests` (`14:2`).
+- **Templates (`1:37`, `16 -> 18` screens):**
+  - Updated `04 / Quiz` (`11:97` — Submit in `Disabled` state + `BookOpen` cheat-sheet action), `05 / Quiz Result` (`11:129` — 3 KPI `MetricsRow` + `ConceptSummaryList` with `Success`/`Error` badges), `07 / Profile` (`11:180` — `Settings` gear navigation), `09 / Plans` (`18:382` — 4 Pro benefit check items + risk reassurance caption), `11 / Checkout` (`46:396` — risk reassurance caption), `12 / Settings` (`46:428` — `Privacy Policy`, `Terms of Service`, `Restore Subscription`, `Delete Account` via error tokens, `Brace v1.6.0`).
+  - Added `16 / Quiz Feedback` (`144:589`, `Б3.1`) and `17 / Cheat Sheet` (`144:642`, `Б3.2`), re-arranged Track Б branches cleanly (`0` overlaps), added `Аннотация · Б3.1`/`Б3.2` and `2` new `STRAIGHT` arrows (`16→17`, `07→12`).
+- **Docs & Rules:** added Rules **26** & **27** ([SKILL.md](../../SKILL.md)), Recipe **14** ([recipes.md](recipes.md)), updated [keys.md](keys.md), [icons.md](icons.md), [screens.md](screens.md), [flows.md](flows.md), [benchmarks.md](benchmarks.md), [test-log.md](test-log.md), [README.md](../../../../README.md), [SUBMISSION.md](../../../../SUBMISSION.md), and exported updated PNGs in `docs/preview/`.
+
+### Audit Metrics (Before `v1.5.2` -> After `v1.6.0`)
+- **Scale:** public components `24 -> 25`, variants `43 -> 49`, icons `18 -> 19`, templates `16 -> 18`, tests `28 -> 33`, prototype reactions `33 -> 39`, `STRAIGHT` arrows `6 -> 8`.
+- **Quality (`Components` / `Templates` / `Tests`):** `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0`, `unstyledTexts: 0 -> 0`, `overflows: 0 -> 0`, `connOverlaps: 0 -> 0`, `blockOverlaps: 0 -> 0`, `brokenLinks: 0 -> 0`, old keys preserved (`mismatchedKeys: 0`). Base `unboundSpacing` exception (`TopAppBar` `6 px` padding + `COMPONENT_SET` wrappers): `62 -> 62` (`Components`), `32 -> 36` (`Templates`), `38 -> 48` (`Tests`); `0` unbound spacing in all new custom frames.
+- **Blind Verification (`ONxeQLa5r1EXiN5gSDHU6g`):** `12:423` (`Quiz Wrong Feedback`) and `12:489` (`Plans Benefits`) built from published keys & audited at `375×812` and `320×812` (`0` defects).
+
 ## [1.5.2] - 2026-12-10
 
 ### Fixed & Changed

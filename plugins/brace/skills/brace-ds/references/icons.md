@@ -1,4 +1,4 @@
-# Brace — Icons (18)
+# Brace — Icons (19)
 
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Foundations`, `8:2`, Frame: `Icons (Lucide 24x24)`, `8:87`).
 Style: Lucide-style linear icons (`https://lucide.dev`), 24×24 grid, 2px rounded stroke bound to `Theme / text/primary`.
@@ -23,3 +23,4 @@ Style: Lucide-style linear icons (`https://lucide.dev`), 24×24 grid, 2px rounde
 | `Status / Info` | `18:215` | `2809bd7b2aebf8632df863e0a7f3159328e4e89a` | Informational hint / plan details |
 | `Code / Terminal` | `8:102` | `373869327fa8e884ec9a53dbc98c76da50898120` | Code block / coding track |
 | `System / Lock` | `18:217` | `78e7871f25e1a27e33bb450a60d1109d2be27c11` | Locked module / security |
+| `Navigation / Settings` | `143:930` | `5d5bf936854f56d369ee3980a0926519fbc10e45` | Settings action in Profile `TopAppBar` |

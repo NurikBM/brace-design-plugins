@@ -1,11 +1,11 @@
-# Brace Design System Plugin (`v1.5.2`)
+# Brace Design System Plugin (`v1.6.0`)
 
 Agent skill and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
 - **Figma System & Icons File:** `X5s743ne0xaIgKKMMCRaTz`
 - **Source Web Reference (Read-Only):** `S1yLTTLnRo0xlNJjWY6hxq`
-- **Design System Scale:** 24 public components (43 variants) + 18 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 16 categorized template screens with 33 prototype reactions (`6` adjacent `STRAIGHT` flow arrows, `14` `Далее:` links, `13` in `Легенда`), plus 54/54 competitor reference frames fitted in `References` (`109:648`).
-- **Known Spacing Exception:** base audit `unboundSpacing` (`Components: 62`, `Templates: 32`, `Tests: 38`) stems from fixed `6 px` top/bottom padding inside `TopAppBar` (plus `COMPONENT_SET` wrappers in `Components`); preserved unchanged without modifying components, while all new layers have `0` unbound spacing.
+- **Design System Scale:** 25 public components (49 variants) + 19 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 18 categorized template screens with 39 prototype reactions (`8` adjacent `STRAIGHT` flow arrows, `18` `Далее:` links, `13` in `Легенда`), plus 54/54 competitor reference frames fitted in `References` (`109:648`).
+- **Known Spacing Exception:** base audit `unboundSpacing` (`Components: 62`, `Templates: 36`, `Tests: 48`) stems from fixed `6 px` top/bottom padding inside `TopAppBar` (plus `COMPONENT_SET` wrappers in `Components`); preserved unchanged without modifying components, while all new layers have `0` unbound spacing.
 
 ## Requirements
 
@@ -54,6 +54,7 @@ In Antigravity, the skill appears under Customizations and is invoked via `/brac
 | `06 / Empty State` | [06-empty-state.png](docs/preview/06-empty-state.png) | `14 / Skeleton` | [14-skeleton.png](docs/preview/14-skeleton.png) |
 | `07 / Profile` | [07-profile.png](docs/preview/07-profile.png) | `15 / Lesson AI` | [15-lesson-ai.png](docs/preview/15-lesson-ai.png) |
 | `08 / Onboarding` | [08-onboarding.png](docs/preview/08-onboarding.png) | `Check / 320px` | [16-check-320px.png](docs/preview/16-check-320px.png) |
+| `16 / Quiz Feedback` | [16-quiz-feedback.png](docs/preview/16-quiz-feedback.png) | `17 / Cheat Sheet` | [17-cheat-sheet.png](docs/preview/17-cheat-sheet.png) |
 
 ### Blind Run Screens (`bFnesb69aNT1RpI2kXj55c`)
 
@@ -62,6 +63,7 @@ In Antigravity, the skill appears under Customizations and is invoked via `/brac
 | `01 / Plans` | [blind-01-plans.png](docs/preview/blind-01-plans.png) | `04 / Skeleton` | [blind-04-skeleton.png](docs/preview/blind-04-skeleton.png) |
 | `02 / Quiz Result` | [blind-02-quiz-result.png](docs/preview/blind-02-quiz-result.png) | `05 / Dashboard` | [blind-05-dashboard.png](docs/preview/blind-05-dashboard.png) |
 | `03 / Lesson AI` | [blind-03-lesson-ai.png](docs/preview/blind-03-lesson-ai.png) | `06 / Certificate` | [blind-06-certificate.png](docs/preview/blind-06-certificate.png) |
+| `Quiz Wrong Feedback (v1.6.0)` | [blind-v160-quiz-feedback.png](docs/preview/blind-v160-quiz-feedback.png) | `Plans Benefits (v1.6.0)` | [blind-v160-plans.png](docs/preview/blind-v160-plans.png) |
 
 ## Reserved Tokens
 
@@ -70,7 +72,7 @@ Tokens intentionally kept in `Theme` / `Spacing & Sizing` for future scenarios: 
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.5.2`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.6.0`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
 - `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
 - `docs/preview/` — PNG previews of all 16 templates and 6 blind run screens

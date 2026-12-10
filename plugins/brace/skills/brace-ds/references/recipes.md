@@ -1,4 +1,4 @@
-# Brace — Figma Plugin API Recipes (Self-Contained, v1.5.2)
+# Brace — Figma Plugin API Recipes (Self-Contained, v1.6.0)
 
 Every snippet below is self-contained (all variables, keys, and helpers declared inside) and verified in `ONxeQLa5r1EXiN5gSDHU6g`.
 
@@ -335,4 +335,49 @@ for (const e of adjacentEdges) {
 }
 const overlaps = findConnectorOverlaps(tpl, new Set(["11:15", "46:348"]));
 if (overlaps.length > 0) throw new Error("Connector overlaps detected: " + JSON.stringify(overlaps));
+```
+
+## 14. Build Quiz Feedback Screen (`Option Card` Result + `Feedback Banner` + `Continue`)
+
+```js
+const optSet = await figma.importComponentSetByKeyAsync("dc12b3eac047415e8b09f9895a57fd5906fb9a96");
+const fbSet = await figma.importComponentSetByKeyAsync("c9c1ea3b83812df96e48dee060aae46431582032");
+const btnPrimaryLg = await figma.importComponentByKeyAsync("d74a30642da239466730895b7937aca19cd41c9f");
+const bookOpen = await figma.importComponentByKeyAsync("b5587a5d14ad7549665e59088762d254f203291a");
+const topBar = await figma.importComponentByKeyAsync("2c0af8d43766c2db433bb00f90102dfbb0bbf474");
+
+// Always pass Title#18:6 and Subtitle#18:9 alongside Result switches
+const correctOpt = optSet.defaultVariant.createInstance();
+correctOpt.setProperties({
+  Selected: "False", Result: "Success",
+  "Title#18:6": "Exits function and sends value back",
+  "Subtitle#18:9": "Terminates execution and returns result"
+});
+content.appendChild(correctOpt);
+correctOpt.layoutSizingHorizontal = "FILL";
+correctOpt.layoutSizingVertical = "HUG";
+
+const wrongOpt = optSet.defaultVariant.createInstance();
+wrongOpt.setProperties({
+  Selected: "True", Result: "Error",
+  "Title#18:6": "Prints value to console",
+  "Subtitle#18:9": "Outputs text without returning a value"
+});
+content.appendChild(wrongOpt);
+wrongOpt.layoutSizingHorizontal = "FILL";
+wrongOpt.layoutSizingVertical = "HUG";
+
+const banner = fbSet.defaultVariant.createInstance();
+banner.setProperties({
+  Tone: "Error",
+  "Title#143:8": "Not quite right",
+  "Body#143:11": "return exits the function; print only writes to console."
+});
+content.appendChild(banner);
+banner.layoutSizingHorizontal = "FILL";
+
+const continueBtn = btnPrimaryLg.createInstance();
+continueBtn.setProperties({ "Label#9:0": "Continue" });
+content.appendChild(continueBtn);
+continueBtn.layoutSizingHorizontal = "FILL";
 ```

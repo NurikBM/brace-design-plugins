@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.5.2 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.6.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN). Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -35,6 +35,8 @@ description: "v1.5.2 — Design system skill for Brace (coding school mobile app
 23. **Задавай `layoutSizingHorizontal = "FILL"` для `AI Prompt Chip` и следи за длиной текста:** компонент имеет фиксированную ширину `180 px` по умолчанию, поэтому длинный текст (больше ~20 символов) выходит за границы; ставь `FILL` на экране и держи подсказку в одну короткую строку (иначе переноси подробный текст в `Card`).
 24. **Строй обзорную карту `Templates` по дорожкам, кодам, коротким стрелкам `STRAIGHT` и строкам «Далее:»:** экраны группируй по дорожкам (ориентир сетки `600 × 1200`, ветка под родительским экраном, заголовок над дорожкой), не переименовывай фреймы. Стрелки (`CONNECTOR`, клон с `strokeWeight 4`, `ARROW_LINES` на конце, цвет токеном, имя «Стрелка · <подпись>») рисуй **только `STRAIGHT`** и **только между соседними экранами сетки по горизонтали (`RIGHT→LEFT`) для переходов вперёд** (одинаковые пары `источник → цель` объединяй в 1 стрелку). Остальные переходы (`Далее`) пиши текстом в `Meta` карточки-заметки `Card` («Далее: <подпись> → <код цели>»), а все вкладки `BottomTabBar` и возвраты `BACK` выноси в одну карточку-легенду (`Card`) в левом верхнем углу вне сетки. **Критерий приёмки:** пересечений по `absoluteBoundingBox` стрелок с экранами, карточками, заголовками дорожек и легендой = `0`. Запасной вариант `Line + ARROW_LINES` допустим лишь при полном отсутствии `CONNECTOR` в файле.
 25. **Подкрепляй новые визуальные решения записью в `references/benchmarks.md` и апрувом человека:** ИИ не меняет шаблоны и не выбирает паттерны «по вкусу» без референса в `benchmarks.md` (`[ИИ-гипотеза, требует апрува]`) и явного «ок» от человека.
+26. **В квизах используй `Option Card` (`Result=None|Success|Error`), `Feedback Banner` и `Button State=Disabled` до выбора:** на стартовом `04 / Quiz` кнопка `Submit` неактивна при невыбранном ответе; на `16 / Quiz Feedback` неверный выбор отмечается `Result=Error`, верный — `Result=Success`, а пояснение выводится через `Feedback Banner` над `Continue`.
+27. **`Settings` всегда достижим из `Profile`, а рядом с CTA оплаты указывай снятие риска:** в `07 / Profile` включай `Show Trailing Action=true` с `Navigation / Settings` (`NAVIGATE -> 12 / Settings`), а на `Plans`/`Checkout` под кнопкой добавляй спокойную `Caption`-строку снятия риска без выдуманных цен и сроков.
 
 ## Продуктовые правила (из UX Research)
 
@@ -54,11 +56,12 @@ description: "v1.5.2 — Design system skill for Brace (coding school mobile app
 | Второстепенное действие / OAuth | `Button` | `Variant=Secondary, Size=md, State=Default` |
 | Заголовок экрана / секции | `Heading` | `Level=H1` (`Title`, `Show Subtitle`) |
 | Поле ввода (и пароль с `Eye`) | `Input` | `State=Default` (`Helper`, `Show Trailing Icon`) |
-| Выбор цели / ответа квиза | `Option Card` | `Selected=False` (`Title`, `Subtitle`) |
-| Шапка экрана / безопасные зоны | `TopAppBar` / `StatusBar` / `HomeIndicator` | `Show Back=true` / `47 px` / `34 px` |
+| Выбор цели / ответа квиза | `Option Card` | `Selected=False, Result=None` (`Success|Error`, `Title`, `Subtitle`) |
+| Шапка экрана / безопасные зоны | `TopAppBar` / `StatusBar` / `HomeIndicator` | `Show Back=true`, `Show Trailing Action=false` (`Trailing Icon`) / `47 px` / `34 px` |
 | Нижняя навигация | `BottomTabBar` | `Active=Courses` (`Courses|Practice|Profile`) |
 | Карточка курса / плана | `Card` | `Title`, `Subtitle`, `Meta` |
 | Модалка / пустое состояние / загрузка | `ModalDialog` / `EmptyState` / `SkeletonBlock` | `Show Badge=true` / `Action / Search` (+ `ActionButton`) / `Height=120` |
+| Разбор ответа квиза | `Feedback Banner` | `Tone=Success|Error` (`Title`, `Body`, ширина `FILL`) |
 | Аватар / стрик | `Avatar` / `Heatmap` | `Size=64` (`Initials`) / 7 дней |
 | Код / ИИ-чип | `Code Window` / `AI Prompt Chip` | `Body/Code` 14/24 / `Label` |
 | Статус / прогресс | `Badge` / `ProgressBar` | `Tone=Accent` / `Complete=false` |
