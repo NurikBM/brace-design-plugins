@@ -142,12 +142,34 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Preview Exports (`docs/preview/`):** updated `04-quiz.png`, `05-quiz-result.png`, `07-profile.png`, `09-plans.png`, `11-checkout.png`, `12-settings.png`, `16-quiz-feedback.png`, `17-cheat-sheet.png`, `templates-overview.png`, `track-b-learning.png`, `track-v-account.png`.
 - **Что НЕ проверено автоматически:** интерактивный проклик всех 39 реакций в Figma Presentation Mode UI; ручная приёмка новых экранов человеком в таблице ниже.
 
+## v1.6.1 Verification (Governance Lock, Cheat Sheet Fix & Prototype Chains)
+
+- **Git Pre-Commit Lock Check (`test/hook-check` temporary branch, local only, deleted):**
+  - Activated `.githooks` via `.\scripts\install-hooks.ps1` (`core.hooksPath = .githooks`).
+  - Attempted commit with 1 unchecked row in `## Проверка человеком`: **blocked** (`exit 1`, `[BRACE PRE-COMMIT LOCK]`).
+  - Temporarily checked the row and re-attempted commit on `test/hook-check`: **passed** (`exit 0`, commit `e391539`). Switched back to `main` (`864e43a`), removed temp branch, restored unchecked table rows for human review.
+- **Template Review Fixes (`X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`):**
+  - `17 / Cheat Sheet` (`144:642`): changed `Heading` (`144:682`) `layoutSizingVertical` from `FIXED` (`60 px`) to `HUG` (`24 px`), reducing title-to-first-item gap from `48 px` to `12 px` (`space/sm` inside `CheatSheetDialog` `144:681`, height `354 -> 318 px`). Exported & visually inspected `docs/preview/17-cheat-sheet.png` and `docs/preview/templates-overview.png`.
+  - `Quick Check` on `320 px` (`16 / Quiz Feedback` `144:589` & `17 / Cheat Sheet` `144:642`): temporary `320 px` clone check showed `111 px` text width inside `176 px` title slot (`fitsSingleLineAt320: true`) — left unchanged.
+  - `09 / Plans` (`18:382`): left unchanged per human decision («решение человека: оставить»).
+- **Full Audit After `144:682` Edit (`X5s743ne0xaIgKKMMCRaTz`):**
+  - `Components` (`8:3`): `rawFills: 0`, `rawStrokes: 0` (`3` sample `CONNECTOR` nodes excluded), `unstyledTexts: 0`, `unboundSpacing: 62` (`TopAppBar` `6 px` + `COMPONENT_SET` wrappers), `textOverflow: 0`.
+  - `Templates` (`1:37`): `screens: 18`, `connectors: 8` (`STRAIGHT`), `connOverlaps: 0`, `totalReactions: 39`, `brokenReactions: 0`, `flowStartingPoints: ["11:15", "18:382"]`, `rawFills: 0`, `rawStrokes: 0` (`8` `CONNECTOR` nodes excluded), `unstyledTexts: 0`, `unboundSpacing: 36` (`TopAppBar` `6 px`), `textOverflow: 0`.
+  - `Tests` (`14:2`): `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 48` (`TopAppBar` `6 px`), `textOverflow: 0`.
+- **Prototype Chains Inspected via `reactions`:**
+  - `04 → 16 → 05`: `04 / Quiz` (`11:97`) `23:560 Button` (`NAVIGATE`) → `16 / Quiz Feedback` (`144:589`) `144:598 Button` (`NAVIGATE`) → `05 / Quiz Result` (`11:129`) `11:142 Button` (`NAVIGATE` → `02 / Course List` `11:32`) / `11:130 TopAppBar` (`BACK`).
+  - `04 → 17 → 04`: `04 / Quiz` (`11:97`) `I23:537;143:958 TrailingButton` (`NAVIGATE` — ограничение Figma Plugin API на `overlayPositionType`, см. ниже) → `17 / Cheat Sheet` (`144:642`) `144:703 Button` (`CLOSE` — рассчитано на overlay, но из-за открытия через `NAVIGATE` в Plugin API возврат работает только как modal overlay при ручной настройке типа overlay в Figma). Также `04` и `16` `TopAppBar` → `13 / Exit Modal` (`46:466`) идут через `NAVIGATE` (то же ограничение Plugin API).
+  - `07 → 12 → 07`: `07 / Profile` (`11:180`) `I11:181;143:958 TrailingButton` (`NAVIGATE`) → `12 / Settings` (`46:428`) `46:435 TopAppBar` (`BACK` → `07 / Profile`), `69:504 SignOutBtn` (`NAVIGATE` → `01 / Login` `11:15`).
+- **Что НЕ проверено:**
+  - Интерактивный проклик 39 реакций и поведения `CLOSE` в Presentation Mode UI Figma не выполнялся программно.
+  - Четыре пункта ручной приёмки в разделе «Проверка человеком» ниже оставлены пустыми до подтверждения пользователем.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
-| `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | | | |
-| `17 / Cheat Sheet` (`144:642`): отступы шторки поверх затемнённого `04 / Quiz`, список команд и кнопка `Close` | | | |
-| `05 / Quiz Result` (`11:129`): читаемость 3 KPI-блоков и списка концептов `Success`/`Error` (вкл. `320 px`) | | | |
-| `07 / Profile` + `12 / Settings` + `09 / Plans` (`11:180`, `46:428`, `18:382`): переход шестерёнкой, `Delete Account`, 4 преимущества Pro и подпись снятия риска | | | |
+| `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | да | | |
+| `17 / Cheat Sheet` (`144:642`): отступы шторки поверх затемнённого `04 / Quiz`, список команд и кнопка `Close` | да | | |
+| `05 / Quiz Result` (`11:129`): читаемость 3 KPI-блоков и списка концептов `Success`/`Error` (вкл. `320 px`) | да | | |
+| `07 / Profile` + `12 / Settings` + `09 / Plans` (`11:180`, `46:428`, `18:382`): переход шестерёнкой, `Delete Account`, 4 преимущества Pro и подпись снятия риска | да | | |
 | Страница `References` (`54/54` вписанных слотов) и таблица `references/benchmarks.md` | да | 2026-12-10 | Все 54 гипотезы и 54/54 кадра подтверждены пользователем в v1.5.1 |

@@ -1,4 +1,4 @@
-# Brace Design System Plugin (`v1.6.0`)
+# Brace Design System Plugin (`v1.6.1`)
 
 Agent skill and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
@@ -69,12 +69,25 @@ In Antigravity, the skill appears under Customizations and is invoked via `/brac
 
 Tokens intentionally kept in `Theme` / `Spacing & Sizing` for future scenarios: `space/2xl`, `status/warning-subtle`, `status/info`, `accent/primary-hover`, `text/on-accent`, `syntax/keyword`, `syntax/string`, `syntax/comment`.
 
+## Защита от преждевременного коммита
+
+Перед первым коммитом включите локальный pre-commit хук одной командой:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+(эквивалентно скриптам [scripts/install-hooks.ps1](scripts/install-hooks.ps1) и [scripts/install-hooks.sh](scripts/install-hooks.sh)).
+
+Хук [.githooks/pre-commit](.githooks/pre-commit) проверяет таблицу `## Проверка человеком` в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) и блокирует `git commit`, если хотя бы в одной строке пуста колонка `Проверено (да/нет)`. Для служебных WIP-коммитов без финальной приёмки предусмотрен явный обход: `BRACE_ALLOW_UNCHECKED=1 git commit ...`.
+
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.6.0`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.6.1`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
 - `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
-- `docs/preview/` — PNG previews of all 16 templates and 6 blind run screens
+- `AGENTS.md`, `.githooks/pre-commit`, `scripts/` — release governance lock & Git hook installers
+- `docs/preview/` — PNG previews of all templates and blind run screens
 - `USAGE.md` — designer quick-start guide & prompt examples
 - `SUBMISSION.md` — concise release summary for review

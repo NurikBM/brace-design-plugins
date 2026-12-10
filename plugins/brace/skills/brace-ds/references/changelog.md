@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.1] - 2026-12-10
+
+### Governance Lock & Fixes
+- **Pre-Commit Governance Lock:** added [AGENTS.md](../../../../AGENTS.md), [.githooks/pre-commit](../../../../.githooks/pre-commit), [scripts/install-hooks.ps1](../../../../scripts/install-hooks.ps1), [scripts/install-hooks.sh](../../../../scripts/install-hooks.sh), and documented hook setup + `BRACE_ALLOW_UNCHECKED=1` in [README.md](../../../../README.md) & [USAGE.md](../../../../USAGE.md). Commits are blocked whenever any row in `test-log.md` (`## Проверка человеком`) has an empty `Проверено (да/нет)` cell.
+- **Templates (`X5s743ne0xaIgKKMMCRaTz`, `Templates` `1:37`):** fixed `17 / Cheat Sheet` (`144:642`) `Heading` (`144:682`) vertical sizing `FIXED (60 px) -> HUG (24 px)`, removing the `36 px` empty gap above `def greet(name):` (`48 px -> 12 px` `space/sm` gap, `CheatSheetDialog` `144:681` height `354 -> 318 px`); verified `"Quick Check"` fits single-line at `320 px` (`111 px` text in `176 px` slot) on `16 / Quiz Feedback` (`144:589`) & `17 / Cheat Sheet` (`144:642`); kept `09 / Plans` (`18:382`) unchanged per human review decision.
+- **Prototype Audit & Previews:** verified prototype chains `04 → 16 → 05`, `04 → 17 → 04`, and `07 → 12 → 07` (noting `NAVIGATE` on modal open vs `CLOSE` due to Figma Plugin API `overlayPositionType` limitation); re-exported `docs/preview/17-cheat-sheet.png` and `docs/preview/templates-overview.png`.
+
+### Audit Metrics (Before `v1.6.0` -> After `v1.6.1`)
+- **Scale & Flow Integrity (`Templates` `1:37`):** `screens: 18 -> 18`, `reactions: 39 -> 39`, `brokenLinks: 0 -> 0`, `STRAIGHT` arrows `8 -> 8`, `connOverlaps: 0 -> 0`, `flowStartingPoints: ["11:15", "18:382"]`.
+- **Quality (`Components` / `Templates` / `Tests`):** `rawFills: 0 -> 0`, `rawStrokes: 0 -> 0` (excluding `CONNECTOR` nodes: `3` on `Components`, `8` on `Templates`), `unstyledTexts: 0 -> 0`, `overflows: 0 -> 0`. Base `unboundSpacing` exception (`TopAppBar` `6 px` padding + `COMPONENT_SET` wrappers): `62 -> 62` (`Components`), `36 -> 36` (`Templates`), `48 -> 48` (`Tests`).
+
 ## [1.6.0] - 2026-12-10
 
 ### Added & Changed (All 5 Approved Benchmark Patterns)

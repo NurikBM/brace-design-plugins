@@ -1,0 +1,65 @@
+#!/bin/sh
+# Brace pre-commit gate: blocks commits while any row in test-log.md "## Проверка человеком"
+# has an empty "Проверено (да/нет)" column.
+# Bypass ONLY for maintenance/WIP commits: BRACE_ALLOW_UNCHECKED=1 git commit ...
+
+if [ "${BRACE_ALLOW_UNCHECKED:-0}" = "1" ]; then
+  exit 0
+fi
+
+TEST_LOG="plugins/brace/skills/brace-ds/references/test-log.md"
+
+TMP_LOG=$(mktemp 2>/dev/null || echo "/tmp/brace-test-log.$$")
+trap 'rm -f "$TMP_LOG"' EXIT
+
+if git cat-file -e ":$TEST_LOG" 2>/dev/null; then
+  git show ":$TEST_LOG" > "$TMP_LOG"
+elif [ -f "$TEST_LOG" ]; then
+  cat "$TEST_LOG" > "$TMP_LOG"
+else
+  exit 0
+fi
+
+EMPTY_ROWS=$(awk '
+  BEGIN { in_sec = 0; empty_cnt = 0 }
+  {
+    line = $0
+    gsub(/\r/, "", line)
+    if (in_sec == 0 && line ~ /^## Проверка человеком[[:space:]]*$/) {
+      in_sec = 1
+      next
+    }
+    if (in_sec == 1 && line ~ /^## /) {
+      in_sec = 0
+      next
+    }
+    if (in_sec == 1 && line ~ /^\|/) {
+      if (line ~ /^\|[[:space:]]*Пункт проверки/ || line ~ /^\|[-[:space:]:|]+$/) {
+        next
+      }
+      n = split(line, cols, "|")
+      if (n >= 4) {
+        item = cols[2]
+        status = cols[3]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", item)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", status)
+        if (status == "") {
+          empty_cnt++
+          printf "  - %s\n", item
+        }
+      }
+    }
+  }
+' "$TMP_LOG")
+
+if [ -n "$EMPTY_ROWS" ]; then
+  echo "" >&2
+  echo "[BRACE PRE-COMMIT LOCK] Коммит заблокирован: в $TEST_LOG (раздел \"## Проверка человеком\") остались незаполненные строки:" >&2
+  printf "%s\n" "$EMPTY_ROWS" >&2
+  echo "" >&2
+  echo "Заполните колонку \"Проверено (да/нет)\" после ручной проверки (или дайте агенту команду \"поставь да в пунктах N\")." >&2
+  echo "Для служебного коммита без проверки используйте: BRACE_ALLOW_UNCHECKED=1 git commit ..." >&2
+  exit 1
+fi
+
+exit 0

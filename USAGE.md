@@ -1,4 +1,4 @@
-# Brace Design System — Designer Guide (`USAGE.md`)
+# Brace Design System — Designer Guide (`USAGE.md`, `v1.6.1`)
 
 ## 1. Установка
 
@@ -40,3 +40,13 @@
 - Переходы между экранами используют `actions: [{ type: "NODE", destinationId, navigation: "NAVIGATE", transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.25 } }]`.
 - Кнопка назад в `TopAppBar` использует `{ type: "BACK" }`.
 - Модалка строится поверх `BackgroundScreen` + `bg/overlay` и закрывается через `CLOSE` (или `BACK` при `NAVIGATE`).
+
+## 6. Защита от преждевременного коммита
+
+Включите локальный замок одной командой:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+Хук [.githooks/pre-commit](.githooks/pre-commit) (можно также подключить через `scripts/install-hooks.ps1` / `scripts/install-hooks.sh`) проверяет раздел `## Проверка человеком` в `plugins/brace/skills/brace-ds/references/test-log.md` и блокирует `git commit`, если осталась хотя бы одна строка с пустой колонкой `Проверено (да/нет)`. Для служебного коммита без проверки предусмотрено исключение `BRACE_ALLOW_UNCHECKED=1`.

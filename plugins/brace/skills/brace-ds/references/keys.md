@@ -1,4 +1,4 @@
-# Brace — Component Keys (Complete, v1.6.0)
+# Brace — Component Keys (Complete, v1.6.1)
 
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 Verified against published library `Brace Mobile` (`search_design_system`) and `node.key` / `componentPropertyDefinitions`.
