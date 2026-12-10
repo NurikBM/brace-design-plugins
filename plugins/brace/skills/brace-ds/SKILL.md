@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.7.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN): flow, секция, сценарий по брифу. Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.8.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN): flow, секция, сценарий по брифу. Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -10,7 +10,7 @@ description: "v1.7.0 — Design system skill for Brace (coding school mobile app
 
 ## Железные правила
 
-1. **Никаких сырых HEX и чисел:** всегда привязывай цвета, отступы и радиусы к переменным из `Theme` и `Spacing & Sizing`, потому что иначе ломается сетка 4 px и контраст (известное исключение базы: `TopAppBar` имеет фиксированный `paddingTop/Bottom = 6 px` — `unboundSpacing`: `Components 62`, `Templates 32`, `Tests 38`; компоненты не менять, во всех новых слоях `unboundSpacing = 0`).
+1. **Никаких сырых HEX и чисел:** всегда привязывай цвета, отступы и радиусы к переменным из `Theme` и `Spacing & Sizing`, потому что иначе ломается сетка 4 px и контраст (известное исключение базы: `TopAppBar` имеет фиксированный `paddingTop/Bottom = 6 px` — `unboundSpacing`: `Components 62`, `Templates 36`, `Tests 48`; компоненты не менять, во всех новых слоях `unboundSpacing = 0`).
 2. **Не используй `Primitives` напрямую:** бери только семантические токены `Theme`, потому что `Primitives` скрыты от публикации.
 3. **Не детачь компоненты и не используй `.`-компоненты / `Archive/sandbox`:** бери только публичные компоненты (запрещены `.Tab`, `.legacy/*` и всё из `Archive/sandbox`).
 4. **Соблюдай тач-зону ≥ 44 px:** используй `Button` (`md` 44 px / `lg` 52 px), `Input` (48 px), `Checkbox`/`Switch`/`Tabs/Toggle` (44 px), `List item` (56 px) и `BottomTabBar` (48 px).
@@ -83,10 +83,10 @@ description: "v1.7.0 — Design system skill for Brace (coding school mobile app
 
 ## Порядок работы
 
-1. Открой `screens.md` и выбери ближайший эталон.
-2. Сверь ключи в `keys.md`, `tokens.md`, `icons.md` и паттерны в `recipes.md`.
-3. Собери экран `375 × 812` со `StatusBar` + `TopAppBar` + `Content` (`FILL`) + `HomeIndicator`.
-4. Проверь на `320 px` и убедись, что нет сырых HEX/чисел.
+1. Для новой фичи сначала прочитай `features/<фича>/brief.md` и доску FigJam (`get_figjam` по `Rule 28`); если брифа нет — предложи запустить `brace-brainstorm`.
+2. Открой `screens.md` и выбери ближайший эталон.
+3. Сверь ключи в `keys.md`, `tokens.md`, `icons.md` и паттерны в `recipes.md` / `arrows.md` (если в песочнице прямой `import*ByKeyAsync` токена вроде `text/secondary` не сработал, проверь `search_design_system` и используй `text/primary`/`text/muted` либо встроенную иконку инстанса).
+4. Собери экран `375 × 812` со `StatusBar` + `TopAppBar` + `Content` (`FILL`) + `HomeIndicator` и проверь на `320 px` (`0` сырых значений и переполнений).
 
 ## Справочники
 

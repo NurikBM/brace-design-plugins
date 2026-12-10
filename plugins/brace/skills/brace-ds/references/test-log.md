@@ -186,10 +186,18 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
   - Прямой импорт `text/secondary` и `Action / Search` в `ONxeQLa5r1EXiN5gSDHU6g` после следующего Publish библиотеки `X5s743ne0xaIgKKMMCRaTz`.
   - Две новые строки ручной приёмки в таблице ниже оставлены пустыми до подтверждения пользователем.
 
+## v1.8.0 Verification (Docs Link Audit, Published Key Check & FigJam Corridor Polish)
+
+- **Published Library Verification (`search_design_system` in `Brace Mobile`):** confirmed `Action / Search` (`8bd1503a774de21132a9d1b9fea04f9cb87585ca`) and `text/secondary` (`8d0724894d704563632289b70d7548b783348938`) are published with exact matching keys (`tokens.md` / `icons.md` require no key changes; sandbox `import*ByKeyAsync` error in `ONxeQLa5r1EXiN5gSDHU6g` is a sandbox resolution quirk).
+- **FigJam `FSnmPb83JJXK1OjSTTprmu` (`В2 → А1`):** moved connector `1:177` (`Нажал «Sign Out» в настройках`) through empty corridor `Б1–Б2` (`TOP → BOTTOM`), visually verified via `get_screenshot` (`2048 px`).
+- **Markdown Link Integrity Audit:** fixed `19` broken relative links in [changelog.md](changelog.md) (`0` broken relative links across repo after edit) and updated stale `Rule 1` `unboundSpacing` counts (`36` / `48`), `Порядок работы`, and Antigravity 2-skill installation paths in `README.md` / `USAGE.md`.
+- **Что НЕ проверено:** ручное подтверждение строки `v1.8.0` ниже и финальный `commit`/`tag` (ожидают слова «подтверждаю» по [AGENTS.md](../../../../../AGENTS.md)).
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| `v1.8.0`: разделение `В2 → А1` на [FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu), правки `Rule 1` / `README` / `USAGE` и `0` битых ссылок | да | 2026-12-10 | подтвердил пользователь |
 | `Доски FigJam` (`FSnmPb83JJXK1OjSTTprmu`, `zCJLKUXPAL8o1H6w0iG8Ms`) и брифы `features/quiz-feedback` + `features/empty-practice` | да | 2026-12-10 | подтвердил пользователь |
 | `Секция empty-practice` (`17:453` в `ONxeQLa5r1EXiN5gSDHU6g`): коды `П1`–`П4`, «Когда:», заметки, стрелки и превью `docs/preview/` | да | 2026-12-10 | подтвердил пользователь |
 | `16 / Quiz Feedback` (`144:589`): цвета `Option Card` `Error`/`Success`, текст `Feedback Banner` над `Continue` | да | 2026-12-10 | подтвердил пользователь |

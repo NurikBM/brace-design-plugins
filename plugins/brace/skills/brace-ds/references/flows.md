@@ -1,4 +1,4 @@
-# Brace — Prototype Flows (Verified v1.7.0)
+# Brace — Prototype Flows (Verified v1.8.0)
 
 > **Статус: проверено на `Templates` (`1:37`) в `X5s743ne0xaIgKKMMCRaTz` — 39 реакций, 0 битых ссылок; на схеме показаны `8` смежных `STRAIGHT`-стрелок (`0` пересечений), `18` переходов вынесены в строку `Далее:` под экранами, `13` (`BottomTabBar` + `BACK`) вынесены в карточку `Легенда`.**
 

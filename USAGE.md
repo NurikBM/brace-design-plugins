@@ -1,4 +1,4 @@
-# Brace Design System — Designer Guide (`USAGE.md`, `v1.7.0`)
+# Brace Design System — Designer Guide (`USAGE.md`, `v1.8.0`)
 
 ## 1. Установка
 
@@ -6,7 +6,7 @@
   ```bash
   agy plugin install https://github.com/NurikBM/brace-design-plugins
   ```
-- **Вручную (текущий воркспейс):** скопируйте `plugins/brace/skills/brace-ds/` в `.agents/skills/brace-ds/`.
+- **Вручную (текущий воркспейс):** скопируйте `plugins/brace/skills/` (`brace-brainstorm/` и `brace-ds/`) в `.agents/skills/`.
 - **Требование:** у вашего Figma-аккаунта должен быть доступ к опубликованной библиотеке **Brace Mobile** и файлу шаблонов (`X5s743ne0xaIgKKMMCRaTz`).
 
 ## 2. Как вызвать (связка двух скиллов по очереди)

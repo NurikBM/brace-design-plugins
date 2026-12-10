@@ -1,4 +1,4 @@
-# Brace Design System Plugin (`v1.7.0`)
+# Brace Design System Plugin (`v1.8.0`)
 
 Agent skills (`brace-brainstorm` + `brace-ds`) and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
@@ -31,10 +31,10 @@ Prompt sequence:
   ```bash
   agy plugin install https://github.com/NurikBM/brace-design-plugins
   ```
-- **Workspace only:** copy `plugins/brace/skills/brace-ds/` to `.agents/skills/brace-ds/`
-- **Global:** copy `plugins/brace/skills/brace-ds/` to `~/.gemini/config/skills/brace-ds/`
+- **Workspace only:** copy `plugins/brace/skills/` (`brace-brainstorm/`, `brace-ds/`) to `.agents/skills/`
+- **Global:** copy `plugins/brace/skills/` (`brace-brainstorm/`, `brace-ds/`) to `~/.gemini/config/skills/`
 
-In Antigravity, the skill appears under Customizations and is invoked via `/brace-ds`.
+In Antigravity, both skills appear under Customizations and are invoked via `/brace-brainstorm` and `/brace-ds`.
 
 ### Claude Code
 
@@ -98,7 +98,7 @@ git config core.hooksPath .githooks
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.7.0`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.8.0`)
 - `plugins/brace/skills/brace-brainstorm/` — product brainstorming skill (`SKILL.md`, `brief-template.md`, `flow-rules.md`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules (`28` iron + `7` UX rules) & component catalog
 - `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `arrows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
