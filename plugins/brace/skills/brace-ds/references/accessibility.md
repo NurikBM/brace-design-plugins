@@ -1,4 +1,4 @@
-# Brace — Accessibility Audit (`v1.9.0`)
+# Brace — Accessibility Audit (`v1.9.1`)
 
 Аудит выполнен программно через Figma Plugin API по всем **18** шаблонам страницы `Templates` (`1:37`, файл `X5s743ne0xaIgKKMMCRaTz`) без изменения токенов, компонентов и ключей.
 

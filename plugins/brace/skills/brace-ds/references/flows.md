@@ -1,6 +1,6 @@
-# Brace — Prototype Flows (Verified v1.9.0)
+# Brace — Prototype Flows (Verified v1.9.1)
 
-> **Статус: проверено на `Templates` (`1:37`) в `X5s743ne0xaIgKKMMCRaTz` — `39` реакций, `0` битых ссылок (`8` смежных `STRAIGHT`-стрелок на `Templates`, `18` строк `Далее:`, `13` в карточке `Легенда`). На доске FigJam [FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu) показаны `16` стрелок «вперёд» (с объединением параллельных триггеров `А1→Б1` и `А3→Б1`), а остальные `20` реакций (`BottomTabBar`, `BACK`, `Sign Out`, закрытие модалок, возвраты в `Б1`) вынесены в стикер-заметку `Легенда`.**
+> **Статус: проверено на `Templates` (`1:37`) в `X5s743ne0xaIgKKMMCRaTz` — `39` реакций, `0` битых ссылок (`8` `STRAIGHT`-стрелок на `Templates` включая `Б3.1→Б4`, `17` строк `Далее:`, `13` в карточке `Легенда`). На доске FigJam [FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu) показаны `16` стрелок «вперёд» (с объединением параллельных триггеров `А1→Б1` и `А3→Б1`), а остальные `20` реакций (`BottomTabBar`, `BACK`, `Sign Out`, закрытие модалок, возвраты в `Б1`) вынесены в стикер-заметку `Легенда`.**
 
 ## Карта переходов между 18 шаблонами (`Templates` `1:37`)
 
@@ -24,7 +24,7 @@
 - **Формат Plugin API:** `await node.setReactionsAsync([{ trigger: { type: "ON_CLICK" }, actions: [...] }])` — обязательно массив `actions` (множественное число), а не `action`.
 - **Стандартные переходы:** `type: "NODE"`, `navigation: "NAVIGATE"`, `transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.25 }`, `preserveScrollPosition: false`.
 - **Возврат назад (`TopAppBar`):** `{ type: "BACK" }`.
-- **Модалки (`13 / Exit Modal` `46:466` и `17 / Cheat Sheet` `144:642`):** строятся поверх копии реального экрана + `bg/overlay`; вход через `NAVIGATE` (`SMART_ANIMATE`, `EASE_OUT`, `0.25s`), закрытие через `CLOSE`.
+- **Модалки (`13 / Exit Modal` `46:466` и `17 / Cheat Sheet` `144:642`):** строятся поверх копии реального экрана + `bg/overlay`; вход через `NAVIGATE` (`SMART_ANIMATE`, `EASE_OUT`, `0.25s`), закрытие `17 / Cheat Sheet` через `BACK` (для возврата при `NAVIGATE`), `13 / Exit Modal` — `CLOSE`.
 
 ## Известные пробелы
 
@@ -70,6 +70,6 @@
 | 34 | `Б3` | `04 / Quiz` (`11:97`) | `TrailingButton` (`23:537`) | `NAVIGATE` | `Б3.2` | `17 / Cheat Sheet` (`144:642`) | Нажал «Шпаргалка» | Далее (Figma) · стрелка на доске (FigJam) |
 | 35 | `Б3.1` | `16 / Quiz Feedback` (`144:589`) | `TopAppBar` | `NAVIGATE` | `Б2.2` | `13 / Exit Modal` (`46:466`) | Нажал «Назад» в разборе квиза | Далее (Figma) · стрелка на доске (FigJam) |
 | 36 | `Б3.1` | `16 / Quiz Feedback` (`144:589`) | `TrailingButton` | `NAVIGATE` | `Б3.2` | `17 / Cheat Sheet` (`144:642`) | Нажал «Шпаргалка» | стрелка на доске (Figma + FigJam) |
-| 37 | `Б3.1` | `16 / Quiz Feedback` (`144:589`) | `Button` (`Continue`) | `NAVIGATE` | `Б4` | `05 / Quiz Result` (`11:129`) | Нажал «Continue» после разбора | Далее (Figma) · стрелка на доске (FigJam) |
-| 38 | `Б3.2` | `17 / Cheat Sheet` (`144:642`) | `Button` (`Close`) | `CLOSE` | `Б3` | Close modal (`04 / Quiz`) | Закрыл шпаргалку | Далее (Figma) · легенда (FigJam) |
+| 37 | `Б3.1` | `16 / Quiz Feedback` (`144:589`) | `Button` (`Continue`) | `NAVIGATE` | `Б4` | `05 / Quiz Result` (`11:129`) | Нажал «Continue» | стрелка на доске (Figma + FigJam) |
+| 38 | `Б3.2` | `17 / Cheat Sheet` (`144:642`) | `Button` (`Close`) | `BACK` | `Б3` | Previous (`04 / Quiz`) | Закрыл шпаргалку | легенда (Figma + FigJam) |
 | 39 | `В1` | `07 / Profile` (`11:180`) | `TrailingButton` (`11:181`) | `NAVIGATE` | `В2` | `12 / Settings` (`46:428`) | Нажал «Settings» | стрелка на доске (Figma + FigJam) |

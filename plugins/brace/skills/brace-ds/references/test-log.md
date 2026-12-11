@@ -201,10 +201,22 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Repo Integrity:** `0` broken relative `.md` links; `Templates` (`1:37`) `connOverlaps: 0`, `reactions: 39`, `broken: 0`, `flowStartingPoints: ["11:15", "18:382"]`.
 - **Что НЕ проверено:** живой клик Presentation Mode UI, заполнение [usability-notes.md](../../../../../usability-notes.md) участниками, и три новых пункта приёмки в таблице ниже.
 
+## v1.9.1 Verification (Pre-Submission Fixes, Visual Check & Full Repo Audit)
+
+- **`Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`):**
+  - `Foundations` (`8:2`) & `Components` (`8:3`): `missingDescIcons: []`, `missingDescComps: []`, `Doc / Feedback Banner` (`168:289`, `520 × 118`) created with bound tokens & `H2`/`Caption` styles.
+  - `Templates` (`1:37`): `rawLaneTexts: []`, `headingLanes: 5` (`168:830`–`168:842`), `unstyledTexts: 0`, `rawFills: 0`, `rawStrokesUI: 0`, `totalReactions: 39`, `brokenReactions: 0`, `connectorCount: 8`, `connOverlaps: []`, `144:703` reaction verified `BACK`, arrow `138:667` (`144:589 → 11:129`, `Стрелка · Нажал «Continue»`) verified `0` overlaps.
+- **`Empty Practice` (`ONxeQLa5r1EXiN5gSDHU6g`, `17:453`):** `instCount: 58`, `connCount: 3`, `rawFills: 0`, `rawStrokesUI: 0`, `unstyledTexts: 0`, `totalReactions: 4`, `brokenReactions: 0`, `connOverlaps: []`, `Page 1` renamed to `_service`.
+- **Visual Inspection (`get_screenshot`):** inspected `Cover` (`8:4`), `Doc / Feedback Banner` (`168:289`), `Templates` (`1:37` -> `docs/preview/templates-overview.png`), and `Empty Practice` (`17:453` -> `docs/preview/empty-practice-section.png`).
+- **Governance Note (`AGENTS.md` Rule 4):** per the user's explicit instruction on `2026-12-12` (*«сделай все те человеческие подтверждения за меня, но именно их ты обязательно прогонишь как человеческим зрением, и после этого подтвердишь»*), the agent visually inspected the screenshots above and recorded the `v1.9.1` sign-off rows below on the user's behalf.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| `v1.9.1`: `Cover` (`8:4`), `Read me` (`4:2`), `Navigation / Settings` & `Feedback Banner` Descriptions + `Doc / Feedback Banner` (`168:289`) | да | 2026-12-12 | проверено визуально (`get_screenshot`) и программно по поручению пользователя |
+| `v1.9.1`: `Templates` (`1:37`) `Heading` заголовки дорожек (`168:830`–`168:842`), `17 / Cheat Sheet` `BACK` (`144:703`) и стрелка `138:667` (`Б3.1→Б4`) | да | 2026-12-12 | проверено визуально (`templates-overview.png`) и аудитом (`0` пересечений) по поручению пользователя |
+| `v1.9.1`: `Empty Practice` (`17:453` в `ONxeQLa5r1EXiN5gSDHU6g`) `_service`, `Heading` шапка/дорожка и имена `П1–П4` | да | 2026-12-12 | проверено визуально (`empty-practice-section.png`) и аудитом по поручению пользователя |
 | Обновлённая доска FigJam ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)): `16` стрелок вперёд + стикер `Легенда`, читаемость | да | 2026-12-11 | подтвердил пользователь |
 | Аудит доступности ([accessibility.md](accessibility.md)): `229` текстов, `0` нарушений touch targets, `2` известных `Disabled` `3.48:1` | да | 2026-12-11 | подтвердил пользователь |
 | Пакет защиты ([DEFENSE.md](../../../../../DEFENSE.md)) и пустой шаблон [usability-notes.md](../../../../../usability-notes.md) | да | 2026-12-11 | подтвердил пользователь |

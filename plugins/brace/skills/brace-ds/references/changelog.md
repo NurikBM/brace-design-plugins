@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.1] - 2026-12-12
+
+### Fixed & Polished (Pre-Submission Release: Cover/Docs Sync, `Heading` Headers, `Cheat Sheet` BACK & Arrow `Б3.1→Б4`)
+- **Figma `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`):**
+  - Updated `Cover` (`8:6`) to `v1.9.1 • 2026-12-12` with current scale (`25 components • 19 icons • 81 variables • 18 templates`) and updated `Read me` (`4:5`) inventory totals.
+  - Added `Description` to `Navigation / Settings` (`143:930`) on `Foundations` (`8:2`) and `Feedback Banner` (`143:957`) on `Components` (`8:3`), and added token-bound `Doc / Feedback Banner` (`168:289`, `520 × 118`) on `Components`.
+  - Replaced 5 raw `TEXT` lane headers (`108:598`–`108:602`) on `Templates` (`1:37`) with `Heading Level=H2` instances (`168:830`–`168:842`), changed `17 / Cheat Sheet` `Close` (`144:703`) from `CLOSE` to `BACK` so it returns properly under `NAVIGATE`, and rebound arrow `138:667` from `04→05` to `16 / Quiz Feedback (144:589) → 05 / Quiz Result (11:129)` (`Стрелка · Нажал «Continue»`, `0` bounding-box overlaps).
+- **Figma `Empty Practice` (`ONxeQLa5r1EXiN5gSDHU6g`):**
+  - Renamed `Page 1` (`0:1`) to `_service`.
+  - In section `17:453` (`П · Практика — сценарии`, `2303 × 1414`), added section header `Heading Level=H1` (`34:595`), replaced raw `TEXT` `Дорожка П · Практика` (`17:454`) with `Heading Level=H2` (`34:598`), and renamed frames `П1`–`П4` to `Практика / П1–П4 · <Screen> · тёмная` (`58` instances, `0` detached, `0` overlaps, `0` unstyled texts).
+- **Skills & Repo Sync:** added `keywords` to `plugin.json`, added Claude Code `## Обновление` instructions to `README.md`, explicitly mandated `Heading` headers and `<Раздел> / <код> · <название> · тёмная` naming in `Rule 24` (`SKILL.md`) & `arrows.md`, removed stale `v1.9.0` sign-off / placeholder wording in `SUBMISSION.md` & `DEFENSE.md`, re-exported `docs/preview/templates-overview.png` & `docs/preview/empty-practice-section.png`, and synced `v1.9.1` across manifests, skills, and references.
+
 ## [1.9.0] - 2026-12-11
 
 ### Added & Fixed (Defense Release: FigJam Cleanup, WCAG 2.1 Audit & Component Matrix)

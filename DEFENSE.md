@@ -1,4 +1,4 @@
-# Пакет защиты проекта Brace (`DEFENSE.md`, `v1.9.0`)
+# Пакет защиты проекта Brace (`DEFENSE.md`, `v1.9.1`)
 
 ## За 60 секунд
 
@@ -14,21 +14,21 @@
 
 - **Замок управления («агент делает, человек подтверждает»):** правила [AGENTS.md](AGENTS.md) и пре-коммит хук [.githooks/pre-commit](.githooks/pre-commit) технически блокируют любой `git commit`, пока в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) остаются незаполненные строки ручной приёмки.
 - **Референсы и апрувы:** на странице `References` (`109:648`) вписаны **54/54** экрана конкурентов (`Mimo`, `Codecademy Go`), разобранные в [benchmarks.md](plugins/brace/skills/brace-ds/references/benchmarks.md); топ-5 паттернов утверждены человеком `2026-12-10` и реализованы в `v1.6.0` (`Option Card Result`, `Feedback Banner`, `Cheat Sheet`, `3 KPI` в `Quiz Result`, блок доверия на оплате и навигация в `Settings`).
-- **Независимые слепые прогоны и аудиты:** чистые субагенты без подсказок по `SKILL.md` собирали экраны в `ONxeQLa5r1EXiN5gSDHU6g` и `HLo5UGGt1xr4hHHYdbg0RG` (`0` сырых заливок, `0` нестилизованных текстов, `0` переполнений на `375` и `320 px`), включая сквозной прогон `empty-practice` (`17:453`, `56` инстансов, `0` detached).
+- **Независимые слепые прогоны и аудиты:** чистые субагенты без подсказок по `SKILL.md` собирали экраны в `ONxeQLa5r1EXiN5gSDHU6g` и `HLo5UGGt1xr4hHHYdbg0RG` (`0` сырых заливок, `0` нестилизованных текстов, `0` переполнений на `375` и `320 px`), включая сквозной прогон `empty-practice` (`17:453`, `58` инстансов, `0` detached).
 
 ## Демо за 3 минуты
 
-1. **Прототип `Templates` (`X5s743ne0xaIgKKMMCRaTz`, `1:37` → Present `Flow 1`):** `01 / Login` (`11:15`) → `02 / Course List` (`11:32`) → `03 / Lesson` (`11:78`) → `04 / Quiz` (`11:97`, `Submit` в `Disabled`) → иконка книги → `17 / Cheat Sheet` (`144:642`) → `Close` → `16 / Quiz Feedback` (`144:589`, `Option Card Error/Success` + `Feedback Banner`) → `05 / Quiz Result` (`11:129`) → `07 / Profile` (`11:180`) → шестерёнка → `12 / Settings` (`46:428`).
+1. **Прототип `Templates` (`X5s743ne0xaIgKKMMCRaTz`, `1:37` → Present `Flow 1`):** `01 / Login` (`11:15`) → `02 / Course List` (`11:32`) → `03 / Lesson` (`11:78`) → `04 / Quiz` (`11:97`, `Submit` в `Disabled`) → иконка книги → `17 / Cheat Sheet` (`144:642`) → `Close` (`BACK`) → `16 / Quiz Feedback` (`144:589`, `Option Card Error/Success` + `Feedback Banner`) → `05 / Quiz Result` (`11:129`) → `07 / Profile` (`11:180`) → шестерёнка → `12 / Settings` (`46:428`).
 2. **Блок-схемы FigJam:** общая карта переходов вперёд + стикер «Легенда» ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)) и сценарий `empty-practice` ([zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)).
 3. **Связка «Идея → Макет»:** бриф [features/empty-practice/brief.md](features/empty-practice/brief.md) → секция `П · Практика` в песочнице `ONxeQLa5r1EXiN5gSDHU6g` (`17:453`, [empty-practice-section.png](docs/preview/empty-practice-section.png)).
 
 ## Ограничения, о которых говорим сами
 
-- **Figma Plugin API (`createConnector` и `OVERLAY`):** в Design-файлах нельзя программно создать коннектор с нуля (клон из вставленного образца `CONNECTOR`, см. [arrows.md](plugins/brace/skills/brace-ds/references/arrows.md)), а свойство `overlayPositionType` доступно только для чтения — поэтому модалки `13 / Exit Modal` и `17 / Cheat Sheet` открываются через `NAVIGATE` поверх фонового экрана с `bg/overlay`.
+- **Figma Plugin API (`createConnector` и `OVERLAY`):** в Design-файлах нельзя программно создать коннектор с нуля (клон из вставленного образца `CONNECTOR`, см. [arrows.md](plugins/brace/skills/brace-ds/references/arrows.md)), а свойство `overlayPositionType` доступно только для чтения — поэтому модалки `13 / Exit Modal` и `17 / Cheat Sheet` открываются через `NAVIGATE` поверх фонового экрана с `bg/overlay` (на `17 / Cheat Sheet` кнопка `Close` использует `BACK`).
 - **Известный отступ `TopAppBar`:** `paddingTop/Bottom = 6 px` внутри базового компонента не привязан к сетке `4 px` (`unboundSpacing`: `Components 62`, `Templates 36`, `Tests 48`); во всех новых слоях `0`.
 - **Платформы и темы:** только мобильный экран `375×812` (проверка `320 px`) и только тёмная тема `Dark`; установка в Claude Code CLI документально описана, но не тестировалась автором наживую (проверено в Antigravity `agy plugin install`).
 - **Доступность (`accessibility.md`):** из `229` текстовых узлов на `Templates` `227` проходят WCAG 2.1, `2` отклонения `3.48:1` — это неактивная кнопка `Button State=Disabled` (`text/disabled` на `bg/elevated`), освобождённая от порога стандартом WCAG 1.4.3; зоны нажатия `< 44×44 px`: `0` ([accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md)).
-- **Проверка людьми:** `[заполнит человек]` — шаблон заметок подготовлен в [usability-notes.md](usability-notes.md).
+- **Проверка людьми (Usability):** в рамках текущей сдачи выполнены программный аудит (`accessibility.md`, `components-matrix.md`) и визуальная проверка всех секций по `get_screenshot`; готовый протокол с 3 заданиями для живых интервью со студентами оформлен в [usability-notes.md](usability-notes.md) для пост-релизной проверки.
 
 ## 10 вероятных вопросов и ответы
 

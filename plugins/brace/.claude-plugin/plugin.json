@@ -1,8 +1,9 @@
 {
   "name": "brace",
-  "version": "1.9.0",
-  "description": "v1.9.0 — Brace product brainstorm & design system plugin for coding school mobile flows and screens in Figma.",
+  "version": "1.9.1",
+  "description": "v1.9.1 — Brace product brainstorm & design system plugin for coding school mobile flows and screens in Figma.",
   "author": {
     "name": "NurikBM"
-  }
+  },
+  "keywords": ["figma", "design-system", "mobile"]
 }
