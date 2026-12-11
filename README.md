@@ -1,11 +1,12 @@
-# Brace Design System Plugin (`v1.8.0`)
+# Brace Design System Plugin (`v1.9.0`)
 
 Agent skills (`brace-brainstorm` + `brace-ds`) and Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812`) mobile coding school design system (iOS & Android, EN).
 
 - **Figma System & Icons File:** `X5s743ne0xaIgKKMMCRaTz`
 - **Source Web Reference (Read-Only):** `S1yLTTLnRo0xlNJjWY6hxq`
-- **FigJam Full Flow (18 Screens, 39 Transitions):** [Brace Mobile — All 18 Screens & 39 Flows](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
+- **FigJam Flow Map (`18` Screens, `16` Forward Arrows + `Legend`):** [Brace Mobile — Flow Map](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
 - **FigJam Feature Flow (`empty-practice`, `П1`–`П4`):** [Brace Empty Practice Flow (П1-П4)](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)
+- **Defense & Audits:** [DEFENSE.md](DEFENSE.md) · [usability-notes.md](usability-notes.md) · [accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md) · [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md)
 - **Design System Scale:** 25 public components (49 variants) + 19 Lucide icons, 81 variables (`Theme`, `Spacing & Sizing`, `Primitives`), 8 text styles, 18 categorized template screens with 39 prototype reactions (`8` adjacent `STRAIGHT` flow arrows, `18` `Далее:` links, `13` in `Легенда`), plus 54/54 competitor reference frames fitted in `References` (`109:648`).
 - **Known Spacing Exception:** base audit `unboundSpacing` (`Components: 62`, `Templates: 36`, `Tests: 48`) stems from fixed `6 px` top/bottom padding inside `TopAppBar` (plus `COMPONENT_SET` wrappers in `Components`); preserved unchanged without modifying components, while all new layers have `0` unbound spacing.
 
@@ -98,12 +99,11 @@ git config core.hooksPath .githooks
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.8.0`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v1.9.0`)
 - `plugins/brace/skills/brace-brainstorm/` — product brainstorming skill (`SKILL.md`, `brief-template.md`, `flow-rules.md`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules (`28` iron + `7` UX rules) & component catalog
-- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `arrows.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
+- `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `recipes.md`, `flows.md`, `arrows.md`, `accessibility.md`, `components-matrix.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
 - `features/` — feature briefs and Mermaid backups (`quiz-feedback/`, `empty-practice/`)
 - `AGENTS.md`, `.githooks/pre-commit`, `scripts/` — release governance lock & Git hook installers
 - `docs/preview/` — PNG previews of templates, tracks, blind runs, and `empty-practice` section
-- `USAGE.md` — designer quick-start guide & sequential prompt examples
-- `SUBMISSION.md` — concise release summary for review
+- `USAGE.md`, `SUBMISSION.md`, `DEFENSE.md`, `usability-notes.md` — designer guide, submission summary, defense deck & usability template

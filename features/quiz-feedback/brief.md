@@ -51,6 +51,6 @@
 
 ## Схема
 
-- FigJam (полная схема всех 18 экранов и 39 переходов Brace Mobile по `flows.md`): [Brace Mobile — All 18 Screens & 39 Flows](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
+- FigJam (схема переходов вперёд: `18` экранов, `16` стрелок + стикер `Легенда`): [Brace Mobile — Flow Map](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
 - Локальный Mermaid-файл: [flow.mmd](flow.mmd)
-- **Примечание сверки (`flows.md` vs запрос):** в `flows.md` зафиксировано **39** актуальных реакций для **18** экранов (историческое число `33` относилось к `v1.5.2` до добавления реакций `#34–#39` в `v1.6.0`); на схеме представлены все `18/18` экранов из `screens.md` (`1:1`, без лишних узлов) и все `39/39` переходов из `flows.md`.
+- **Примечание сверки (`flows.md`):** в `flows.md` зафиксировано `39` реакций для `18` экранов; на доске FigJam [FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu) показаны `18/18` экранов, `16` стрелок «вперёд» (с объединёнными `А1→Б1` и `А3→Б1`) и стикер `Легенда` для вкладок, `BACK`, `Sign Out`, закрытия и возвратов в `Б1`.

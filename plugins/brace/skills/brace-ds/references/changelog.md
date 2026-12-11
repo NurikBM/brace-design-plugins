@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.9.0] - 2026-12-11
+
+### Added & Fixed (Defense Release: FigJam Cleanup, WCAG 2.1 Audit & Component Matrix)
+- **FigJam Board Cleanup ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)):** rebuilt board with **18** screen nodes, **16** clean forward-only arrows (merging `А1→Б1` and `А3→Б1`), and **1** `Легенда` sticky note (`BottomTabBar`, `BACK`, `Sign Out / Выйти`, modal close, and returns to `Б1`). **Correction:** earlier `v1.7.0`/`v1.8.0` claims of a clean 2D grid with `39` readable connectors on the board were inaccurate due to label collisions around hub `Б1` and `А1`/`А2`. Updated [flows.md](flows.md), [arrows.md](arrows.md), [README.md](../../../../../README.md), [SUBMISSION.md](../../../../../SUBMISSION.md), and [features/quiz-feedback/brief.md](../../../../../features/quiz-feedback/brief.md).
+- **Accessibility Audit ([accessibility.md](accessibility.md)):** checked all `229` visible `TEXT` nodes across `18` `Templates` (`1:37`): `227` PASS, `2` FAIL (`3.48:1`, `Button State=Disabled` `text/disabled` on `bg/elevated` in `04 / Quiz` & `17 / Cheat Sheet` — known limitation exempted by WCAG 1.4.3), `0` undefined backgrounds, and `0` touch-target violations (`< 44×44 px`).
+- **Component Matrix ([components-matrix.md](components-matrix.md)):** documented all `25` public components, variant properties, `Default / Disabled / Error / Selected / Loading` coverage, `Templates` instance/screen counts, `Tests` coverage, and known gaps.
+- **Defense Pack & Usability Template:** added [DEFENSE.md](../../../../../DEFENSE.md) (`За 60 секунд`, `Как делалась работа`, `Демо за 3 минуты`, `Ограничения`, `10 вероятных вопросов`, `[заполнит человек]` placeholder) and empty [usability-notes.md](../../../../../usability-notes.md).
+
+### Audit Metrics (`Templates` `1:37`: Before `v1.8.0` -> After `v1.9.0`)
+- `screens: 18 -> 18`, `reactions: 39 -> 39`, `brokenLinks: 0 -> 0`, `Templates` `STRAIGHT` arrows `8 -> 8`, `connOverlaps: 0 -> 0`, `flowStartingPoints: ["11:15", "18:382"]`; FigJam `FSnmPb83JJXK1OjSTTprmu` arrows `39 -> 16` (+ `1` `Легенда` sticky); broken `.md` relative links `0 -> 0`.
+
 ## [1.8.0] - 2026-12-10
 
 ### Fixed & Polished

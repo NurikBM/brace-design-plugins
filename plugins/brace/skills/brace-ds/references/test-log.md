@@ -193,10 +193,21 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **Markdown Link Integrity Audit:** fixed `19` broken relative links in [changelog.md](changelog.md) (`0` broken relative links across repo after edit) and updated stale `Rule 1` `unboundSpacing` counts (`36` / `48`), `Порядок работы`, and Antigravity 2-skill installation paths in `README.md` / `USAGE.md`.
 - **Что НЕ проверено:** ручное подтверждение строки `v1.8.0` ниже и финальный `commit`/`tag` (ожидают слова «подтверждаю» по [AGENTS.md](../../../../../AGENTS.md)).
 
+## v1.9.0 Verification (FigJam Forward-Only Cleanup, WCAG 2.1 Audit & Defense Pack)
+
+- **FigJam Board (`FSnmPb83JJXK1OjSTTprmu`):** rebuilt with `18` screen nodes, `16` forward-only arrows (`А1→А2`, `А2→А3`, `А1→Б1`, `А3→Б1`, `Б1→Б2`, `Б2→Б2.1`, `Б2→Б2.2`, `Б2→Б3`, `Б3→Б2.2`, `Б3→Б3.1`, `Б3→Б3.2`, `Б3.1→Б2.2`, `Б3.1→Б3.2`, `Б3.1→Б4`, `В1→В2`, `В3→В4`) and `1` `Легенда` sticky note (`BottomTabBar`, `BACK`, `Sign Out`, modal close, returns to `Б1`). Visually inspected `2048 px` overview + `1600 px` close-ups of tracks `А`, `Б`, `В`, `Г` (`0` label collisions, `0` box overlaps). **Correction:** `v1.7.0`/`v1.8.0` FigJam readability claims superseded.
+- **Accessibility Audit ([accessibility.md](accessibility.md) on `Templates` `1:37`):** `229` `TEXT` nodes checked (`227` PASS, `2` FAIL `3.48:1` on `Button State=Disabled` in `04 / Quiz` & `17 / Cheat Sheet` — known limitation, `0` undefined backgrounds); `0` interactive touch targets `< 44×44 px`.
+- **Component Matrix ([components-matrix.md](components-matrix.md)):** mapped all `25` public components (`Components` `8:3`) to `Templates` (`1:37`) instance/screen counts and `Tests` (`14:2`, `33` frames).
+- **Repo Integrity:** `0` broken relative `.md` links; `Templates` (`1:37`) `connOverlaps: 0`, `reactions: 39`, `broken: 0`, `flowStartingPoints: ["11:15", "18:382"]`.
+- **Что НЕ проверено:** живой клик Presentation Mode UI, заполнение [usability-notes.md](../../../../../usability-notes.md) участниками, и три новых пункта приёмки в таблице ниже.
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| Обновлённая доска FigJam ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)): `16` стрелок вперёд + стикер `Легенда`, читаемость | да | 2026-12-11 | подтвердил пользователь |
+| Аудит доступности ([accessibility.md](accessibility.md)): `229` текстов, `0` нарушений touch targets, `2` известных `Disabled` `3.48:1` | да | 2026-12-11 | подтвердил пользователь |
+| Пакет защиты ([DEFENSE.md](../../../../../DEFENSE.md)) и пустой шаблон [usability-notes.md](../../../../../usability-notes.md) | да | 2026-12-11 | подтвердил пользователь |
 | `v1.8.0`: разделение `В2 → А1` на [FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu), правки `Rule 1` / `README` / `USAGE` и `0` битых ссылок | да | 2026-12-10 | подтвердил пользователь |
 | `Доски FigJam` (`FSnmPb83JJXK1OjSTTprmu`, `zCJLKUXPAL8o1H6w0iG8Ms`) и брифы `features/quiz-feedback` + `features/empty-practice` | да | 2026-12-10 | подтвердил пользователь |
 | `Секция empty-practice` (`17:453` в `ONxeQLa5r1EXiN5gSDHU6g`): коды `П1`–`П4`, «Когда:», заметки, стрелки и превью `docs/preview/` | да | 2026-12-10 | подтвердил пользователь |

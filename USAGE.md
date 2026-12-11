@@ -1,4 +1,4 @@
-# Brace Design System — Designer Guide (`USAGE.md`, `v1.8.0`)
+# Brace Design System — Designer Guide (`USAGE.md`, `v1.9.0`)
 
 ## 1. Установка
 

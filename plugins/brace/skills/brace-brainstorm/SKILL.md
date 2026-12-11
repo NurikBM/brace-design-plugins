@@ -1,6 +1,6 @@
 ---
 name: brace-brainstorm
-description: "v1.8.0 — Брейншторм продукта Brace: от идеи к брифу фичи (features/<фича>/brief.md) и блок-схеме экранов в FigJam, по которым скилл brace-ds собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list, or a user flow diagram before design. Триггеры: брейншторм, идея, новая фича, сценарий, флоу, блок-схема, feature brief."
+description: "v1.9.0 — Брейншторм продукта Brace: от идеи к брифу фичи (features/<фича>/brief.md) и блок-схеме экранов в FigJam, по которым скилл brace-ds собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list, or a user flow diagram before design. Триггеры: брейншторм, идея, новая фича, сценарий, флоу, блок-схема, feature brief."
 ---
 
 # Брейншторм продукта Brace

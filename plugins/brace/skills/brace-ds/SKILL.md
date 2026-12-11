@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v1.8.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN): flow, секция, сценарий по брифу. Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v1.9.0 — Design system skill for Brace (coding school mobile app, iOS & Android, 375x812, Dark theme only, EN): flow, секция, сценарий по брифу. Use when building, updating, or reviewing mobile screens in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile Design System Skill
@@ -99,6 +99,8 @@ description: "v1.8.0 — Design system skill for Brace (coding school mobile app
 | [references/recipes.md](references/recipes.md) | При написании JS-скриптов `use_figma` |
 | [references/flows.md](references/flows.md) | Карта переходов между 18 шаблонами и 39 реакций прототипирования (проверено) |
 | [references/arrows.md](references/arrows.md) | Правила и скрипт клонирования `CONNECTOR`, классификатор `стрелка / Далее / легенда`, `0` пересечений |
+| [references/accessibility.md](references/accessibility.md) | Аудит контраста WCAG 2.1 (`229` текстов) и зон нажатия (`≥ 44×44 px`) |
+| [references/components-matrix.md](references/components-matrix.md) | Матрица `25` публичных компонентов: состояния, вхождения в `Templates` и тесты |
 | [references/benchmarks.md](references/benchmarks.md) | Скриншоты и паттерны конкурентов (`References` `109:648`), гипотезы для следующих версий |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |
