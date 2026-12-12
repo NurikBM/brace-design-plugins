@@ -1,44 +1,53 @@
-# Пакет защиты проекта Brace (`DEFENSE.md`, `v1.9.1`)
+# Пакет защиты проекта Brace (`DEFENSE.md`, `v1.10.0`)
 
 ## За 60 секунд
 
-**Brace** — дизайн-система и набор из двух скиллов плагина (`brace-brainstorm` + `brace-ds`) для мобильной школы программирования (`375×812`, тёмная тема, `EN`). Система закрывает полный путь **от идеи и брифа фичи через блок-схему FigJam к готовым экранам и секциям в Figma** строго из библиотечных компонентов и токенов.
+**Brace** — дизайн-система и набор из двух скиллов плагина (`brace-brainstorm` + `brace-ds`) для мобильной школы программирования (`375×812`, тёмная тема, `EN`), собранные в **одном файле Figma** (`X5s743ne0xaIgKKMMCRaTz`).
 
-Внутри библиотеки `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`, см. [keys.md](plugins/brace/skills/brace-ds/references/keys.md) и [SUBMISSION.md](SUBMISSION.md)):
-- **25** публичных компонентов (**49** вариантов) + **19** иконок Lucide ([icons.md](plugins/brace/skills/brace-ds/references/icons.md)),
+- **Ядро продукта:** **«Закрепление после ошибки»** — `Quiz (Б3)` → разбор ошибки (`Б3.1`) → `Result (Б4)` → `Save to Practice (П3.0 / П3)` → `Practice Active (П4)` → `Start Practice` → возврат в `Lesson (Б2)` / `Quiz (Б3)`.
+- **Метрика ядра `[гипотеза, требует одобрения человека]`:** рост доли студентов, которые после ошибки в квизе сохраняют слабый урок в `Practice` и возвращаются к повторному прохождению урока/квиза (`П4 → Б2/Б3`).
+- **Сквозные данные:** курс `Python Fundamentals` (`Module 1 of 4`, `75% complete`), урок `Lesson 4: Functions` (`functions.py`), концепт на повторение `return Statements`.
+
+Внутри единого файла `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`):
+- **25** публичных компонентов (**49** вариантов) + **19** иконок Lucide ([keys.md](plugins/brace/skills/brace-ds/references/keys.md), [icons.md](plugins/brace/skills/brace-ds/references/icons.md)),
 - **81** переменная (`Theme`, `Spacing & Sizing`, скрытые `Primitives`) и **8** текстовых стилей ([tokens.md](plugins/brace/skills/brace-ds/references/tokens.md)),
-- **18** эталонных экранов (`Templates` `1:37`, **39** реакций прототипа, **8** смежных стрелок `STRAIGHT` с `0` пересечений) и **33** регрессионных фрейма (`Tests` `14:2`),
-- **2** скилла (`brace-brainstorm` + `brace-ds`, **28** железных правил и **7** продуктовых правил), **2** фича-брифа (`features/quiz-feedback/`, `features/empty-practice/`) и **2** доски FigJam.
+- **24** уникальных продуктовых экрана (`20` на `Templates` `1:37` + `4` на `Feature · Practice` `176:35`, `0` дублей: `Г1` = `Practice Empty`, `Б1` = единый каталог вместо `П2`) + **34** тест-фрейма (`Tests` `14:2`, включая `Test 34 / Check 320px & Long Text` `176:862`),
+- **`Flow Map` (`178:47`):** все `24` экрана миниатюрами (`0.5×`), `32` стрелки (`7` стрелок ядра `accent/primary`, `25` вспомогательных `border/strong`, `0` пересечений через экраны) и единый сквозной кликабельный прототип **`End-to-End Core Flow`**,
+- **Матрицы и аудиты:** [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md) (`24 × 8` состояний), [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md), [accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md).
 
-## Как делалась работа
+## Сюжет защиты (как делалась работа)
 
-- **Замок управления («агент делает, человек подтверждает»):** правила [AGENTS.md](AGENTS.md) и пре-коммит хук [.githooks/pre-commit](.githooks/pre-commit) технически блокируют любой `git commit`, пока в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) остаются незаполненные строки ручной приёмки.
-- **Референсы и апрувы:** на странице `References` (`109:648`) вписаны **54/54** экрана конкурентов (`Mimo`, `Codecademy Go`), разобранные в [benchmarks.md](plugins/brace/skills/brace-ds/references/benchmarks.md); топ-5 паттернов утверждены человеком `2026-12-10` и реализованы в `v1.6.0` (`Option Card Result`, `Feedback Banner`, `Cheat Sheet`, `3 KPI` в `Quiz Result`, блок доверия на оплате и навигация в `Settings`).
-- **Независимые слепые прогоны и аудиты:** чистые субагенты без подсказок по `SKILL.md` собирали экраны в `ONxeQLa5r1EXiN5gSDHU6g` и `HLo5UGGt1xr4hHHYdbg0RG` (`0` сырых заливок, `0` нестилизованных текстов, `0` переполнений на `375` и `320 px`), включая сквозной прогон `empty-practice` (`17:453`, `58` инстансов, `0` detached).
+1. **Единый источник правды и инвентаризация:** стартовали с 45 экранов веб-исходника (`S1yLTTLnRo0xlNJjWY6hxq`) и 54 экранов конкурентов (`Mimo`, `Codecademy Go`) на `References` (`109:648`), свели библиотеку строго к 25 публичным компонентам и 81 переменной.
+2. **Связка двух скиллов от идеи к макету:** `brace-brainstorm` формирует `brief.md` и схему FigJam (с овалами старт/конец и ромбами решений системы), а `brace-ds` строго по брифу и опубликованным ключам собирает экраны `375×812` с проверкой `320 px`.
+3. **Ответ на замечания преподавателя (`v1.10.0`):**
+   - перенесли `Feature · Practice` в единый файл `X5s743ne0xaIgKKMMCRaTz`, удалив дубли `П1=Г1`, `П2=Б1` и убрав `Г3` со схемы флоу в `Tests` (`Test 34`); старый файл `ONxeQLa5r1EXiN5gSDHU6g` помечен `[Архив]`;
+   - построили страницу `Flow Map` (`178:47`) со всеми `24` миниатюрами, `32` стрелками (ядро `accent/primary`) и сквозным прототипом `End-to-End Core Flow`;
+   - закрыли состояния ядра и оплаты (`П3.0`, `П3.1`, `Б3.3`, `В4.1`, `В4.2`), привязали `Г2 Skeleton` к `Б1` и зафиксировали полную матрицу `24 × 8` в [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md).
+4. **Замок управления ([AGENTS.md](AGENTS.md) + [.githooks/pre-commit](.githooks/pre-commit)):** агент не может закоммитить изменения, пока человек не проверит новые пункты в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) и не подтвердит релиз словом «подтверждаю».
 
 ## Демо за 3 минуты
 
-1. **Прототип `Templates` (`X5s743ne0xaIgKKMMCRaTz`, `1:37` → Present `Flow 1`):** `01 / Login` (`11:15`) → `02 / Course List` (`11:32`) → `03 / Lesson` (`11:78`) → `04 / Quiz` (`11:97`, `Submit` в `Disabled`) → иконка книги → `17 / Cheat Sheet` (`144:642`) → `Close` (`BACK`) → `16 / Quiz Feedback` (`144:589`, `Option Card Error/Success` + `Feedback Banner`) → `05 / Quiz Result` (`11:129`) → `07 / Profile` (`11:180`) → шестерёнка → `12 / Settings` (`46:428`).
-2. **Блок-схемы FigJam:** общая карта переходов вперёд + стикер «Легенда» ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)) и сценарий `empty-practice` ([zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)).
-3. **Связка «Идея → Макет»:** бриф [features/empty-practice/brief.md](features/empty-practice/brief.md) → секция `П · Практика` в песочнице `ONxeQLa5r1EXiN5gSDHU6g` (`17:453`, [empty-practice-section.png](docs/preview/empty-practice-section.png)).
+1. **`Cover` (`0:1`) и `Flow Map` (`178:47` → Present `End-to-End Core Flow`):** показываем формулировку ядра, переходим в кликабельный сквозной путь от `А1 · 01 Login` → `А3 · 08 Onboarding` → `Б1 · 02 Course List` (`Python Fundamentals`, `75%`) → `Б2 · 03 Lesson` (`Lesson 4: Functions`) → `Б3 · 04 Quiz` → `Б3.1 · 16 Quiz Feedback` → `Б4 · 05 Quiz Result` (`return Statements [Review]`) → `Save to Practice` → `П3.0` → `П3` → `П4 · Practice Active` → `Start Practice` → возврат в `Б2 · 03 Lesson`.
+2. **`Feature · Practice` (`176:35`) и `Templates` (`1:37`):** показываем новые экраны состояний (`П3.0`, `П3.1`, `Б3.3`, `В4.1`, `В4.2`), отсутствие дублей и единые сквозные данные.
+3. **FigJam ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu), [zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)) и матрицы ([states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md)):** показываем ромбы решений, овалы входа/выхода и правила `brace-ds`.
 
-## Ограничения, о которых говорим сами
+## Ограничения, о которых говорим честно
 
-- **Figma Plugin API (`createConnector` и `OVERLAY`):** в Design-файлах нельзя программно создать коннектор с нуля (клон из вставленного образца `CONNECTOR`, см. [arrows.md](plugins/brace/skills/brace-ds/references/arrows.md)), а свойство `overlayPositionType` доступно только для чтения — поэтому модалки `13 / Exit Modal` и `17 / Cheat Sheet` открываются через `NAVIGATE` поверх фонового экрана с `bg/overlay` (на `17 / Cheat Sheet` кнопка `Close` использует `BACK`).
-- **Известный отступ `TopAppBar`:** `paddingTop/Bottom = 6 px` внутри базового компонента не привязан к сетке `4 px` (`unboundSpacing`: `Components 62`, `Templates 36`, `Tests 48`); во всех новых слоях `0`.
-- **Платформы и темы:** только мобильный экран `375×812` (проверка `320 px`) и только тёмная тема `Dark`; установка в Claude Code CLI документально описана, но не тестировалась автором наживую (проверено в Antigravity `agy plugin install`).
-- **Доступность (`accessibility.md`):** из `229` текстовых узлов на `Templates` `227` проходят WCAG 2.1, `2` отклонения `3.48:1` — это неактивная кнопка `Button State=Disabled` (`text/disabled` на `bg/elevated`), освобождённая от порога стандартом WCAG 1.4.3; зоны нажатия `< 44×44 px`: `0` ([accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md)).
-- **Проверка людьми (Usability):** в рамках текущей сдачи выполнены программный аудит (`accessibility.md`, `components-matrix.md`) и визуальная проверка всех секций по `get_screenshot`; готовый протокол с 3 заданиями для живых интервью со студентами оформлен в [usability-notes.md](usability-notes.md) для пост-релизной проверки.
+- **Figma Plugin API (`NAVIGATE` и `createConnector`):** `NAVIGATE` в Figma работает только внутри одной страницы — поэтому сквозной 24-экранный прототип `End-to-End Core Flow` собран на `Flow Map`, а `Templates` и `Feature · Practice` держат локальные прототипы своих страниц. Коннекторы создаются только клонированием образцов `102:495`/`102:496`/`127:148`.
+- **`0.5×` миниатюры на `Flow Map`:** метод `rescale(0.5)` масштабирует шрифты в миниатюрах (что в Figma отвязывает `textStyleId` на миниатюрах при `0` сырых заливках); на всех рабочих экранах `1×` (`Components`, `Templates`, `Feature · Practice`, `Tests`) `unstyledTexts = 0`.
+- **Известный отступ `TopAppBar`:** `paddingTop/Bottom = 6 px` в базовом компоненте (`Components` без изменений по правилу не создавать новые токены); во всех новых слоях `0` сырых значений.
+- **Тексты новых ошибок (`П3.1`, `В4.2`) и бизнес-лимиты:** помечены в брифах в разделе «Открытые вопросы» (не выдумывались как финальные продакт-правила).
+- **Проверка людьми (`usability-notes.md`):** шаблон и 3 задачи готовы в [usability-notes.md](usability-notes.md), живые интервью не подделывались и ожидают проведения с участниками.
 
 ## 10 вероятных вопросов и ответы
 
-1. **Почему нельзя детачить компоненты, если не хватает свойства?** Детач рвёт связь с библиотекой `Brace Mobile` и ломает обновления; по `Rule 16` агент сообщает о нехватке и берёт ближайший компонент ([SKILL.md](plugins/brace/skills/brace-ds/SKILL.md)).
-2. **Почему на `Templates` только 8 стрелок, если реакций 39?** Чтобы стрелки не шли через экраны (`0` пересечений): в Figma показаны только смежные горизонтальные переходы, остальные вынесены в «Далее:» и `Легенда`, а полные потоки живут в FigJam ([arrows.md](plugins/brace/skills/brace-ds/references/arrows.md), [flows.md](plugins/brace/skills/brace-ds/references/flows.md)).
-3. **Зачем два отдельных скилла вместо одного?** `brace-brainstorm` отвечает за продуктовое мышление и схему без макетов, а `brace-ds` строго верстает по готовому брифу и не выдумывает продукт ([brace-brainstorm/SKILL.md](plugins/brace/skills/brace-brainstorm/SKILL.md)).
-4. **Как гарантируется, что ИИ не закоммитит непроверенный макет?** Через [AGENTS.md](AGENTS.md) и пре-коммит хук [.githooks/pre-commit](.githooks/pre-commit), который блокирует `git commit` при пустой ячейке в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md).
-5. **Откуда взялись изменения в `v1.6.0` (шпаргалка, разбор, KPI)?** Это топ-5 повторяющихся паттернов из 54 экранов `Mimo` и `Codecademy Go`, проверенных на `References` и подтверждённых человеком ([benchmarks.md](plugins/brace/skills/brace-ds/references/benchmarks.md)).
-6. **Почему `Button Disabled` даёт контраст `3.48:1`?** Это пара `text/disabled / bg/elevated`; по WCAG 2.1 SC 1.4.3 неактивные контролы исключены из порога `4.5:1` ([accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md)).
-7. **Как проверяется узкий экран `320 px`?** Через клонирование или ресайз до `320 px` и скан переполнения текста в `Recipe 12` плюс отдельный шаблон `Check / 320px & Long Text` (`11:212`, [recipes.md](plugins/brace/skills/brace-ds/references/recipes.md)).
-8. **Почему в библиотеке 25 публичных компонентов, а `.Tab` запрещён?** Вспомогательный `.Tab` скрыт префиксом `.` от публикации, чтобы дизайнеры и агент использовали только `BottomTabBar` (`Rule 3`, [keys.md](plugins/brace/skills/brace-ds/references/keys.md)).
-9. **Где хранится состояние компонента `Loading` и почему `Card` без `Disabled`?** `Loading` вынесен в универсальный `SkeletonBlock` (`80|120`), а пробелы состояний зафиксированы в [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md).
-10. **Что делать, если в новой пустой песочнице нет `CONNECTOR` или не импортируется токен?** Вставить 1 стрелку из FigJam на служебную страницу или применить запасной вектор из [arrows.md](plugins/brace/skills/brace-ds/references/arrows.md); по токенам свериться с `search_design_system` ([SKILL.md](plugins/brace/skills/brace-ds/SKILL.md)).
+1. **В чём суть продукта в одном предложении?** «Закрепление после ошибки»: студент разбирает ошибку в квизе (`Б3.1`/`Б4`), сохраняет проблемный урок в `Practice` (`П3.0` → `П3`) и запускает повторную практику (`П4` → `Б2`/`Б3`).
+2. **Почему всё в одном файле `X5s743ne0xaIgKKMMCRaTz`, а не в двух?** По замечанию о едином источнике правды: `Feature · Practice` и `Flow Map` перенесены в основной файл, а `ONxeQLa5r1EXiN5gSDHU6g` помечен архивом.
+3. **Как убрали дубли `П1`/`Г1` и `П2`/`Б1`?** Оставили единственные `Г1 · 06 / Empty State` (`Practice Empty`) и `Б1 · 02 / Course List` (`Python Fundamentals`, `75%`), к которому также привязан `Г2 · 14 / Skeleton`.
+4. **Зачем отдельная страница `Flow Map`, если есть `Templates`?** На `Flow Map` все `24` экрана собраны в масштабе `0.5×` с `32` стрелками (`0` пересечений через экраны), цветом ядра `accent/primary` и единым прототипом без межстраничных разрывов.
+5. **Почему раньше прямые переходы прятались в «Далее:», а теперь нарисованы?** Правило `arrows.md` обновлено: `«Далее:»` допустим только как текстовый дубль в карточке `Templates`, но не как замена стрелки на `Flow Map`.
+6. **Почему `Г3 Check 320px` убран с карты флоу?** Это регрессионный технический тест ширины, а не экран пользовательского сценария; он перенесён на страницу `Tests` (`Test 34 / Check 320px & Long Text`, `176:862`).
+7. **Почему сделаны только 5 новых полных экранов, а не все 24 × 8 комбинаций?** По приоритету ядра: полными экранами закрыты критические состояния пути ядра и оплаты (`П3.0`, `П3.1`, `Б3.3`, `В4.1`, `В4.2`), а остальные клетки в [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md) честно закрыты ссылками, `N/A` с причиной или открытыми вопросами.
+8. **Не придумывали ли вы новые компоненты или токены под ошибки `П3.1` и `В4.2`?** Нет: использованы исключительно существующий `Feedback Banner (Tone=Error)` и `Input (State=Error)` из `25` публичных компонентов библиотеки.
+9. **Где зафиксированы неизвестные лимиты, тексты ошибок и число автоповторов?** В таблицах «Открытые вопросы» брифов [features/empty-practice/brief.md](features/empty-practice/brief.md) и [features/quiz-feedback/brief.md](features/quiz-feedback/brief.md), а также в [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md).
+10. **Как гарантируется, что ИИ не закоммитит непроверенную работу?** Через [AGENTS.md](AGENTS.md) и `.githooks/pre-commit`: коммит технически блокируется до заполнения таблицы `## Проверка человеком` в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) и команды `«подтверждаю»`.

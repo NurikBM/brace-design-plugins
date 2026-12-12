@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.10.0] - 2026-12-12
+
+### Added & Changed (Single-File Consolidation, Core Loop, `Flow Map` & State Matrix)
+- **Core Loop & Metric Hypothesis (`Cover`, both briefs, `DEFENSE.md`):** defined product core *«Закрепление после ошибки»* (`Quiz Б3 → Feedback Б3.1 → Result Б4 → Save to Practice П3.0/П3 → Practice Active П4 → Start Practice → Lesson Б2 / Quiz Б3`) and metric hypothesis (`[гипотеза, требует одобрения человека]`). Added FigJam links and `[Архив]` mark for `ONxeQLa5r1EXiN5gSDHU6g` on `Cover` (`8:4`).
+- **Single-File Consolidation (`X5s743ne0xaIgKKMMCRaTz`):**
+  - Created `Feature · Practice` (`176:35`) rebuilt strictly from local components (`54` instances, `0` detached, `0` raw fills, `0` unstyled text, `0` `320 px` overflows) with unified data (`Python Fundamentals`, `Lesson 4: Functions`, `75% complete`).
+  - Eliminated duplicate screens (`П1` merged into `Г1 · 06 / Empty State`, `П2` merged into `Б1 · 02 / Course List`, `Г2 · 14 / Skeleton` linked to `Б1`).
+  - Moved `Check / 320px & Long Text` off the flow map onto `Tests` (`14:2`) as `Test 34 / Check 320px & Long Text` (`176:862`). Marked `ONxeQLa5r1EXiN5gSDHU6g` page `17:452` as `[Архив]`.
+- **State Screens & Prototype End-to-End (`Templates` `1:37` + `Feature · Practice` `176:35`):**
+  - Added 5 core/checkout state screens using only existing 25 components: `П3.0 · Lesson Save (Default)` (`176:43`), `П3.1 · Lesson Save (Error)` (`176:205`), `Б3.3 · 18 / Quiz Success` (`177:723`), `В4.1 · 19 / Checkout Success` (`177:785`), `В4.2 · 20 / Checkout Error` (`177:832`). Fixed `06 / Empty State`, `13 / Exit Modal`, `05 / Quiz Result` (`Save to Practice`), and `11 / Checkout` reactions (`Templates`: `20` screens, `48` reactions, `0` broken).
+- **Full `Flow Map` (`178:47`) & FigJam Updates:**
+  - Built `Flow Map` (`178:47`) with `24` `0.5×` miniatures, `32` `STRAIGHT` arrows (`7` Core Loop `accent/primary`, `25` off-core `border/strong`, `0` screen overlaps), and unbroken single-page prototype `End-to-End Core Flow` (`28` reactions, `0` broken).
+  - Rebuilt both FigJam boards ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu) `29` shapes / `35` arrows; [zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms) `10` shapes / `10` arrows) with start/end ovals, decision diamonds, and without `Г3`.
+- **Docs & State Matrix:** created [states-matrix.md](states-matrix.md) (`24 × 8`), rewrote [arrows.md](arrows.md) (`«Далее:»` only as duplicate), updated `flows.md`, `screens.md`, `components-matrix.md`, both briefs + `.mmd`, `DEFENSE.md`, `SUBMISSION.md`, `README.md`, `USAGE.md`, and `test-log.md`.
+
 ## [1.9.1] - 2026-12-12
 
 ### Fixed & Polished (Pre-Submission Release: Cover/Docs Sync, `Heading` Headers, `Cheat Sheet` BACK & Arrow `Б3.1→Б4`)
