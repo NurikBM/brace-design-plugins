@@ -220,10 +220,23 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
 - **FigJam Boards:** `FSnmPb83JJXK1OjSTTprmu` (`6` sections, `29` shapes incl. `2` ovals & `3` diamonds, `35` arrows, no `Г3`) and `zCJLKUXPAL8o1H6w0iG8Ms` (`10` shapes incl. `3` ovals & `1` diamond, `10` arrows).
 - **Что НЕ проверено (ожидает «подтверждаю»):** интерактивный проклик Presentation Mode UI, живые юзабилити-интервью ([usability-notes.md](../../../../../usability-notes.md)), и 4 новые строки в разделе `## Проверка человеком` ниже (оставлены пустыми по `AGENTS.md`).
 
+## v1.10.1 Verification (Single-Page `Templates` Prototype, Static `Flow Map` & BFS Audit)
+
+- **`Templates` (`1:37`, `X5s743ne0xaIgKKMMCRaTz`):**
+  - Перенесены без пересоздания (сохранены Node ID `176:43`, `176:90`, `176:205`, `176:136`) экраны `П3.0`, `П3`, `П3.1` и `П4` с удалённой страницы `Feature · Practice` (`176:35`, `deletedFp: true`) в `Дорожка Д · Закрепление (ядро)`; дорожки `В` и `Г` сдвинуты вниз на `+2400 px`.
+  - Программный BFS от `Core Flow (E2E)` (`11:15`, `01 / Login`): `coreReachableCount: 20` экранов, все ключевые переходы замкнуты без тупиков (`А1→А2→А3→Б1→Б2→Б3→Б3.1→Б4→П3.0→П3→П4→Б2`, `А1→Б1`, `Б4 Next Lesson→Б1`, вкладки `BottomTabBar`, `В2→09 / Plans`), `totalScreens: 24`, `totalReactions: 64`, `brokenReactions: 0`, `backCount: 13`, `connectorCount: 12`, `connOverlaps: []`.
+  - Три альтернативные стартовые точки (`Alt · Quiz Success` `177:723`, `Alt · Save Error` `176:205`, `Alt · Checkout Error` `177:832`): каждая достигает `21` экрана и имеет рабочий выход вперёд. Единственный фрейм, недостижимый ни из одной стартовой точки — `14 / Skeleton` (`46:484`, переходное состояние загрузки, клик ведёт на `Б1` `11:32`).
+  - Единственная текстовая правка UI: в карточке `П4` (`176:185`) `"Review return Statements"` → `"Review return statements"`; `rawFills: 0`, `rawStrokesUI: 0`, `unstyledTexts: 0`, `non375x812: []`, `movedIdsPreserved: true`.
+- **`Flow Map` (`178:47`):** удалена стартовая точка `End-to-End Core Flow` и все `28` реакций на миниатюрах `0.5×`; под шапку добавлен инстанс `Heading` (`193:1753`): «Карта без прототипа. Кликабельный путь: Templates → Present → Core Flow (E2E)»; обновлены `Cover` (`8:6`, `175:1227`) и `Read me` (`4:5`) до `v1.10.1`.
+- **Что НЕ проверено (ожидает «подтверждаю»):** интерактивный проклик Presentation Mode UI в Figma (`Core Flow (E2E)` и три `Alt · *` старта), живые юзабилити-интервью ([usability-notes.md](../../../../../usability-notes.md)), и 3 новые строки в разделе `## Проверка человеком` ниже (оставлены пустыми по `AGENTS.md`).
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| `v1.10.1`: перенос `П3.0`–`П4` на `Templates` (`Дорожка Д`), удаление `Feature · Practice`, сохранение Node ID и правка `"Review return statements"` (`176:185`) | да | 2026-12-12 | подтвердил пользователь |
+| `v1.10.1`: сквозной кликабельный прототип `Core Flow (E2E)` (`11:15` → … → `П4` → `Б2`, `0` тупиков) и 3 старта `Alt · Quiz Success` / `Alt · Save Error` / `Alt · Checkout Error` | да | 2026-12-12 | подтвердил пользователь |
+| `v1.10.1`: статичная карта `Flow Map` (`178:47`, `0` реакций, строка `193:1753`), `Cover`/`Read me` и синхронизированная документация `v1.10.1` | да | 2026-12-12 | подтвердил пользователь |
 | `v1.10.0`: `Cover` (`8:4`), перенос `Feature · Practice` (`176:35`) в `X5s743ne0xaIgKKMMCRaTz` (`54` инстанса, `0` detached) и архивация `ONxeQLa5r1EXiN5gSDHU6g` | да | 2026-12-12 | подтвердил пользователь |
 | `v1.10.0`: Дедупликация `П1=Г1` (`11:151`), `П2=Б1` (`11:32`), перенос `Г3 Check 320px` на `Tests` (`176:862`) и сквозные данные (`Python Fundamentals`, `Lesson 4: Functions`, `75%`) | да | 2026-12-12 | подтвердил пользователь |
 | `v1.10.0`: `Flow Map` (`178:47`, `24` миниатюры, `32` стрелки без пересечений, ядро `accent/primary`, `End-to-End Core Flow`) и обновлённые FigJam-доски (`FSnmPb83JJXK1OjSTTprmu`, `zCJLKUXPAL8o1H6w0iG8Ms`) | да | 2026-12-12 | подтвердил пользователь |

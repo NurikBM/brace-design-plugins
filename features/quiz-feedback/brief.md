@@ -1,6 +1,6 @@
 # Квиз с обратной связью и шпаргалкой (`quiz-feedback`)
 
-Версия 2 · 2026-12-12 · Brace Product & Design
+Версия 3 · 2026-12-12 · Brace Product & Design
 
 ## Ядро продукта
 
@@ -46,7 +46,7 @@
 ## Правила и ограничения
 
 - Основано на подтверждённых паттернах 1–3 в [benchmarks.md](../../plugins/brace/skills/brace-ds/references/benchmarks.md) и [screens.md](../../plugins/brace/skills/brace-ds/references/screens.md): `Option Card` использует `Result=None|Success|Error`, `Feedback Banner` имеет `Tone=Success|Error` и ширину `FILL`, шторка `17 / Cheat Sheet` строится поверх `BackgroundScreen` + `bg/overlay` (открытие через `NAVIGATE`, закрытие `BACK`).
-- На всех экранах используются сквозные данные: курс `Python Fundamentals`, урок `Lesson 4: Functions`, `return Statements`.
+- На всех экранах используются сквозные данные: курс `Python Fundamentals`, урок `Lesson 4: Functions`, `return Statements` (`Review return statements` в `П4`), а сквозной прототип `Core Flow (E2E)` целиком работает на `Templates` (`1:37`).
 
 ## Открытые вопросы
 

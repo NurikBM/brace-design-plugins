@@ -1,13 +1,13 @@
-# Brace — Component Matrix (`v1.10.0`)
+# Brace — Component Matrix (`v1.10.1`)
 
-Матрица всех **25** публичных компонентов библиотеки `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`, страница `Components` `8:3`), обновлённая с учётом `Templates` (`1:37`, `20` экранов), `Feature · Practice` (`176:35`, `4` экрана) и `Tests` (`14:2`, `34` тест-фрейма). Полная матрица экранных состояний (`Default / Loading / Empty / Error / Offline / Success / Disabled / Long text 320 px`) вынесена в [states-matrix.md](states-matrix.md).
+Матрица всех **25** публичных компонентов библиотеки `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`, страница `Components` `8:3`), обновлённая с учётом `Templates` (`1:37`, `24` экрана, дорожки `А–Д`) и `Tests` (`14:2`, `34` тест-фрейма). Полная матрица экранных состояний (`Default / Loading / Empty / Error / Offline / Success / Disabled / Long text 320 px`) вынесена в [states-matrix.md](states-matrix.md).
 
-| # | Компонент | Свойства варианта (`VARIANT` / props) | `Default` | `Disabled` | `Error` | `Selected` | `Loading` | Использование в продукте (`Templates` + `Practice`) | Тестовые фреймы в `Tests` (`14:2`) |
+| # | Компонент | Свойства варианта (`VARIANT` / props) | `Default` | `Disabled` | `Error` | `Selected` | `Loading` | Использование в продукте (`Templates`, `24` экрана) | Тестовые фреймы в `Tests` (`14:2`) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `Button` | `Variant=Primary\|Secondary\|Ghost`, `Size=md\|lg`, `State=Default\|Pressed\|Disabled`, `Show Icon`, `Icon`, `Label` | да | да | нет | нет | нет | `17` экр. `Templates` + `4` экр. `Practice` | `Test 01`, `02`, `05`–`07`, `09`, `10`, `12`, `13`, `15`, `18`–`20`, `27`, `28`, `30`, `32`–`34` |
+| 1 | `Button` | `Variant=Primary\|Secondary\|Ghost`, `Size=md\|lg`, `State=Default\|Pressed\|Disabled`, `Show Icon`, `Icon`, `Label` | да | да | нет | нет | нет | `17` экр. `А–Г` + `4` экр. `Д` (`П3.0`–`П4`) | `Test 01`, `02`, `05`–`07`, `09`, `10`, `12`, `13`, `15`, `18`–`20`, `27`, `28`, `30`, `32`–`34` |
 | 2 | `Badge` | `Tone=Accent\|Success\|Warning\|Error`, `Label` | да (`Accent`) | нет | да (`Tone=Error`) | нет | нет | `02`, `05`, `09`, `13`, `19`, `П4` | `Test 01`, `05`, `20`, `27`, `32` |
 | 3 | `Input` | `State=Default\|Focused\|Error\|Disabled`, `Label`, `Value`, `Show Helper`, `Helper`, `Show Trailing Icon`, `Trailing Icon` | да | да | да (`10`, `20`) | нет | нет | `01`, `07`, `10`, `11`, `20` | `Test 01`, `02`, `07`, `09`, `13`, `19`, `24` |
-| 4 | `TopAppBar` | `Title`, `Show Back`, `Show Trailing Action`, `Trailing Icon` | да | нет | нет | нет | нет | Все `24` экрана (`Templates` + `Practice`) | `Test 01`–`04`, `06`–`19`, `23`, `29`–`34` |
+| 4 | `TopAppBar` | `Title`, `Show Back`, `Show Trailing Action`, `Trailing Icon` | да | нет | нет | нет | нет | Все `24` экрана (`Templates`) | `Test 01`–`04`, `06`–`19`, `23`, `29`–`34` |
 | 5 | `Card` | `Title`, `Subtitle`, `Meta` | да | нет | нет | нет | нет | `11` экр. `Templates` + `П4` + аннотации | `Test 03`, `09`, `11`, `15`, `17`, `32`, `34` |
 | 6 | `ProgressBar` | `Label`, `Complete` (`true\|false`) | да | нет | нет | нет | нет | `02`–`04`, `08`, `13`, `16`–`18`, `П4` | `Test 03`, `25` |
 | 7 | `Checkbox` | `Checked=True\|False`, `Label` | да (`False`) | нет | нет | да (`Checked=True`) | нет | `10 / Sign Up` | `Test 07`, `13` |
@@ -26,8 +26,8 @@
 | 20 | `SkeletonBlock` | `Height=80\|120` | нет | нет | нет | нет | да (`80\|120`) | `14 / Skeleton` (связан с `Б1`/`П2`) | `Test 08` |
 | 21 | `EmptyState` | `Icon`, `Title`, `Body`, `Show Action` | да | нет | нет | нет | нет | `06 / Empty State` (`Г1`, единственный `Practice Empty`) | `Test 06`, `28` |
 | 22 | `Avatar` | `Size=40\|64`, `Initials` | да (`40\|64`) | нет | нет | нет | нет | `07 / Profile` | `Test 22` |
-| 23 | `StatusBar` | нет | да | нет | нет | нет | нет | Все экраны (`Templates` + `Practice`) | `Test 23`, `26`, `28`–`34` |
-| 24 | `HomeIndicator` | нет | да | нет | нет | нет | нет | Все экраны (`Templates` + `Practice`) | `Test 23`, `26`, `28`–`34` |
+| 23 | `StatusBar` | нет | да | нет | нет | нет | нет | Все экраны (`Templates`) | `Test 23`, `26`, `28`–`34` |
+| 24 | `HomeIndicator` | нет | да | нет | нет | нет | нет | Все экраны (`Templates`) | `Test 23`, `26`, `28`–`34` |
 | 25 | `Feedback Banner` | `Tone=Success\|Error`, `Title`, `Body` | да (`Success`: `18`) | нет | да (`Error`: `16`, `20`, `П3.1`) | нет | нет | `16 / Quiz Feedback`, `18 / Quiz Success`, `20 / Checkout Error`, `П3.1` | `Test 30`, `31` |
 
 ## Ограничения библиотеки (без новых компонентов/токенов)

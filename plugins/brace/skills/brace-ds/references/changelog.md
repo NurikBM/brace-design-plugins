@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.10.1] - 2026-12-12
+
+### Fixed (Одностраничный сквозной прототип ядра, `Flow Map` без реакций и чистка документации)
+- **Единая страница кликабельного прототипа (`Templates` `1:37`):** перенесены без пересоздания (с сохранением Node ID `176:43`, `176:90`, `176:205`, `176:136`) экраны `П3.0`, `П3`, `П3.1` и `П4`, их заголовки, аннотации и стрелки `176:264`, `176:268`, `176:272` с удалённой страницы `Feature · Practice` (`176:35`) в новую дорожку `Д · Закрепление (ядро)` на `Templates`; дорожки `В` и `Г` сдвинуты вниз на `+2400 px`.
+- **Сквозной путь ядра без тупиков:** стартовая точка `Core Flow (E2E)` (`11:15`, `01 / Login`) замкнута по маршруту `А1 → А2 → А3 → Б1 → Б2 → Б3 → Б3.1 → Б4 → П3.0 → П3 → П4 → Б2` (`20` достижимых экранов от `Core Flow (E2E)`, `64` реакции `ON_CLICK`, `0` битых реакций, `13` кнопок `BACK`, в `BottomTabBar` работают вкладки `Courses`/`Practice`/`Profile`, `Б4` «Next Lesson» ведёт на `Б1`, `В2` Subscription ведёт на `09 / Plans`).
+- **Альтернативные стартовые точки (`Alt · *`):** добавлены отдельные `flowStartingPoints` с рабочими выходами вперёд без подмены основной логики — `Alt · Quiz Success` (`177:723`, `18 / Quiz Success`), `Alt · Save Error` (`176:205`, `П3.1`), `Alt · Checkout Error` (`177:832`, `20 / Checkout Error`). Единственный недостижимый фрейм на `Templates` — переходный скелетон `14 / Skeleton` (`46:484`).
+- **Статичная обзорная карта `Flow Map` (`178:47`):** снята стартовая точка `End-to-End Core Flow` и удалены все `28` реакций на миниатюрах `0.5×`; под шапку добавлен инстанс `Heading` (`Level=H2`, `193:1753`): «Карта без прототипа. Кликабельный путь: Templates → Present → Core Flow (E2E)».
+- **Единственная текстовая правка UI:** в карточке `П4` (`176:185`) исправлена капитализация `"Python Fundamentals • Review return Statements"` → `"Python Fundamentals • Review return statements"`; `0` новых сырых заливок, `0` нестилизованных текстов, `0` пересечений стрелок на `Templates` и `Flow Map`.
+- **Синхронизация артефактов:** обновлены `Cover` (`8:6`, `175:1227`), `Read me` (`4:5`), `flows.md`, `screens.md`, `arrows.md`, `states-matrix.md`, `components-matrix.md`, `SKILL.md`, `plugin.json`, `marketplace.json`, `DEFENSE.md`, `SUBMISSION.md`, `README.md`, `USAGE.md`, `features/*/brief.md`, `changelog.md` и `test-log.md`.
+
 ## [1.10.0] - 2026-12-12
 
 ### Added & Changed (Single-File Consolidation, Core Loop, `Flow Map` & State Matrix)
