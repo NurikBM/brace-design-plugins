@@ -3,7 +3,7 @@
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 Verified against published library `Brace Mobile` (`search_design_system`) and `node.key` / `componentPropertyDefinitions`.
 
-## Public Components & Component Sets (27)
+## Public Components & Component Sets (29)
 
 | Component | Type | Node ID | Key | Properties (with API suffix) |
 |---|---|---|---|---|
@@ -34,6 +34,8 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `Feedback Banner` | `COMPONENT_SET` | `143:957` | `c9c1ea3b83812df96e48dee060aae46431582032` | `Tone` (Success/Error), `Title#143:8` (TEXT), `Body#143:11` (TEXT) |
 | `WebHeader` | `COMPONENT_SET` | `218:264` | `d7a75ddfe3f7146369367e2db1e52f85d067bb4c` | `Active` (Courses/Practice/Profile/None); exposedInstances: `PlanBadge`, `UserAvatar` |
 | `PageContainer` | `COMPONENT` | `218:265` | `61dda291b53be649f235fc1f72394cc30d24291b` | — (1440×952, 12 columns, `offset: 80`, `gutter: 24`, `maxWidth: 1280`) |
+| `WebSidebar` | `COMPONENT_SET` | `225:234` | `feea01fb08c229630d19cba9a5f6abd1ac6271b9` | `Active` (Item1/Item2/Item3/Item4), `SectionTitle#225:20` (TEXT), `Item1#225:21`..`Item4#225:24` (TEXT) |
+| `DataTable` | `COMPONENT` | `225:235` | `53283dbb3ac5278a6c7fda6a8d201b76bce155e2` | `Col1#225:25`..`Col4#225:28` (TEXT), `R1C1#225:29`..`R3C3#225:37` (TEXT); exposedInstances: `Row1Badge`, `Row2Badge`, `Row3Badge` |
 
 ## Button Variants (18)
 
@@ -58,7 +60,7 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `Variant=Ghost, Size=lg, State=Pressed` | `9:102` | `f05bdc5c460f73eead78c3418b8ead7d30c3fce0` |
 | `Variant=Ghost, Size=lg, State=Disabled` | `9:106` | `39c405baa59859fc729302a1b7756570e8c916c7` |
 
-## Other Component Set Variants (35)
+## Other Component Set Variants (39)
 
 | Component / Variant | Node ID | Key |
 |---|---|---|
@@ -97,3 +99,7 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `WebHeader / Active=Practice` | `218:216` | `17c5f20859ed6da289c8a90e2ad557ad3c6d783c` |
 | `WebHeader / Active=Profile` | `218:232` | `34da0f0363b4ad0b7c6d9ce987f0ca54faf90444` |
 | `WebHeader / Active=None` | `218:248` | `06fd81b150dba524d255897dd70aa75ba16bf81c` |
+| `WebSidebar / Active=Item1` | `225:194` | `cad21602514336b4cbaa2b63bdf5ffd833e43386` |
+| `WebSidebar / Active=Item2` | `225:204` | `cb1953d50097a7e137dad96d1e98d9c359ae3f32` |
+| `WebSidebar / Active=Item3` | `225:214` | `114112d2abd40d2f1ac74bfe8645ef51bd00e1ce` |
+| `WebSidebar / Active=Item4` | `225:224` | `6083777322744814da1a3c493b290c4c524c9cf6` |

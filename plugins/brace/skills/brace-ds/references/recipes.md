@@ -475,14 +475,20 @@ for (const lane of laneSpecs) {
     cap.layoutSizingVertical = "HUG";
     cap.x = sx; cap.y = sy - cap.height - 18;
 
-// Dark-only Brace: place Note to the right-top (x = sx + W + 32, y = sy) when screen has downward branches,
-// keeping it above horizontal arrows (y = sy + H/2) and leaving BOTTOM unobstructed for vertical branches.
+// Dark-only Brace: place Note to the right-top (x = sx + W + 32, y = sy), keeping BOTTOM unobstructed for straight vertical BOTTOM->TOP branches.
+// Use Label text style (14/20) on Meta so all note text stays >= 14 px at 100% zoom.
+const labelStyle = (await figma.getLocalTextStylesAsync()).find(s => s.name === "Label");
 const note = cardComp.createInstance();
     await setProps(note, { Title: scr.noteTitle, Subtitle: scr.noteBody, Meta: scr.noteMeta || `${scr.code} · ${platform}` });
     section.appendChild(note);
     note.name = `Note · ${scr.code}`;
     note.resize(320, note.height);
     note.layoutSizingVertical = "HUG";
+    if (labelStyle) {
+      for (const tn of note.findAllWithCriteria({ types: ["TEXT"] })) {
+        if (tn.fontSize < 14) await tn.setTextStyleIdAsync(labelStyle.id);
+      }
+    }
     note.x = sx + W + 32; note.y = sy;
 
     maxX = Math.max(maxX, note.x + note.width + 200);
@@ -507,7 +513,7 @@ for (const e of edges) {
   conn.connectorEnd = { endpointNodeId: dst.id, magnet: e.dir === "V" ? "TOP" : "LEFT" };
   if (e.caption) {
     conn.text.fontName = { family: "Inter", style: "Regular" };
-    conn.text.fontSize = 12;
+    conn.text.fontSize = 16; // >= 14px for 100% zoom readability
     conn.text.characters = e.caption;
     conn.text.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", textPrimary)];
     conn.textBackground.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgSurface)];
@@ -516,7 +522,7 @@ for (const e of edges) {
 
 function findConnectorOverlaps(scope, screens) {
   const boxesOverlap = (a, b) => a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-  const obstacles = scope.children.filter(c => screens.some(s => s.id === c.id) || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка ") || c.name.startsWith("Caption ·"));
+  const obstacles = scope.children.filter(c => screens.some(s => s.id === c.id) || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка "));
   const hits = [];
   for (const conn of scope.children.filter(c => c.type === "CONNECTOR")) {
     const s = conn.connectorStart?.endpointNodeId, e = conn.connectorEnd?.endpointNodeId;
@@ -531,4 +537,45 @@ function findConnectorOverlaps(scope, screens) {
 const overlaps = findConnectorOverlaps(section, screenNodes);
 if (overlaps.length > 0) throw new Error("Connector overlaps detected: " + JSON.stringify(overlaps));
 return { sectionId: section.id, screenIds: screenNodes.map(n => n.id), connectorOverlaps: overlaps };
+```
+
+## 16. Web Pattern: Form + Context Summary (`WebHeader` + `WebSidebar` + `2–3` Columns)
+
+```js
+// 1440x1024 web shell: WebHeader (72px) + PageContainer (ABSOLUTE 0,72) + 1280px Content
+// Inside Content: Heading (H1) + HORIZONTAL row (WebSidebar 280px + Form column FILL + Context Card/Heatmap FILL)
+const wh = webHeaderSet.children.find(v => v.name === "Active=Profile").createInstance();
+const pc = pageContainerComp.createInstance();
+const ws = webSidebarSet.children.find(v => v.name === "Active=Item2").createInstance();
+// Add explicit day labels ("Mon  Tue  Wed  Thu  Fri  Sat  Sun") + text status ("Streak: 6 days · Goal: 7 days") beside Heatmap
+```
+
+## 17. Web Pattern: List / `DataTable` (`WebSidebar` + `DataTable`)
+
+```js
+const dt = dataTableComp.createInstance();
+// Append inside main 9-col column (FILL) or full 1280px Content; override Col1..Col4, R1C1..R3C3, and exposed Row1Badge..Row3Badge
+```
+
+## 18. Web Pattern: Detail / 3-Column Lesson Workspace
+
+```js
+// HORIZONTAL row (width: 1280, itemSpacing: space/xl):
+// Col 1 (400px): Heading + lesson text + Button Primary lg
+// Col 2 (FILL): Code Window + Feedback Banner
+// Col 3 (280px): AI Mentor Card + 3x AI Prompt Chip (FILL) + Input
+```
+
+## 19. Web Pattern: Modal over `1440×1024` `BackgroundScreen`
+
+```js
+// Same Rule 19 as mobile: clone underlying 1440x1024 screen as BackgroundScreen + full-bleed bg/overlay (#0A0D11B8) + centered ModalDialog (width: 480)
+```
+
+## 20. Web Pattern: `Empty` / `Loading` / `Error` (No Empty Lower Half)
+
+```js
+// Empty: 2-column row (WebSidebar 280px + EmptyState FILL + Benefit Card with Heatmap & day labels below/beside)
+// Loading: WebSidebar 280px + 2 rows of multi-column SkeletonBlock (120 + 80) filling Content height cleanly
+// Error: WebSidebar 280px + Feedback Banner (Tone=Error) + Input (State=Error) + Button Primary/Ghost + Diagnostic Status Card
 ```

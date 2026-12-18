@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1] - 2026-12-18
+
+### Added & Fixed (Path-Ordered Codes, Validator, WebSidebar/DataTable, Orthogonal Branches & Web Density)
+- **Path-Ordered Latin Codes & User-Action Captions (`idea-to-flow`, `study-reminders`):** enforced strict Latin track codes (`^[A-Z]\d+(?:\.\d+)?$`, `A1`–`A5` matching the exam card) and left-to-right path numbering without gaps (`A1 · Reminders Empty` → `A2 · Schedule Setup` → `A3 · Schedule Saved` → `A4 · Reminders Loading`, branch `A5 · Save Error`), banned Cyrillic/mixed lookalike letters in new feature codes and system-state edge/caption labels (`no reminder set` → `opened Study Reminders in Settings` / `tapped Enable Reminders`), updated [features/study-reminders/brief.md](../../../../../features/study-reminders/brief.md), [flow.mmd](../../../../../features/study-reminders/flow.mmd), FigJam [zkKnOTUNHkdoF5ZlCfbuNK](https://www.figma.com/board/zkKnOTUNHkdoF5ZlCfbuNK), and added [validate.md](../../idea-to-flow/references/validate.md) (`Node.js` + `use_figma` 3-way validator).
+- **Web Components (`X5s743ne0xaIgKKMMCRaTz`, `Components` `8:3`, published):** added `WebSidebar` (`225:234`, `280 px` = 3 cols, `Active=Item1..Item4`, `SectionTitle` + `Item1..Item4` props) and `DataTable` (`225:235`, `1280 px`, `HeaderRow` fixed to `FILL`, `Row1Badge..Row3Badge`), plus `Doc / WebSidebar` (`225:262`) & `Doc / DataTable` (`225:265`) with `0` raw fills/strokes/unstyled texts/unbound spacing; updated `keys.md`, `tokens.md`, `screens.md`, `components-matrix.md` (`29` components, `57` variants), `Rule 5`, `Rule 16`, and added web pattern Recipes `16`–`20` in [recipes.md](recipes.md).
+- **Orthogonal Branch Routing & Typography (`arrows.md`, `Recipe 15`, `SKILL.md`):** branches (`А5`) now sit directly beneath their parent column and connect via straight vertical `BOTTOM → TOP` (or horizontal `RIGHT → LEFT`) arrows with `0` diagonals; raised `CONNECTOR` labels to `16 px` and `Note ·` `Meta` to `Label` (`14/20`).
+- **Rebuilt Rehearsal (`6bETSnBDP4kSBGaZnTRedT`, `2004:144`):** rebuilt `Study Reminders — mobile` (`2010:729`) & `Study Reminders — web` (`2012:881`, `WebSidebar` + `DataTable` + `2–3` columns with no empty lower half + explicit day labels & text status on `Heatmap`); `validate.md` Scripts 1 & 2 passed with `errors: []`, `0` diagonals, `0` raw values, `0` `320 px` overflows, `45/45` mobile & `150/150` web contrast `PASS`, `12/12` mobile & `15/15` web touch targets `>= 44 px`.
+
 ## [2.0.0] - 2026-12-18
 
 ### Breaking Changes (4-Skill Pipeline: `brace-brainstorm` → `product-brainstorming` + `grilling` + `idea-to-flow` + `brace-ds`)

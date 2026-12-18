@@ -1,6 +1,6 @@
 ---
 name: brace-ds
-description: "v2.0.0 — Design system skill for Brace (coding school mobile 375x812 & web 1440x1024, Dark theme only, EN): flow to design, mobile and web, from brief and flowchart. Use when building, updating, or reviewing mobile or web screens and sections in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
+description: "v2.0.1 — Design system skill for Brace (coding school mobile 375x812 & web 1440x1024, Dark theme only, EN): flow to design, mobile and web, from brief and flowchart. Use when building, updating, or reviewing mobile or web screens and sections in Figma for Brace: школа программирования, вход, онбординг, дашборд, каталог курсов, урок, квиз, оплата, профиль, модалки, формы, пустые состояния."
 ---
 
 # Brace — Mobile & Web Design System Skill (Flow to Design)
@@ -14,7 +14,7 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 2. **Не используй `Primitives` напрямую:** бери только семантические токены `Theme`, потому что `Primitives` скрыты от публикации.
 3. **Не детачь компоненты и не используй `.`-компоненты / `Archive/sandbox`:** бери только публичные компоненты (запрещены `.Tab`, `.legacy/*` и всё из `Archive/sandbox`).
 4. **Соблюдай тач-зону ≥ 44 px:** используй `Button` (`md` 44 px / `lg` 52 px), `Input` (48 px), `Checkbox`/`Switch`/`Tabs/Toggle` (44 px), `List item` (56 px) и `BottomTabBar` (48 px).
-5. **Для mobile `375×812` всегда ставь `StatusBar` (47 px) сверху и `HomeIndicator` (34 px) снизу; для web `1440×1024` — `WebHeader` (72 px) + `PageContainer` (`1440×952`, 12 колонок, `max-width: 1280`):** на mobile исключение — модальные оверлеи (`bg/overlay`), а `BottomTabBar` и `HomeIndicator` не должны перекрываться. На web `StatusBar`, `HomeIndicator` и `BottomTabBar` не используются; весь основной контент собирается в центрированном `Content` (`width: 1280`) поверх `PageContainer` (`ABSOLUTE` при `0, 72`) без детача.
+5. **Для mobile `375×812` всегда ставь `StatusBar` (47 px) сверху и `HomeIndicator` (34 px) снизу; для web `1440×1024` — `WebHeader` (72 px) + `PageContainer` (`1440×952`, 12 колонок, `max-width: 1280`) + при необходимости `WebSidebar` (`280 px`) и `DataTable` (`1280 px` / `FILL`):** на mobile исключение — модальные оверлеи (`bg/overlay`), а `BottomTabBar` и `HomeIndicator` не должны перекрываться. На web `StatusBar`, `HomeIndicator` и `BottomTabBar` не используются; контент строится в `2–3` колонки (без пустой нижней половины), `Heatmap` сопровождается подписями дней и текстовым статусом, а весь контент живёт поверх `PageContainer` (`ABSOLUTE` при `0, 72`) без детача.
 6. **Используй `Heading`, `ModalDialog`, `EmptyState`, `SkeletonBlock` и `Avatar` вместо сырых конструкций:** не верстай заголовки, модалки, пустые состояния, скелетоны и аватары вручную.
 7. **Всегда ставь `layoutSizingVertical = "HUG"` на `Heading`, `Card`, `TopAppBar`, `Code Window`, `Option Card`, `ModalDialog`, `EmptyState`:** длинный текст не должен обрезаться на `320 px`.
 8. **Максимум 1 Primary CTA на экран:** для второстепенных действий бери `Secondary` или `Ghost`.
@@ -25,7 +25,7 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 13. **Выравнивай табличные строки через фиксированную ширину колонки и `FILL`:** в списках без Data Table задавай короткой левой колонке ширину `40 px`, а основной `FILL`.
 14. **Используй нейтральные или вымышленные данные:** `student@brace.edu`, `Aliya Nurgalieva` — без реальных персональных данных.
 15. **В `ModalDialog` и `EmptyState` меняй тексты кнопок и бейджа через вложенные инстансы (`findAll(n => n.type === "INSTANCE")` + `await getMainComponentAsync()`):** обращайся по имени слоя (`Badge`, `PrimaryButton`, `SecondaryButton`, `ActionButton`), так как `exposedInstances` может быть пустым на старых инстансах.
-16. **Если нужного компонента, варианта или свойства нет, не собирай его из фреймов и не детачь:** скажи, чего не хватает, и предложи ближайший существующий компонент, потому что иначе макет расходится с библиотекой.
+16. **Если нужного компонента, варианта или свойства нет (для mobile или web — вкл. `WebHeader`, `WebSidebar`, `PageContainer`, `DataTable`), не собирай его из фреймов и не детачь:** скажи, чего не хватает, и предложи ближайший существующий из `29` публичных компонентов библиотеки, потому что иначе макет расходится с дизайн-системой.
 17. **В `Profile` группируй `Avatar (64)` + `Card` в `ProfileHeader` (`HORIZONTAL`, `space/md`), а `Heatmap` с подписью `This week` оборачивай в `WeeklyActivity` (`bg/surface`):** так профиль остаётся выровненным по ширине контента.
 18. **Группируй `Card` и связанный `ProgressBar` в вертикальный контейнер с `space/xs`:** иначе при общем отступе `space/md` прогресс-бар визуально «висит» между двумя карточками.
 19. **Строй модальный экран поверх реального экрана-фона:** подкладывай копию родительского экрана (`BackgroundScreen`) и слой `bg/overlay` (`#0A0D11B8`), а не пустой `bg/canvas`.
@@ -44,7 +44,7 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 1. **Две секции `SECTION` на фичу:** всегда создавай настоящие узлы Figma `SECTION` — **`<Фича> — mobile`** (`375×812`) и **`<Фича> — web`** (`1440×1024`) с одинаковыми кодами, дорожками и переходами (экраны только одной платформы попадают только в свою секцию по колонке «Платформы» в `brief.md`).
 2. **Порядок дорожек:** дорожки идут сверху вниз по пути пользователя; одна рамка (`subgraph`) схемы FigJam = одна дорожка.
 3. **Внутри дорожки:** экраны идут слева направо по шагам в один ряд без переноса.
-4. **Ветки и следующие дорожки:** ветка получает свой ряд под экраном, где она начинается, а её первый экран встаёт в следующей колонке; следующая дорожка начинается под последним экраном предыдущей, её ряд сдвинут вправо, а переход рисуется вертикальной стрелкой `BOTTOM → TOP`.
+4. **Ветки и следующие дорожки:** ветка (например, `А5`) получает свой ряд строго под экраном, где она начинается (`col = parent.col, row = parent.row + 1`), и соединяется **прямой вертикальной стрелкой `BOTTOM → TOP`** (или `RIGHT → LEFT` в одном ряду — **без диагоналей через колонки/ряды**); следующая дорожка начинается под последним экраном предыдущей, её ряд сдвинут вправо, а переход рисуется вертикальной стрелкой `BOTTOM → TOP`.
 5. **Сетка размещения:**
    - `mobile`: экран `375×812`, шаг колонок **`1100`**, шаг рядов **`самый высокий экран ряда + 600`**.
    - `web`: экран `1440×1024`, шаг колонок **`3400`**, шаг рядов **`1700`**.
@@ -52,12 +52,17 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
    - **Шапка секции:** `Heading Level=H1` (`«<Фича> — mobile/web»` + строка описания) слева сверху при `x: 100, y: 40`.
    - **Заголовок дорожки:** `Heading Level=H2` (`«<Буква> · <Название>»`) над первым экраном дорожки на `190 px` выше экранов, шириной с экран.
    - **Подпись экрана:** `Heading Level=H2` (`«<Код> · <Название>»` и подзаголовок `«When: <user action>»`) низом на `18 px` над экраном, ширина `480` (выравнивание по левому краю экрана).
-   - **Заметка:** `Card` (`Title` + `Subtitle` + `Meta`: что важно на экране и почему) шириной `320 px`: в тёмной теме Brace ставь заметку справа сверху от экрана (`x = sx + W + 32, y = sy`), чтобы она лежала выше горизонтальной стрелки (`y = sy + H/2`) и не перекрывала нижнюю ветку `BOTTOM → TOP/LEFT`; альтернативно — под экраном (`+32 px`, несколько стопкой с шагом `12 px`), если нет нижней ветки.
-7. **Язык `When:` и сквозные данные:** строку `When:` пиши **на английском языке словами пользователя** (например, `When: tapped "Save to Practice"`), никогда не пиши `state = paid` и не выноси открытые вопросы на экраны (они остаются в брифе). Данные сквозные (`Python Fundamentals`, `Lesson 4: Functions`, `75%`, `Aliya Nurgalieva`, `student@brace.edu`); заглушки вроде «Заголовок» запрещены.
-8. **Имя фрейма:** `<Раздел> / <код> · <название> · mobile|web` (например, `Reminders / А1 · Enable Reminders · mobile`).
+   - **Заметка:** `Card` (`Title` 18 px + `Subtitle` 16 px + `Meta` со стилем `Label` 14 px — чтобы читалось `>= 14 px` при масштабе `100%`) шириной `320 px`: в тёмной теме Brace ставь заметку справа сверху от экрана (`x = sx + W + 32, y = sy`), чтобы она лежала выше горизонтальной стрелки (`y = sy + H/2`) и не перекрывала нижнюю ветку `BOTTOM → TOP`; альтернативно — под экраном (`+32 px`, несколько стопкой с шагом `12 px`), если нет нижней ветки.
+7. **Язык `When:`, стрелок и сквозные данные (пример плохо/хорошо):**
+   - Строку `When:` (у **всех** экранов, начиная с `А1`) и подписи стрелок пиши **только как действие пользователя на английском**, а не состояние системы:
+     - *Плохо:* `When: no reminder is configured yet`, стрелка `no reminder set` или `state = paid`.
+     - *Хорошо:* `When: opened Study Reminders in Settings`, стрелка `tapped Enable Reminders` / `tapped Save Schedule (yes)`.
+   - Открытые вопросы на экраны не пиши (остаются в брифе). Данные сквозные (`Python Fundamentals`, `Lesson 4: Functions`, `75%`, `Aliya Nurgalieva`, `student@brace.edu`); заглушки вроде «Заголовок» запрещены.
+   - На вебе (`1440×1024`) избегай пустой нижней половины: заполняй сетку `2–3` колонками (`WebSidebar` + форма/контекст/`DataTable`), а рядом с `Heatmap` ставь подписи дней (`Mon–Sun`) и текстовый статус серии.
+8. **Имя фрейма и алфавит кодов:** `<Раздел> / <код> · <название> · mobile|web` (например, `Reminders / A1 · Reminders Empty · mobile`). Для всех новых фич используй строго **латинские** коды (`A1`, `A2`, `B1`, без кириллических `А`, `Б`, `П` и без смешения алфавитов; кириллица остаётся только на историческом `Templates`).
 9. **Сначала раскладка — потом стрелки:** сначала поставь все экраны, заголовки и заметки, затем клонируй коннекторы ([Recipe 15](references/recipes.md#15-build-feature-section-lanes-captions--cloned-connectors)).
 10. **Клонирование стрелок:** клонируй только готовый образец `CONNECTOR` (`102:495`, `102:496`, `127:148`); если образца нет в файле — скрипт падает с понятной ошибкой.
-11. **Геометрия стрелки:** `RIGHT → LEFT` в одном ряду, `BOTTOM → TOP` при переходе вниз; `connectorLineType = "STRAIGHT"`, `strokeWeight = 4`, `connectorStartStrokeCap = "NONE"`, `connectorEndStrokeCap = "ARROW_LINES"`, видимый токен цвета (`accent/secondary` или `accent/primary` для ядра), имя слоя `Стрелка · <подпись>`.
+11. **Геометрия стрелки:** `RIGHT → LEFT` в одном ряду, `BOTTOM → TOP` при переходе в нижний ряд (никаких диагоналей); `connectorLineType = "STRAIGHT"`, `strokeWeight = 4`, `connectorStartStrokeCap = "NONE"`, `connectorEndStrokeCap = "ARROW_LINES"`, шрифт подписи **`16 px`** (`>= 14 px` для чтения при `100%`), видимый токен цвета (`accent/secondary` или `accent/primary` для ядра), имя слоя `Стрелка · <подпись>`.
 12. **Запрет на пересечения:** стрелка никогда не проходит через экраны, заголовки и заметки (`findConnectorOverlaps` = `[]`). Если возникает диагональ через ряд — сначала переставь экраны. Удаление экрана удаляет привязанные стрелки, поэтому сначала перевяжи стрелки.
 13. **Обязательный вход (`brief.md` + `get_figjam`):** перед сборкой читай `features/<фича>/brief.md` и схему FigJam; если их нет — остановись и попроси запустить `product-brainstorming` → `grilling` → `idea-to-flow`.
 14. **Синхронизация правок:** добавил или удалил экран — перенумеруй коды без дыр в брифе, FigJam и секциях, поправь подписи `When:` и стрелки.
@@ -93,6 +98,7 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 | Чекбокс / тумблер / тоггл / строка | `Checkbox` / `Switch` / `Tabs/Toggle` / `List item` | `Checked=False` / `On=True` / `First` / `Show Chevron=true` |
 | Уведомление / разделитель | `Toast` / `Divider` | `Message` / `1 px border/default` |
 | Шапка / контейнер веба (`1440×1024`) | `WebHeader` / `PageContainer` | `Active=Courses\|Practice\|Profile\|None` / 12 колонок, `max-width: 1280` |
+| Боковая панель / таблица веба | `WebSidebar` / `DataTable` | `280 px` (`Active=Item1..Item4`) / `1280 px` (4 колонки, `Row1Badge..Row3Badge`) |
 
 ## Размеры
 
@@ -103,9 +109,10 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 
 ## Чего в системе нет
 
-- Таблиц данных (Data Table) — заменяются `Card` или строками `Auto Layout`.
-- Светлой темы (`Light`) и отдельного десктопного сайдбара (`WebSidebar` заменяется `WebHeader` + `Card`/`List item`/`Tabs/Toggle` внутри 12-колоночного `PageContainer`).
+- Светлой темы (`Light`).
 - Локальных одиночных блоков вроде `Card/Completion` (1 экран — остаётся локальным).
+
+> Примечание: `WebHeader`, `PageContainer`, `WebSidebar` (`280 px`) и `DataTable` (`1280 px`) уже входят в `29` публичных компонентов библиотеки (для mobile `375×812` таблицы по-прежнему заменяются `Card` / `List item`).
 
 ## Порядок работы
 
@@ -128,7 +135,7 @@ description: "v2.0.0 — Design system skill for Brace (coding school mobile 375
 | [references/arrows.md](references/arrows.md) | Правила `Flow Map`, клонирование `CONNECTOR` (`«Далее:»` только дубль), `0` пересечений |
 | [references/accessibility.md](references/accessibility.md) | Аудит контраста и критериев WCAG 2.2 (`2.5.8`, `2.4.11`, `3.3.7`, `3.3.8`, `2.5.7`) |
 | [references/rationale.md](references/rationale.md) | Обоснование правил раскладки через UX-законы и критерии WCAG 2.2 (для защиты) |
-| [references/components-matrix.md](references/components-matrix.md) | Матрица `27` публичных компонентов (mobile + web) и сводка покрытия состояний |
+| [references/components-matrix.md](references/components-matrix.md) | Матрица `29` публичных компонентов (mobile + web) и сводка покрытия состояний |
 | [references/benchmarks.md](references/benchmarks.md) | Скриншоты и паттерны конкурентов (`References` `109:648`), гипотезы для следующих версий |
 | [references/test-log.md](references/test-log.md) | Для проверки истории багов и регрессионных тестов |
 | [references/changelog.md](references/changelog.md) | Для сверки текущей версии и изменений |

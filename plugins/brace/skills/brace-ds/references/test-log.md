@@ -245,10 +245,24 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
   - **Найденные ошибки и исправления скиллов (только свои `idea-to-flow` и `brace-ds`):** (1) `generate_diagram` требует `fileKey` заранее созданного FigJam-файла (`create_new_file` + `figma-create-new-file` добавлены в `flow-rules.md`); (2) `get_figjam` требует `nodeId: "0:1"`, а `get_metadata` не работает на FigJam (`Rule 28` уточнено); (3) `page.backgrounds` не принимает привязанные переменные (разделено в `Recipe 15`: сырой `#0E1116` на странице, `bg/canvas` на `SECTION`); (4) заметки `Note ·` под экранами с нижней веткой перекрывали стрелку — в `SKILL.md` и `Recipe 15` зафиксировано размещение `Note` справа сверху (`sx + W + 32, sy`) в тёмной теме Brace.
 - **Что НЕ проверено (ожидает ручной проверки и «подтверждаю»):** установка плагина в Claude Code CLI (`claude` отсутствует локально), runtime DOM/фокус/вставка пароля по WCAG 2.2, интерактивный проклик Presentation Mode UI, живые юзабилити-интервью и 3 новые строки в таблице ниже.
 
+## v2.0.1 Verification (Path Order, `validate.md`, `WebSidebar` + `DataTable` & Rehearsal Rebuild)
+
+- **`X5s743ne0xaIgKKMMCRaTz` (`Components` `8:3`, опубликовано пользователем):**
+  - Добавлены `WebSidebar` (`225:234`, `280 px`, `Active=Item1..Item4`) и `DataTable` (`225:235`, `1280 px`, `HeaderRow` исправлен на `FILL` в мастере) + `Doc / WebSidebar` (`225:262`), `Doc / DataTable` (`225:265`); `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 0`, `unboundRadius: 0`.
+- **Валидатор [validate.md](../../idea-to-flow/references/validate.md):**
+  - Script 1 (`brief.md` ↔ `flow.mmd` для `study-reminders`): `briefCodes: ["A1","A2","A3","A4","A5"]`, `mmdCodes: ["A1","A2","A3","A4","A5"]`, `diamonds: 1`, `edges: 8`, `errors: []`.
+  - Script 2 (`use_figma` на `2010:729` и `2012:881`): `row0Order: ["A1","A2","A3","A4"]`, `frames: ["A1","A2","A3","A4","A5"]`, `connectors: 4`, `errors: []` на обеих секциях (строго латинские коды `^[A-Z]\d+(?:\.\d+)?$`, без системных состояний в `When:`/стрелках, `0` диагоналей).
+- **Пересобранные секции в дубликате `6bETSnBDP4kSBGaZnTRedT` (`2004:144`):**
+  - `Study Reminders — mobile` (`2010:729`): `overlaps: []`, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 10` (только `TopAppBar` `6 px`), `textOverflows: []`, `reflow320: []`, контраст `45/45` `PASS`, тач-зоны `12/12` `>= 44 px`; визуально проверено по `get_screenshot`.
+  - `Study Reminders — web` (`2012:881`, `WebSidebar` + `DataTable` `1280 px` + подписи дней `Mon–Sun` и текстовый статус на `Heatmap`): после переноса `DataTable` на полные `1280 px` (`A3` `2012:654`) `webTextOverflows: []`, `overlaps: []`, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 0`, контраст `150/150` `PASS`, тач-зоны `15/15` `>= 44 px`; `A3` проверен по `get_screenshot`.
+- **Что НЕ проверено:** интерактивный проклик Presentation Mode UI и установка `v2.0.1` в Claude Code CLI (выполняется на экзаменационном ноутбуке).
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| `v2.0.1`: `WebSidebar` (`225:234`), `DataTable` (`225:235`), перенумерованный латинскими кодами `study-reminders` (`A1`–`A5` в `brief.md`, FigJam `zkKnOTUNHkdoF5ZlCfbuNK`, обе секции в `6bETSnBDP4kSBGaZnTRedT`), `validate.md` (`0` ошибок) | да | 2026-12-18 | подтвердил пользователь |
+| `v2.0.1`: документация `v2.0.1`, рецепты веба `16–20`, `0` битых ссылок Markdown и финальная проверка | да | 2026-12-18 | подтвердил пользователь |
 | `v2.0.0`: 4 скилла плагина (`product-brainstorming`, `grilling`, `idea-to-flow`, `brace-ds`), `LICENSE`, `README` + установка в Claude Code по чек-листу | да | 2026-12-18 | подтвердил пользователь |
 | `v2.0.0`: веб-компоненты `WebHeader` (`218:264`) и `PageContainer` (`218:265`) в `X5s743ne0xaIgKKMMCRaTz`, `rationale.md` и WCAG 2.2 в `accessibility.md` | да | 2026-12-18 | подтвердил пользователь |
 | `v2.0.0`: репетиция `study-reminders` в дубликате `6bETSnBDP4kSBGaZnTRedT` (`Study Reminders — mobile/web`, FigJam `zkKnOTUNHkdoF5ZlCfbuNK`, `0` пересечений) | да | 2026-12-18 | подтвердил пользователь |

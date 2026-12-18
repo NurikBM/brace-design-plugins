@@ -1,4 +1,4 @@
-# Brace Design System Plugin (`v2.0.0`)
+# Brace Design System Plugin (`v2.0.1`)
 
 Agent skills (`product-brainstorming` → `grilling` → `idea-to-flow` → `brace-ds`) and single-file Figma token/component reference plugin for **Brace** — a dark-mode-only (`375×812` mobile + `1440×1024` web) coding school design system (EN).
 
@@ -8,9 +8,9 @@ Agent skills (`product-brainstorming` → `grilling` → `idea-to-flow` → `bra
 - **Old Product File (`ONxeQLa5r1EXiN5gSDHU6g`):** `[Архив]` — экраны практики перенесены с сохранением ID на `Templates` (`Дорожка Д`) в `X5s743ne0xaIgKKMMCRaTz` с дедупликацией (`П1=Г1`, `П2=Б1`) и сквозными данными (`Python Fundamentals`, `Lesson 4: Functions`, `75%`).
 - **FigJam Flow Map (`29` shapes incl. `2` ovals & `3` diamonds, `35` arrows):** [Brace Mobile — Flow Map](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu)
 - **FigJam Feature Flow (`empty-practice` + `Б4 → П3.0` entry, `10` shapes, `10` arrows):** [Brace Empty Practice Flow](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)
-- **FigJam Board (`study-reminders` rehearsal):** [Brace — Study Reminders Flow (Rehearsal)](https://www.figma.com/board/zkKnOTUNHkdoF5ZlCfbuNK) (`А1`–`А5`, `Schedule saved?` diamond, ovals) · [brief.md](features/study-reminders/brief.md)
+- **FigJam Board (`study-reminders` rehearsal):** [Brace — Study Reminders Flow (Rehearsal)](https://www.figma.com/board/zkKnOTUNHkdoF5ZlCfbuNK) (`A1`–`A5`, `Schedule saved?` diamond, ovals) · [brief.md](features/study-reminders/brief.md)
 - **Defense, States & Audits:** [DEFENSE.md](DEFENSE.md) · [SUBMISSION.md](SUBMISSION.md) · [rationale.md](plugins/brace/skills/brace-ds/references/rationale.md) · [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md) · [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md) · [accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md) · [usability-notes.md](usability-notes.md)
-- **Design System Scale:** `27` public components (`53` variants: `25` mobile + `WebHeader` & `PageContainer`) + `19` Lucide icons, `81` variables (`Theme`, `Spacing & Sizing`, `Primitives`), `8` text styles, `24` unique product screens on `Templates` (`1:37`), `34` regression tests, `54` competitor references.
+- **Design System Scale:** `29` public components (`57` variants: `25` mobile + `WebHeader`, `PageContainer`, `WebSidebar` & `DataTable`) + `19` Lucide icons, `81` variables (`Theme`, `Spacing & Sizing`, `Primitives`), `8` text styles, `24` unique product screens on `Templates` (`1:37`), `34` regression tests, `54` competitor references.
 
 ## Requirements
 
@@ -69,10 +69,10 @@ git config core.hooksPath .githooks
 ## Repository Structure
 
 - `.claude-plugin/marketplace.json` — marketplace manifest (`brace-design-plugins`)
-- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v2.0.0`)
+- `plugins/brace/.claude-plugin/plugin.json` — plugin manifest (`brace`, `v2.0.1`)
 - `plugins/brace/skills/product-brainstorming/` — product brainstorming skill (third-party, unmodified; see below)
 - `plugins/brace/skills/grilling/` — design-tree interview skill (third-party, unmodified; see below)
-- `plugins/brace/skills/idea-to-flow/` — brief & FigJam flowchart skill (`SKILL.md`, `brief-template.md`, `flow-rules.md`)
+- `plugins/brace/skills/idea-to-flow/` — brief & FigJam flowchart skill (`SKILL.md`, `brief-template.md`, `flow-rules.md`, `validate.md`)
 - `plugins/brace/skills/brace-ds/SKILL.md` — core design system rules & component catalog
 - `plugins/brace/skills/brace-ds/references/` — `keys.md`, `tokens.md`, `icons.md`, `screens.md`, `states-matrix.md`, `recipes.md`, `flows.md`, `arrows.md`, `accessibility.md`, `rationale.md`, `components-matrix.md`, `benchmarks.md`, `test-log.md`, `changelog.md`
 - `features/` — feature briefs and Mermaid sources (`quiz-feedback/`, `empty-practice/`, `study-reminders/`)

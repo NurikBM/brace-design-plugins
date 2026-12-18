@@ -16,8 +16,8 @@
 ## Правила клонирования `CONNECTOR`
 
 1. **`figma.createConnector()` недоступен в Figma Design Plugin API:** всегда клонируй готовый образец `CONNECTOR` из `Components` (`102:495`, `102:496`, `127:148`). Если образца нет — скрипт обязан упасть с понятной ошибкой (`No CONNECTOR template found`).
-2. **Параметры каждой стрелки:** `connectorLineType = "STRAIGHT"`, `connectorStartStrokeCap = "NONE"`, `connectorEndStrokeCap = "ARROW_LINES"`.
-3. **Цвет и текст:** для `Flow Map` обводка ядра привязана к `Theme / accent/primary` (`strokeWeight = 6`), вне ядра — к `Theme / border/strong` (`strokeWeight = 2`); на `Templates` — `Theme / accent/secondary` (`strokeWeight = 4`). Подпись (`a.text.characters`) формулируется словами пользователя («Нажал «Save to Practice»»), шрифт `Inter Regular 12`, заливка текста — `Theme / text/primary`, плашка `textBackground` — `Theme / bg/surface`.
+2. **Параметры каждой стрелки:** `connectorLineType = "STRAIGHT"`, `connectorStartStrokeCap = "NONE"`, `connectorEndStrokeCap = "ARROW_LINES"`. **Для веток (например, `А5`) используй только прямую вертикальную стрелку `BOTTOM → TOP` (ветка строго в той же колонке под родительским экраном) или горизонтальную `RIGHT → LEFT` в одном ряду — никаких диагоналей через колонки/ряды.**
+3. **Цвет и текст:** для `Flow Map` обводка ядра привязана к `Theme / accent/primary` (`strokeWeight = 6`), вне ядра — к `Theme / border/strong` (`strokeWeight = 2`); на `Templates` и в секциях фич — `Theme / accent/secondary` (`strokeWeight = 4`). Подпись (`a.text.characters`) формулируется **только действием пользователя** («tapped Enable Reminders», не системным состоянием вроде `no reminder set` или `state = paid`), шрифт **`Inter Regular 16`** (`>= 14 px`, чтобы читалось при масштабе `100%`), заливка текста — `Theme / text/primary`, плашка `textBackground` — `Theme / bg/surface`.
 4. **Имя слоя:** `Ядро · <подпись>` для стрелок ядра и `Стрелка · <подпись>` для прочих переходов.
 5. **Критерий приёмки (`0` пересечений):** `findConnectorOverlaps(...)` по `absoluteBoundingBox` обязан возвращать `[]` относительно всех не-конечных экранов (и аннотаций/заголовков в секциях). Если стрелка пересекает экран — перекомпонуйте экраны, а не прячьте переход в текст.
 
@@ -32,7 +32,7 @@ function findConnectorOverlaps(scope, screenNodes) {
   const obstacles = (scope.children || []).filter(c =>
     screenNodes.some(s => s.id === c.id) ||
     c.name.startsWith("Аннотация") || c.name.startsWith("Note") ||
-    c.name.startsWith("Дорожка ") || c.name.startsWith("Caption")
+    c.name.startsWith("Дорожка ")
   );
   const hits = [];
   for (const conn of (scope.children || []).filter(c => c.type === "CONNECTOR")) {
