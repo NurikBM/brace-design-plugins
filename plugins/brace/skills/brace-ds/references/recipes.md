@@ -383,3 +383,152 @@ continueBtn.setProperties({ "Label#9:0": "Continue" });
 content.appendChild(continueBtn);
 continueBtn.layoutSizingHorizontal = "FILL";
 ```
+
+## 15. Build Feature Section, Lanes, Captions & Cloned Connectors (`use_figma`)
+
+Готовый шаблон сборки секции фичи (`<Feature> — mobile` или `<Feature> — web`) с узлом `SECTION`, заголовками `Heading`, заметками `Card`, клонированием образца `CONNECTOR` (`102:495`) и проверкой `findConnectorOverlaps` (падает с понятной ошибкой, если образец не найден или есть пересечение):
+
+```js
+// Inputs: pageId, featureTitle, platform ("mobile"|"web"), laneSpecs, edges
+// laneSpecs: [{ code: "А", title: "Reminders", screens: [{ code: "А1", name: "Enable", when: "tapped Reminders", noteTitle: "Why", noteBody: "...", col: 0, row: 0 }] }]
+// edges: [{ fromCode: "А1", toCode: "А2", caption: "tapped Continue", dir: "H"|"V" }]
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+const page = await figma.getNodeByIdAsync(pageId);
+if (!page || page.type !== "PAGE") throw new Error(`Target page ${pageId} not found`);
+await figma.setCurrentPageAsync(page);
+
+// 1. Strict CONNECTOR template lookup (prefer 102:495, fail explicitly if missing)
+const proto = (await figma.getNodeByIdAsync("102:495")) ||
+  figma.root.findOne(n => n.type === "CONNECTOR" && ["102:495", "102:496", "127:148"].includes(n.id)) ||
+  figma.root.findOne(n => n.type === "CONNECTOR");
+if (!proto || proto.type !== "CONNECTOR") {
+  throw new Error("CONNECTOR template (102:495) not found in file. figma.createConnector() is unavailable in Design Plugin API; add a CONNECTOR sample on Components first.");
+}
+
+const headingSet = await figma.importComponentSetByKeyAsync("e2bb93b9199cac4d5af71ec3834ac6140f44f2aa");
+const cardComp = await figma.importComponentByKeyAsync("18e8ad25df0bd11cd4d23d42d1e93f41b45ca268");
+const accentSecondary = await figma.variables.importVariableByKeyAsync("1fbba309f8e71b5c4d1ec5ab63fdfd6d8ce716b4");
+const bgSurface = await figma.variables.importVariableByKeyAsync("cdac37893dd562150830b5dc7bf95a5a05089ac7");
+const bgCanvas = await figma.variables.importVariableByKeyAsync("4124fca11892c585b5fe7099a297bcc979090456");
+const textPrimary = await figma.variables.importVariableByKeyAsync("477b028c19aeda829e71bcc895bb3809968af2f9");
+
+const isWeb = platform === "web";
+const W = isWeb ? 1440 : 375, H = isWeb ? 1024 : 812;
+const COL_STEP = isWeb ? 3400 : 1100;
+const ROW_STEP = isWeb ? 1700 : 1420; // >= maxHeight + 600
+const START_X = 100, START_Y = 320;
+
+const section = figma.createSection();
+section.name = `${featureTitle} — ${platform}`;
+section.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgCanvas)];
+page.appendChild(section);
+
+const setProps = async (inst, props) => {
+  const main = await inst.getMainComponentAsync();
+  const defs = main.parent?.componentPropertyDefinitions || main.componentPropertyDefinitions;
+  const out = {};
+  for (const [k, v] of Object.entries(props)) {
+    const exact = Object.keys(defs).find(d => d === k || d.startsWith(k + "#"));
+    if (exact) out[exact] = v;
+  }
+  inst.setProperties(out);
+};
+
+// Section header (Heading H1 at x=100, y=40)
+const secHeader = headingSet.defaultVariant.createInstance();
+await setProps(secHeader, { Level: "H1", Title: `${featureTitle} — ${platform}`, "Show Subtitle": true, Subtitle: "Python Fundamentals · Lesson 4: Functions · 75%" });
+section.appendChild(secHeader);
+secHeader.x = 100; secHeader.y = 40;
+secHeader.resize(isWeb ? 960 : 560, secHeader.height);
+
+const screenByCode = new Map();
+const screenNodes = [];
+let maxX = 1200, maxY = 1200;
+
+for (const lane of laneSpecs) {
+  let laneHeaderPlaced = false;
+  for (const scr of lane.screens) {
+    const sx = START_X + scr.col * COL_STEP;
+    const sy = START_Y + scr.row * ROW_STEP;
+    if (!laneHeaderPlaced) {
+      const lh = headingSet.defaultVariant.createInstance();
+      await setProps(lh, { Level: "H2", Title: `${lane.code} · ${lane.title}`, "Show Subtitle": false });
+      section.appendChild(lh);
+      lh.name = `Дорожка ${lane.code} · ${lane.title}`;
+      lh.resize(W, lh.height);
+      lh.x = sx; lh.y = sy - 190;
+      laneHeaderPlaced = true;
+    }
+
+    const frame = scr.node; // Pre-built 375x812 or 1440x1024 screen frame
+    frame.name = `${featureTitle} / ${scr.code} · ${scr.name} · ${platform}`;
+    section.appendChild(frame);
+    frame.x = sx; frame.y = sy;
+    screenByCode.set(scr.code, frame);
+    screenNodes.push(frame);
+
+    const cap = headingSet.defaultVariant.createInstance();
+    await setProps(cap, { Level: "H2", Title: `${scr.code} · ${scr.name}`, "Show Subtitle": true, Subtitle: `When: ${scr.when}` });
+    section.appendChild(cap);
+    cap.name = `Caption · ${scr.code}`;
+    cap.resize(480, cap.height);
+    cap.layoutSizingVertical = "HUG";
+    cap.x = sx; cap.y = sy - cap.height - 18;
+
+// Dark-only Brace: place Note to the right-top (x = sx + W + 32, y = sy) when screen has downward branches,
+// keeping it above horizontal arrows (y = sy + H/2) and leaving BOTTOM unobstructed for vertical branches.
+const note = cardComp.createInstance();
+    await setProps(note, { Title: scr.noteTitle, Subtitle: scr.noteBody, Meta: scr.noteMeta || `${scr.code} · ${platform}` });
+    section.appendChild(note);
+    note.name = `Note · ${scr.code}`;
+    note.resize(320, note.height);
+    note.layoutSizingVertical = "HUG";
+    note.x = sx + W + 32; note.y = sy;
+
+    maxX = Math.max(maxX, note.x + note.width + 200);
+    maxY = Math.max(maxY, sy + frame.height + 160);
+  }
+}
+
+section.resizeWithoutConstraints(maxX, maxY);
+
+for (const e of edges) {
+  const src = screenByCode.get(e.fromCode), dst = screenByCode.get(e.toCode);
+  if (!src || !dst) throw new Error(`Missing endpoint screen for edge ${e.fromCode} -> ${e.toCode}`);
+  const conn = proto.clone();
+  section.appendChild(conn);
+  conn.name = `Стрелка · ${e.caption}`;
+  conn.connectorLineType = "STRAIGHT";
+  conn.connectorStartStrokeCap = "NONE";
+  conn.connectorEndStrokeCap = "ARROW_LINES";
+  conn.strokeWeight = 4;
+  conn.strokes = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", accentSecondary)];
+  conn.connectorStart = { endpointNodeId: src.id, magnet: e.dir === "V" ? "BOTTOM" : "RIGHT" };
+  conn.connectorEnd = { endpointNodeId: dst.id, magnet: e.dir === "V" ? "TOP" : "LEFT" };
+  if (e.caption) {
+    conn.text.fontName = { family: "Inter", style: "Regular" };
+    conn.text.fontSize = 12;
+    conn.text.characters = e.caption;
+    conn.text.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 1, g: 1, b: 1 } }, "color", textPrimary)];
+    conn.textBackground.fills = [figma.variables.setBoundVariableForPaint({ type: "SOLID", color: { r: 0, g: 0, b: 0 } }, "color", bgSurface)];
+  }
+}
+
+function findConnectorOverlaps(scope, screens) {
+  const boxesOverlap = (a, b) => a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+  const obstacles = scope.children.filter(c => screens.some(s => s.id === c.id) || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка ") || c.name.startsWith("Caption ·"));
+  const hits = [];
+  for (const conn of scope.children.filter(c => c.type === "CONNECTOR")) {
+    const s = conn.connectorStart?.endpointNodeId, e = conn.connectorEnd?.endpointNodeId;
+    for (const obs of obstacles) {
+      if (obs.id === s || obs.id === e) continue;
+      if (boxesOverlap(conn.absoluteBoundingBox, obs.absoluteBoundingBox)) hits.push({ conn: conn.name, obstacle: obs.name });
+    }
+  }
+  return hits;
+}
+
+const overlaps = findConnectorOverlaps(section, screenNodes);
+if (overlaps.length > 0) throw new Error("Connector overlaps detected: " + JSON.stringify(overlaps));
+return { sectionId: section.id, screenIds: screenNodes.map(n => n.id), connectorOverlaps: overlaps };
+```

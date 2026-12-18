@@ -1,6 +1,6 @@
-# Brace — Component Matrix (`v1.10.1`)
+# Brace — Component Matrix (`Mobile + Web`)
 
-Матрица всех **25** публичных компонентов библиотеки `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`, страница `Components` `8:3`), обновлённая с учётом `Templates` (`1:37`, `24` экрана, дорожки `А–Д`) и `Tests` (`14:2`, `34` тест-фрейма). Полная матрица экранных состояний (`Default / Loading / Empty / Error / Offline / Success / Disabled / Long text 320 px`) вынесена в [states-matrix.md](states-matrix.md).
+Матрица всех **27** публичных компонентов библиотеки `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`, страница `Components` `8:3`, `53` варианта), обновлённая с учётом `Templates` (`1:37`, `24` экрана, дорожки `А–Д`), `Tests` (`14:2`, `34` тест-фрейма) и веб-слоя (`1440×1024`). Полная матрица экранных состояний (`Default / Loading / Empty / Error / Offline / Success / Disabled / Long text 320 px`) вынесена в [states-matrix.md](states-matrix.md).
 
 | # | Компонент | Свойства варианта (`VARIANT` / props) | `Default` | `Disabled` | `Error` | `Selected` | `Loading` | Использование в продукте (`Templates`, `24` экрана) | Тестовые фреймы в `Tests` (`14:2`) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,6 +29,8 @@
 | 23 | `StatusBar` | нет | да | нет | нет | нет | нет | Все экраны (`Templates`) | `Test 23`, `26`, `28`–`34` |
 | 24 | `HomeIndicator` | нет | да | нет | нет | нет | нет | Все экраны (`Templates`) | `Test 23`, `26`, `28`–`34` |
 | 25 | `Feedback Banner` | `Tone=Success\|Error`, `Title`, `Body` | да (`Success`: `18`) | нет | да (`Error`: `16`, `20`, `П3.1`) | нет | нет | `16 / Quiz Feedback`, `18 / Quiz Success`, `20 / Checkout Error`, `П3.1` | `Test 30`, `31` |
+| 26 | `WebHeader` | `Active=Courses\|Practice\|Profile\|None`, `PlanBadge`, `UserAvatar` | да (`Courses`) | нет | нет | да (`Active`) | нет | Все экраны веба (`1440×1024` в секциях `<Фича> — web`) | Аудит `Components` `8:3` (`0` raw tokens) |
+| 27 | `PageContainer` | — (`1440×952`, 12-col grid, `offset: 80`, `gutter: 24`, `maxWidth: 1280`) | да | нет | нет | нет | нет | Все экраны веба (`1440×1024` фоновая сетка-контейнер) | Аудит `Components` `8:3` (`0` raw tokens) |
 
 ## Ограничения библиотеки (без новых компонентов/токенов)
 

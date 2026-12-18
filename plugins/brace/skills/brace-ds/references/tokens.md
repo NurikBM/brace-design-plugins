@@ -53,6 +53,7 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz`.
 | `text/on-accent` on `accent/primary` | `#0E1116` / `#B8F34A` | `14.37:1` | `4.5:1` | ✅ |
 | `text/on-accent` on `accent/secondary` | `#0E1116` / `#A58FFF` | `7.18:1` | `4.5:1` | ✅ |
 | `text/primary` on `accent/soft` | `#E8ECF3` / `#2E3929` | `10.22:1` | `4.5:1` | ✅ |
+| `accent/primary` on `accent/soft` | `#B8F34A` / `#2E3929` | `9.21:1` | `4.5:1` | ✅ |
 | `text/secondary` on `accent/soft` | `#C9D0DD` / `#2E3929` | `7.82:1` | `4.5:1` | ✅ |
 | `text/primary` on `accent/secondary-soft` | `#E8ECF3` / `#252443` | `12.55:1` | `4.5:1` | ✅ |
 | `text/primary` on `status/success-subtle` | `#E8ECF3` / `#14332A` | `11.53:1` | `4.5:1` | ✅ |
@@ -102,3 +103,9 @@ Source Figma File: `X5s743ne0xaIgKKMMCRaTz`.
 ## Effect Styles
 
 - `0` effect styles defined (dark UI elevation uses `bg/surface` + `border/default`).
+
+## Web Layout Grid & Tokens (`1440×1024`, `0` New Tokens)
+
+- **No separate web token collection needed:** `Theme` (`Dark`) and `Spacing & Sizing` (`space/xs`..`space/2xl`, `radius/*`, `height/tab`) cover both `375×812` mobile and `1440×1024` web with `0` raw values.
+- **`WebHeader` (`1440×72`):** `bg/surface` fill, bottom `1 px` `border/default` stroke, `paddingTop/Bottom = space/md` (`12 px`), `paddingLeft/Right = space/2xl` (`32 px`), inner `HeaderInner` `width = 1280 px`, nav tabs `height = height/tab` (`48 px`, active fill `accent/soft` + `accent/primary` text, `9.21:1` contrast).
+- **`PageContainer` (`1440×952`):** `bg/canvas` fill, `12`-column stretch layout grid (`count: 12`, `offset: 80 px`, `gutterSize: 24 px` = `space/xl`, `1280 px` max content width), `padding = space/2xl` (`32 px`), `itemSpacing = space/xl` (`24 px`).

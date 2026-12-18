@@ -1,32 +1,37 @@
-# Пакет защиты проекта Brace (`DEFENSE.md`, `v1.10.1`)
+# Пакет защиты проекта Brace (`DEFENSE.md`, `v2.0.0`)
 
 ## За 60 секунд
 
-**Brace** — дизайн-система и набор из двух скиллов плагина (`brace-brainstorm` + `brace-ds`) для мобильной школы программирования (`375×812`, тёмная тема, `EN`), собранные в **одном файле Figma** (`X5s743ne0xaIgKKMMCRaTz`).
+**Brace** — дизайн-система и плагин из четырёх скиллов (`product-brainstorming` → `grilling` → `idea-to-flow` → `brace-ds`) для школы программирования (`375×812` / `1440×1024`, тёмная тема, `EN`), собранные в **одном файле Figma** (`X5s743ne0xaIgKKMMCRaTz`).
 
 - **Ядро продукта:** **«Закрепление после ошибки»** — `Quiz (Б3)` → разбор ошибки (`Б3.1`) → `Result (Б4)` → `Save to Practice (П3.0 / П3)` → `Practice Active (П4)` → `Start Practice` → возврат в `Lesson (Б2)` / `Quiz (Б3)`.
 - **Метрика ядра `[гипотеза, требует одобрения человека]`:** рост доли студентов, которые после ошибки в квизе сохраняют слабый урок в `Practice` и возвращаются к повторному прохождению урока/квиза (`П4 → Б2/Б3`).
 - **Сквозные данные:** курс `Python Fundamentals` (`Module 1 of 4`, `75% complete`), урок `Lesson 4: Functions` (`functions.py`), концепт на повторение `return Statements`.
 
 Внутри единого файла `Brace Mobile` (`X5s743ne0xaIgKKMMCRaTz`):
-- **25** публичных компонентов (**49** вариантов) + **19** иконок Lucide ([keys.md](plugins/brace/skills/brace-ds/references/keys.md), [icons.md](plugins/brace/skills/brace-ds/references/icons.md)),
+- **27** публичных компонентов (**53** варианта, включая веб-компоненты `WebHeader` и `PageContainer`) + **19** иконок Lucide ([keys.md](plugins/brace/skills/brace-ds/references/keys.md), [icons.md](plugins/brace/skills/brace-ds/references/icons.md)),
 - **81** переменная (`Theme`, `Spacing & Sizing`, скрытые `Primitives`) и **8** текстовых стилей ([tokens.md](plugins/brace/skills/brace-ds/references/tokens.md)),
 - **24** уникальных продуктовых экрана на **`Templates` (`1:37`)** (включая `Дорожка Д · Закрепление (ядро)`: `П3.0`, `П3`, `П3.1`, `П4`, `0` дублей: `Г1` = `Practice Empty`, `Б1` = единый каталог вместо `П2`; **`64`** реакции, **`0`** битых ссылок, **`12`** стрелок `STRAIGHT` с `0` пересечений) + **34** тест-фрейма (`Tests` `14:2`, включая `Test 34 / Check 320px & Long Text` `176:862`),
 - **Единый сквозной прототип на `Templates` (`1:37` → Present → `Core Flow (E2E)`):** `11:15` (`А1`) + `3` альтернативных старта (`Alt · Quiz Success`, `Alt · Save Error`, `Alt · Checkout Error`), `20` экранов достижимы по основному потоку (`23/24` из всех стартов, `Г2` — состояние загрузки),
 - **`Flow Map` (`178:47`):** статичная обзорная карта без прототипа (`0` реакций, `flowStartingPoints: []`), все `24` экрана миниатюрами (`0.5×`), `32` стрелки (`7` стрелок ядра `accent/primary`, `25` вспомогательных `border/strong`, `0` пересечений через экраны),
-- **Матрицы и аудиты:** [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md) (`24 × 8` состояний), [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md), [accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md).
+- **Матрицы, обоснование и WCAG 2.2:** [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md) (`24 × 8` состояний), [components-matrix.md](plugins/brace/skills/brace-ds/references/components-matrix.md) (`27` компонентов), [accessibility.md](plugins/brace/skills/brace-ds/references/accessibility.md) (WCAG 2.2 AA), [rationale.md](plugins/brace/skills/brace-ds/references/rationale.md) (правила `SKILL.md` ↔ UX-законы ↔ WCAG 2.2).
 
 ## Сюжет защиты (как делалась работа)
 
 1. **Единый источник правды и инвентаризация:** стартовали с 45 экранов веб-исходника (`S1yLTTLnRo0xlNJjWY6hxq`) и 54 экранов конкурентов (`Mimo`, `Codecademy Go`) на `References` (`109:648`), свели библиотеку строго к 25 публичным компонентам и 81 переменной.
-2. **Связка двух скиллов от идеи к макету:** `brace-brainstorm` формирует `brief.md` и схему FigJam (с овалами старт/конец и ромбами решений системы), а `brace-ds` строго по брифу и опубликованным ключам собирает экраны `375×812` с проверкой `320 px`.
+2. **Связка четырёх скиллов от идеи к макету:** `product-brainstorming` и `grilling` исследуют задачу и согласуют решения по дереву вопросов, `idea-to-flow` формирует `brief.md` и схему FigJam (с овалами старт/конец и ромбами решений системы), а `brace-ds` строго по брифу и опубликованным ключам собирает экраны с проверкой `320 px`.
 3. **Ответ на замечания преподавателя (`v1.10.0`):**
    - перенесли `П3.0`, `П3`, `П3.1`, `П4` с сохранением Node ID на `Templates` (`1:37`, дорожка `Д · Закрепление (ядро)`), удалив отдельную страницу `Feature · Practice` и дубли `П1=Г1`, `П2=Б1` (`Г3` перенесён в `Tests` `Test 34`); старый файл `ONxeQLa5r1EXiN5gSDHU6g` помечен `[Архив]`;
    - собрали сквозной кликабельный прототип **`Core Flow (E2E)`** и `3` старта **`Alt · *`** прямо на полноразмерных `1×` экранах `Templates`, оставив `Flow Map` (`178:47`) чистой статичной картой (`0` реакций);
    - закрыли состояния ядра и оплаты (`П3.0`, `П3.1`, `Б3.3`, `В4.1`, `В4.2`), привязали `Г2 Skeleton` к `Б1` и зафиксировали полную матрицу `24 × 8` в [states-matrix.md](plugins/brace/skills/brace-ds/references/states-matrix.md).
 4. **Замок управления ([AGENTS.md](AGENTS.md) + [.githooks/pre-commit](.githooks/pre-commit)):** агент не может закоммитить изменения, пока человек не проверит новые пункты в [test-log.md](plugins/brace/skills/brace-ds/references/test-log.md) и не подтвердит релиз словом «подтверждаю».
 
-## Демо за 3 минуты
+## Демо за 3 минуты (сценарий защиты из 4 скиллов + мобайл/веб)
+
+0. **Сквозной сценарий экзамена (4 скилла → mobile + web → UX-закон / WCAG 2.2):**
+   - **Задание 1 (`/plugin` → `product-brainstorming` → `grilling`):** показываем `brace` `v2.0.0` (4 скилла: 2 чужих без правок `Apache-2.0`/`MIT` и 2 своих), дивергенцию `5+` идей → выбор направления → раунды `grilling` до закрытия ролей, лимитов и всех состояний (`empty`, `loading`, `error`).
+   - **Задание 2 (`idea-to-flow`):** показываем `features/<feature>/brief.md` (`Решения`, `Платформы`, таблица кодов) и FigJam (`create_new_file` + `generate_diagram`: овалы, ромбы без кода, подписанные стрелки, сверка 1-в-1).
+   - **Задание 3 (`brace-ds` + защита решения):** две `SECTION` — **`<Feature> — mobile`** (`375×812`, `320 px`) и **`<Feature> — web`** (`1440×1024`, `WebHeader` + `PageContainer` 12 колонок, `1280 px`), подписи `Heading` (`<код> · <название>`, `When:` на английском), заметки `Card` и клонированные `CONNECTOR` (`0` пересечений). Ответ по [rationale.md](plugins/brace/skills/brace-ds/references/rationale.md): **Rule 4** (`Button`/`WebHeader` `44–52 px` → **закон Фиттса** + **WCAG 2.2 SC 2.5.8** `>= 24 px`), **Rule 8** (`1` Primary CTA → **закон Хика** + **эффект фон Ресторфф**), **Rule 18** (`Card` + `ProgressBar` `4 px` → **закон близости**).
 
 1. **`Cover` (`0:1`), `Flow Map` (`178:47`) и `Templates` (`1:37` → Present `Core Flow (E2E)`):** показываем формулировку ядра и обзорную статичную карту `Flow Map`, затем переходим в `Templates` и прокликиваем сквозной путь `А1 · 01 Login` → `А2 · Sign Up` / `А3 · Onboarding` → `Б1 · Course List` (`Python Fundamentals`, `75%`) → `Б2 · Lesson` (`Lesson 4: Functions`) → `Б3 · Quiz` → `Б3.1 · Quiz Feedback` → `Б4 · Quiz Result` (`return Statements [Review]`) → `Save to Practice` → `П3.0` → `П3` → `П4 · Practice Active` → `Start Practice` → возврат в `Б2 · 03 Lesson` (плюс старты `Alt · *` для `Б3.3`, `П3.1`, `В4.2`).
 2. **`Templates` (`1:37`, дорожки `А`–`Г` + `Д · Закрепление`):** показываем новые экраны состояний (`П3.0`, `П3.1`, `Б3.3`, `В4.1`, `В4.2`), отсутствие дублей и единые сквозные данные.

@@ -1,0 +1,19 @@
+flowchart LR
+  start(["Opened Profile or Settings"])
+  subgraph laneA ["А · Study Reminders"]
+    a1["А1 · Reminders Empty"]
+    a2["А2 · Reminders Loading"]
+    a3["А3 · Schedule Setup"]
+    saved{"Schedule saved?"}
+    a4["А4 · Schedule Saved"]
+    a5["А5 · Save Error"]
+  end
+  finish(["Returned to Lesson"])
+  start -->|"tapped Study Reminders"| a2
+  a2 --> a1
+  a1 -->|"tapped Enable Reminders"| a3
+  a3 -->|"tapped Save Schedule"| saved
+  saved -->|"yes"| a4
+  saved -->|"no"| a5
+  a4 -->|"tapped Back to Lesson"| finish
+  a5 -->|"tapped Retry Save"| saved

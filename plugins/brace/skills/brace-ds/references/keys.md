@@ -1,9 +1,9 @@
-# Brace — Component Keys (Complete, v1.10.1)
+# Brace — Component Keys (Complete, Mobile + Web)
 
 Source Figma File: `X5s743ne0xaIgKKMMCRaTz` (Page: `Components`, `8:3`).
 Verified against published library `Brace Mobile` (`search_design_system`) and `node.key` / `componentPropertyDefinitions`.
 
-## Public Components & Component Sets (25)
+## Public Components & Component Sets (27)
 
 | Component | Type | Node ID | Key | Properties (with API suffix) |
 |---|---|---|---|---|
@@ -32,6 +32,8 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `StatusBar` | `COMPONENT` | `45:79` | `7a22f8fc3c0c5c15c48b8c960c20422f619fd5a6` | — |
 | `HomeIndicator` | `COMPONENT` | `45:85` | `7af01032811dc8afd649a9a6f67815e3f90286d0` | — |
 | `Feedback Banner` | `COMPONENT_SET` | `143:957` | `c9c1ea3b83812df96e48dee060aae46431582032` | `Tone` (Success/Error), `Title#143:8` (TEXT), `Body#143:11` (TEXT) |
+| `WebHeader` | `COMPONENT_SET` | `218:264` | `d7a75ddfe3f7146369367e2db1e52f85d067bb4c` | `Active` (Courses/Practice/Profile/None); exposedInstances: `PlanBadge`, `UserAvatar` |
+| `PageContainer` | `COMPONENT` | `218:265` | `61dda291b53be649f235fc1f72394cc30d24291b` | — (1440×952, 12 columns, `offset: 80`, `gutter: 24`, `maxWidth: 1280`) |
 
 ## Button Variants (18)
 
@@ -56,7 +58,7 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `Variant=Ghost, Size=lg, State=Pressed` | `9:102` | `f05bdc5c460f73eead78c3418b8ead7d30c3fce0` |
 | `Variant=Ghost, Size=lg, State=Disabled` | `9:106` | `39c405baa59859fc729302a1b7756570e8c916c7` |
 
-## Other Component Set Variants (31)
+## Other Component Set Variants (35)
 
 | Component / Variant | Node ID | Key |
 |---|---|---|
@@ -91,3 +93,7 @@ Verified against published library `Brace Mobile` (`search_design_system`) and `
 | `SkeletonBlock / Height=120` | `45:60` | `8e066d9981ae7490c6c23630f2302a1fa176b7a0` |
 | `Avatar / Size=40` | `45:74` | `d7aa03b244a648b06cdad4bd769b98f90c3dc11b` |
 | `Avatar / Size=64` | `45:76` | `b76a95dd4b7a675ac870d6a6b4377668599afdaf` |
+| `WebHeader / Active=Courses` | `218:200` | `e86e11a01fb98c27b7c76a371efe7499db5ac221` |
+| `WebHeader / Active=Practice` | `218:216` | `17c5f20859ed6da289c8a90e2ad557ad3c6d783c` |
+| `WebHeader / Active=Profile` | `218:232` | `34da0f0363b4ad0b7c6d9ce987f0ca54faf90444` |
+| `WebHeader / Active=None` | `218:248` | `06fd81b150dba524d255897dd70aa75ba16bf81c` |

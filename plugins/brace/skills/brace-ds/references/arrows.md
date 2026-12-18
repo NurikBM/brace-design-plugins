@@ -23,17 +23,24 @@
 
 ## Каноническая проверка пересечений (`findConnectorOverlaps`)
 
+> Готовый скрипт сборки секции фичи (`SECTION`, дорожки, заголовки `Heading`, подписи `When:`, заметки `Card`) и клонирования стрелок из `102:495` вынесен в [recipes.md (Recipe 15)](recipes.md#15-build-feature-section-lanes-captions--cloned-connectors).
+
 ```js
-function findConnectorOverlaps(page, screenNodes) {
+function findConnectorOverlaps(scope, screenNodes) {
   const boxesOverlap = (a, b) =>
     a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+  const obstacles = (scope.children || []).filter(c =>
+    screenNodes.some(s => s.id === c.id) ||
+    c.name.startsWith("Аннотация") || c.name.startsWith("Note") ||
+    c.name.startsWith("Дорожка ") || c.name.startsWith("Caption")
+  );
   const hits = [];
-  for (const conn of page.children.filter(c => c.type === "CONNECTOR")) {
+  for (const conn of (scope.children || []).filter(c => c.type === "CONNECTOR")) {
     const s = conn.connectorStart?.endpointNodeId, e = conn.connectorEnd?.endpointNodeId;
-    for (const scr of screenNodes) {
-      if (scr.id === s || scr.id === e) continue;
-      if (boxesOverlap(conn.absoluteBoundingBox, scr.absoluteBoundingBox)) {
-        hits.push({ conn: conn.name, screen: scr.name });
+    for (const obs of obstacles) {
+      if (obs.id === s || obs.id === e) continue;
+      if (boxesOverlap(conn.absoluteBoundingBox, obs.absoluteBoundingBox)) {
+        hits.push({ conn: conn.name, obstacle: obs.name });
       }
     }
   }

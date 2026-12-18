@@ -46,3 +46,16 @@ Cross-screen data is unified across every template: course **`Python Fundamental
 | `В4.2` | `20 / Checkout Error` | `177:832` | Ошибка авторизации карты при оплате | `StatusBar`, `TopAppBar`, `Card`, `Input (Error)`, `Feedback Banner (Error)`, `Button Primary (Retry Payment)`, `Button Ghost`, `HomeIndicator` |
 | `Г1` | `06 / Empty State` | `11:151` | Нажал вкладку «Practice», когда список практики пуст | `StatusBar`, `TopAppBar (Practice)`, `EmptyState (Browse Courses)`, `BottomTabBar (Practice)`, `HomeIndicator` |
 | `Г2` | `14 / Skeleton` | `46:484` | Переход к каталогу `Б1` (`П2`) в момент загрузки | `StatusBar`, `TopAppBar`, `SkeletonBlock (120/80)`, `BottomTabBar (Courses)`, `HomeIndicator` |
+
+## Web Layout Rules (`1440×1024`, Dark, EN)
+
+When generating `web` screens from `features/<feature>/brief.md` + FigJam, adapt the nearest mobile reference in `Templates` (`1:37`) using `WebHeader` (`218:264`) and `PageContainer` (`218:265`) with `0` detaches:
+
+| Aspect | Mobile (`375×812`) | Web (`1440×1024`) |
+|---|---|---|
+| Chrome / Shell | `StatusBar` (`47 px`) + `TopAppBar` (`56 px`) + `BottomTabBar` (`64 px`) + `HomeIndicator` (`34 px`) | `WebHeader` (`1440×72`, `Active=Courses\|Practice\|Profile\|None`) + `PageContainer` (`1440×952`, `ABSOLUTE` background shell at `x=0, y=72`) |
+| Content Grid | Single column (`343 px` inner width, `space/lg` = `16 px` outer padding, `space/md` = `12 px` gap) | `12`-column stretch grid (`80 px` margins, `24 px` gutter, `1280 px` max-width `Content` frame centered at `y=72..1024`, `padding = space/2xl`, `gap = space/xl`) |
+| Auth / Modal / Focus Flows | Full-width form (`343 px`) or `ModalDialog` over `BackgroundScreen` + `bg/overlay` | Centered `480 px`–`560 px` `Card` / form column inside `1280 px` `Content`, or `ModalDialog` centered over `1440×1024` `BackgroundScreen` + `bg/overlay` |
+| Multi-pane / Cards | Vertical stack (`Card`, `List item`, `CourseGroup`) | `2`–`3` column horizontal rows (`HORIZONTAL`, `space/xl` gap, `FILL` children) for dashboards, course grids, or `Lesson + Code Window + AI Mentor` |
+| Feature Section Grid | `SECTION` «`<Feature> — mobile`», col step `1100`, row step `maxHeight + 600`, caption width `375`–`480` | `SECTION` «`<Feature> — web`», col step `3400`, row step `1700`, caption width `480`, note `Card` (`320 px`) below (`+32`) or right (`+32`) |
+| Frame Naming | `<Раздел> / <код> · <название> · mobile` | `<Раздел> / <код> · <название> · web` |
