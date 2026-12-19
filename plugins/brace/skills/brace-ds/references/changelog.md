@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.2] - 2026-12-19
+
+### Changed & Fixed (Full Latin `A–E` Migration + End-to-End Exam Simulation `code-snippets`)
+- **Full Latin Track Code Migration (`A–E`, 0 gaps, Option 1):** migrated all `24` main product screens and lane headers from Cyrillic (`А–Г`, `Д`/`П3.0–П4`) to Latin (`A1–A3`, `B1–B4` + `B2.1–B3.3`, `C1` Lesson Save Default / `C2` Saved / `C2.1` Error / `C3` Practice Active, `D1–D4.2`, `E1–E2`) in `X5s743ne0xaIgKKMMCRaTz` (`Templates` `1:37`: `64` reactions, `0` broken, `4` `flowStartingPoints`; `Flow Map` `178:47`: `0` reactions; `Cover` `0:1`; `Read me` `4:2`), both FigJam boards ([FSnmPb83JJXK1OjSTTprmu](https://www.figma.com/board/FSnmPb83JJXK1OjSTTprmu), [zCJLKUXPAL8o1H6w0iG8Ms](https://www.figma.com/board/zCJLKUXPAL8o1H6w0iG8Ms)), and all `18` active repo docs/briefs (`0` stray Cyrillic codes outside historical `changelog.md`/`test-log.md` and `validate.md` anti-example). Preserved all Node IDs and `benchmarks.md` human-check dates.
+- **Full Exam Card № 1 Simulation (`code-snippets`):** created [features/code-snippets/brief.md](../../../../../features/code-snippets/brief.md), [flow.mmd](../../../../../features/code-snippets/flow.mmd), FigJam [C48OiZiEXfR2yAk67lcKLM](https://www.figma.com/board/C48OiZiEXfR2yAk67lcKLM) (`2` lanes `A`/`B`, `7` screens, `3` codeless diamonds, `16` edges, `validate.md` Script 1 `errors: []`), and rehearsal page **`Feature · Code Snippets`** (`2017:219`) in `6bETSnBDP4kSBGaZnTRedT` with **`Code Snippets — mobile`** (`2017:567`, `7` screens `375×812`) & **`Code Snippets — web`** (`2018:914`, `7` screens `1440×1024`, `WebHeader` + `PageContainer` + `WebSidebar` + full-width `1280 px` `DataTable`). Fixed on the spot: `0` raw fills, `0` unstyled texts, `0` diagonals, `0` connector overlaps, `0` text/320 px overflows, `78/78` mobile & `176/176` web WCAG 2.2 AA contrast `PASS`, `11/11` mobile & `12/12` web touch targets `>= 44 px`.
+- **Hardened Plugin Rules from Simulation Findings (`SKILL.md`, `idea-to-flow`, `arrows.md`, `recipes.md`, `validate.md`):**
+  - Always set `fills = []` immediately after `figma.createAutoLayout()` (defaults to opaque `#FFFFFF`, breaking dark contrast `1.18:1` and `rawFills`).
+  - Bottom-align `FilterRow` (`counterAxisAlignItems = "MAX"`) when pairing a labeled `Input` with a `Button`.
+  - Multi-lane connector clearance: shift lane `Heading` into an empty column when a lane starts under an incoming `TOP` vertical arrow; place `Caption ·` right-top above `Note ·` (`cap.height + 16 + note.height < H/2 - 24`); add `Caption ·` to `findConnectorOverlaps` obstacles and per-lane row ordering in `validate.md` Script 2.
+  - Check `section.x` after `generate_diagram` (`get_figjam`): back-edges can place section `B` left of `A` visually.
+  - Added `importStyleByKeyAsync` fallback for `Label` text style in `Recipe 15`.
+
 ## [2.0.1] - 2026-12-18
 
 ### Added & Fixed (Path-Ordered Codes, Validator, WebSidebar/DataTable, Orthogonal Branches & Web Density)

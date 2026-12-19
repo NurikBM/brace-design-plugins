@@ -152,11 +152,41 @@ for (const secId of sectionIds) {
     if (!note) errors.push(`Missing Note card for ${code}`);
   }
 
-  // Row-0 left-to-right path order matches expectedCodes prefix
-  const row0 = foundCodes.filter(f => f.y === foundCodes[0]?.y).sort((a, b) => a.x - b.x).map(f => f.code);
-  for (let i = 1; i < row0.length; i++) {
-    if (expectedCodes.indexOf(row0[i]) < expectedCodes.indexOf(row0[i - 1])) {
-      errors.push(`Left-to-right order mismatch on row 0: [${row0.join(", ")}] vs [${expectedCodes.join(", ")}]`);
+  // Per-lane, per-row left-to-right path order check (supports multi-lane A + B features)
+  const byLane = {};
+  for (const item of foundCodes) {
+    const lane = item.code[0];
+    if (!byLane[lane]) byLane[lane] = [];
+    byLane[lane].push(item);
+  }
+  for (const [lane, list] of Object.entries(byLane)) {
+    const byRow = {};
+    for (const item of list) {
+      if (!byRow[item.y]) byRow[item.y] = [];
+      byRow[item.y].push(item);
+    }
+    for (const rowItems of Object.values(byRow)) {
+      rowItems.sort((a, b) => a.x - b.x);
+      for (let i = 1; i < rowItems.length; i++) {
+        if (expectedCodes.indexOf(rowItems[i].code) < expectedCodes.indexOf(rowItems[i - 1].code)) {
+          errors.push(`Left-to-right order mismatch in lane ${lane}: [${rowItems.map(r => r.code).join(", ")}]`);
+        }
+      }
+    }
+  }
+  // Also check Caption · and Note · and Дорожка obstacles against connectors
+  const obstacles = sec.children.filter(c =>
+    c.type === "FRAME" || c.name.startsWith("Caption ·") || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка ")
+  );
+  for (const conn of conns) {
+    const sId = conn.connectorStart?.endpointNodeId, eId = conn.connectorEnd?.endpointNodeId;
+    const cb = conn.absoluteBoundingBox;
+    for (const obs of obstacles) {
+      if (obs.id === sId || obs.id === eId || !obs.absoluteBoundingBox || !cb) continue;
+      const ob = obs.absoluteBoundingBox;
+      if (cb.x < ob.x + ob.width && cb.x + cb.width > ob.x && cb.y < ob.y + ob.height && cb.y + cb.height > ob.y) {
+        errors.push(`Connector overlap: ${conn.name} hits ${obs.name}`);
+      }
     }
   }
   for (const ec of expectedCodes) {

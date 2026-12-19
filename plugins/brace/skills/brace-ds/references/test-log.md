@@ -257,10 +257,25 @@ Tested on page `Tests` (`14:2`) in Figma file `X5s743ne0xaIgKKMMCRaTz` across 16
   - `Study Reminders — web` (`2012:881`, `WebSidebar` + `DataTable` `1280 px` + подписи дней `Mon–Sun` и текстовый статус на `Heatmap`): после переноса `DataTable` на полные `1280 px` (`A3` `2012:654`) `webTextOverflows: []`, `overlaps: []`, `rawFills: 0`, `rawStrokes: 0`, `unstyledTexts: 0`, `unboundSpacing: 0`, контраст `150/150` `PASS`, тач-зоны `15/15` `>= 44 px`; `A3` проверен по `get_screenshot`.
 - **Что НЕ проверено:** интерактивный проклик Presentation Mode UI и установка `v2.0.1` в Claude Code CLI (выполняется на экзаменационном ноутбуке).
 
+## v2.0.2 Verification (Full Latin `A–E` Migration & Exam Simulation `code-snippets`)
+
+- **Миграция основного продукта на латинские коды (`A–E`, вариант 1, без дыр):**
+  - `X5s743ne0xaIgKKMMCRaTz`: `Templates` (`1:37`, `renamedNodes: 40`, `updatedTexts: 54` + правка `I108:590;9:166`, `totalReactions: 64`, `brokenReactions: 0`, `4` `flowStartingPoints`), `Flow Map` (`178:47`, `renamedNodes: 24`, `updatedTexts: 1`, `totalReactions: 0`), `Cover` (`0:1`, правка `175:1227`), `Read me` (`4:2`).
+  - FigJam: `FSnmPb83JJXK1OjSTTprmu` (`renamedNodes: 32`, `updatedTexts: 26`, `remaining: 0`), `zCJLKUXPAL8o1H6w0iG8Ms` (`renamedNodes: 9`, `updatedTexts: 8`, `remaining: 0`).
+  - Репозиторий: обновлены `18` активных документов и брифов; `0` кириллических кодов вне истории (`changelog.md`, старых строк `test-log.md` и анти-примера в `validate.md:9`); колонка `Проверил человек` в `benchmarks.md` не затронута.
+- **Сквозная симуляция экзамена (`code-snippets`, билет № 1, дубликат `6bETSnBDP4kSBGaZnTRedT`):**
+  - **Артефакты:** [features/code-snippets/brief.md](../../../../../features/code-snippets/brief.md), [flow.mmd](../../../../../features/code-snippets/flow.mmd), FigJam [C48OiZiEXfR2yAk67lcKLM](https://www.figma.com/board/C48OiZiEXfR2yAk67lcKLM) (`A · Browse Snippets` + `B · Inspect and Manage`, `7` экранов, `3` ромба без кода, `16` рёбер).
+  - **Валидатор Script 1 (`brief.md` ↔ `flow.mmd`):** `briefCount: 7`, `mmdCount: 7`, `diamonds: 3`, `edges: 16`, `errors: []`.
+  - **Секция `Code Snippets — mobile` (`2017:567`, `7` экранов `375×812`, `6` стрелок):** после очистки белых заливок `createAutoLayout()` (`3` узла) — `diagonals: []`, `overlaps: []`, `rawFills: 0`, `unstyledTexts: 0`, `smallNotes: 0`, контраст `78/78` `PASS`, тач-зоны `11/11` `>= 44 px`, `textOverflows: []`, `reflow320Overflows: []`, `errors: []`.
+  - **Секция `Code Snippets — web` (`2018:914`, `7` экранов `1440×1024`, `6` стрелок, `WebHeader` + `PageContainer` + `WebSidebar` + `DataTable` `1280 px`):** после очистки `16` белых заливок `createAutoLayout()` и выравнивания `FilterRow` по низу (`counterAxisAlignItems = "MAX"`) — `diagonals: []`, `overlaps: []`, `rawFills: 0`, `unstyledTexts: 0`, `smallNotes: 0`, контраст `176/176` `PASS`, тач-зоны `12/12` `>= 44 px`, `textOverflows: []`, `errors: []`; проверено по `get_screenshot` (`2017:567`, `2018:596`).
+- **Что НЕ проверено (ожидает ручной проверки и «подтверждаю»):** публикация повторной правки `HeaderRow = FILL` внутри мастера `DataTable` (`225:235`) в `X5s743ne0xaIgKKMMCRaTz`, установка `v2.0.2` в Claude Code CLI, живые юзабилити-интервью и 2 новые строки в разделе `## Проверка человеком` ниже (оставлены пустыми по `AGENTS.md`).
+
 ## Проверка человеком
 
 | Пункт проверки | Проверено (да/нет) | Дата | Комментарий |
 |---|---|---|---|
+| `v2.0.2`: перевод основного продукта (`X5s743ne0xaIgKKMMCRaTz`, FigJam `FSnmPb83JJXK1OjSTTprmu` / `zCJLKUXPAL8o1H6w0iG8Ms`, `18` документов) на латинские коды `A–E` | да | 2026-12-19 | подтвердил пользователь |
+| `v2.0.2`: симуляция экзамена `code-snippets` (`brief.md`, FigJam `C48OiZiEXfR2yAk67lcKLM`, `Feature · Code Snippets` в `6bETSnBDP4kSBGaZnTRedT`), новые правила и `0` битых ссылок | да | 2026-12-19 | подтвердил пользователь |
 | `v2.0.1`: `WebSidebar` (`225:234`), `DataTable` (`225:235`), перенумерованный латинскими кодами `study-reminders` (`A1`–`A5` в `brief.md`, FigJam `zkKnOTUNHkdoF5ZlCfbuNK`, обе секции в `6bETSnBDP4kSBGaZnTRedT`), `validate.md` (`0` ошибок) | да | 2026-12-18 | подтвердил пользователь |
 | `v2.0.1`: документация `v2.0.1`, рецепты веба `16–20`, `0` битых ссылок Markdown и финальная проверка | да | 2026-12-18 | подтвердил пользователь |
 | `v2.0.0`: 4 скилла плагина (`product-brainstorming`, `grilling`, `idea-to-flow`, `brace-ds`), `LICENSE`, `README` + установка в Claude Code по чек-листу | да | 2026-12-18 | подтвердил пользователь |

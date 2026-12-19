@@ -1,0 +1,33 @@
+flowchart LR
+  start(["Opened Practice"])
+  subgraph laneA ["A · Browse Snippets"]
+    a1["A1 · Snippets Loading"]
+    loadOk{"Load succeeded?"}
+    hasItems{"Has saved snippets?"}
+    a2["A2 · Snippets Empty"]
+    a3["A3 · Snippets List"]
+    a4["A4 · Snippets Error"]
+  end
+  subgraph laneB ["B · Inspect and Manage"]
+    b1["B1 · Snippet Detail"]
+    b2["B2 · Delete Snippet Confirm"]
+    delOk{"Delete succeeded?"}
+    b3["B3 · Delete Error"]
+  end
+
+  start -->|"tapped Saved Snippets"| a1
+  a1 --> loadOk
+  loadOk -->|"no"| a4
+  a4 -->|"tapped Retry"| a1
+  loadOk -->|"yes"| hasItems
+  hasItems -->|"no"| a2
+  hasItems -->|"yes"| a3
+  a2 -->|"tapped Save from Lesson"| a3
+  a3 -->|"tapped return Statements snippet"| b1
+  b1 -->|"tapped Delete"| b2
+  b2 -->|"tapped Cancel"| b1
+  b2 -->|"tapped Confirm Delete"| delOk
+  delOk -->|"yes"| a3
+  delOk -->|"no"| b3
+  b3 -->|"tapped Retry Delete"| delOk
+  b3 -->|"tapped Back to Detail"| b1

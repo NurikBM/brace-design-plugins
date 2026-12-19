@@ -390,8 +390,8 @@ continueBtn.layoutSizingHorizontal = "FILL";
 
 ```js
 // Inputs: pageId, featureTitle, platform ("mobile"|"web"), laneSpecs, edges
-// laneSpecs: [{ code: "А", title: "Reminders", screens: [{ code: "А1", name: "Enable", when: "tapped Reminders", noteTitle: "Why", noteBody: "...", col: 0, row: 0 }] }]
-// edges: [{ fromCode: "А1", toCode: "А2", caption: "tapped Continue", dir: "H"|"V" }]
+// laneSpecs: [{ code: "A", title: "Reminders", screens: [{ code: "A1", name: "Enable", when: "tapped Reminders", noteTitle: "Why", noteBody: "...", col: 0, row: 0 }] }]
+// edges: [{ fromCode: "A1", toCode: "A2", caption: "tapped Continue", dir: "H"|"V" }]
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
 const page = await figma.getNodeByIdAsync(pageId);
 if (!page || page.type !== "PAGE") throw new Error(`Target page ${pageId} not found`);
@@ -477,7 +477,14 @@ for (const lane of laneSpecs) {
 
 // Dark-only Brace: place Note to the right-top (x = sx + W + 32, y = sy), keeping BOTTOM unobstructed for straight vertical BOTTOM->TOP branches.
 // Use Label text style (14/20) on Meta so all note text stays >= 14 px at 100% zoom.
-const labelStyle = (await figma.getLocalTextStylesAsync()).find(s => s.name === "Label");
+// IMPORTANT: figma.createAutoLayout() initializes fills to opaque #FFFFFF!
+// Always assign fills = [] immediately on every transparent row/column wrapper frame.
+// For multi-lane features where a lane starts beneath an incoming TOP vertical connector:
+//   - Place the lane Heading (e.g. "Дорожка B") in an empty adjacent column left of the connector column.
+//   - For screens with incomingTop: true, place Caption at (sx + W + 32, sy) and Note at (sx + W + 32, sy + cap.height + 16),
+//     checking cap.height + 16 + note.height < H/2 - 24 so outgoing RIGHT->LEFT arrows clear Note.
+const labelStyle = (await figma.getLocalTextStylesAsync()).find(s => s.name === "Label")
+  || await figma.importStyleByKeyAsync("c8f7f8f17a5c1159c9a85ae98febd920855788f4");
 const note = cardComp.createInstance();
     await setProps(note, { Title: scr.noteTitle, Subtitle: scr.noteBody, Meta: scr.noteMeta || `${scr.code} · ${platform}` });
     section.appendChild(note);
@@ -522,7 +529,7 @@ for (const e of edges) {
 
 function findConnectorOverlaps(scope, screens) {
   const boxesOverlap = (a, b) => a && b && a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-  const obstacles = scope.children.filter(c => screens.some(s => s.id === c.id) || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка "));
+  const obstacles = scope.children.filter(c => screens.some(s => s.id === c.id) || c.name.startsWith("Caption ·") || c.name.startsWith("Note ·") || c.name.startsWith("Дорожка "));
   const hits = [];
   for (const conn of scope.children.filter(c => c.type === "CONNECTOR")) {
     const s = conn.connectorStart?.endpointNodeId, e = conn.connectorEnd?.endpointNodeId;
@@ -553,8 +560,11 @@ const ws = webSidebarSet.children.find(v => v.name === "Active=Item2").createIns
 ## 17. Web Pattern: List / `DataTable` (`WebSidebar` + `DataTable`)
 
 ```js
+// Set fills = [] on every createAutoLayout() wrapper frame (FilterRow, KpiRow, TopRow).
+// On FilterRow pairing a labeled Input + Button, set counterAxisAlignItems = "MAX" so the button aligns flush with the input field.
 const dt = dataTableComp.createInstance();
-// Append inside main 9-col column (FILL) or full 1280px Content; override Col1..Col4, R1C1..R3C3, and exposed Row1Badge..Row3Badge
+// Prefer full 1280px width inside Content (until HeaderRow FILL update is re-published in X5s743ne0xaIgKKMMCRaTz);
+// override Col1..Col4, R1C1..R3C3, and exposed Row1Badge..Row3Badge.
 ```
 
 ## 18. Web Pattern: Detail / 3-Column Lesson Workspace

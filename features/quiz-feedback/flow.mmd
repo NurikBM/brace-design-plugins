@@ -1,27 +1,27 @@
 flowchart LR
-  subgraph laneA ["А · Вход"]
-    a1["А1 · 01 Login"]
-    a2["А2 · 10 Sign Up"]
-    a3["А3 · 08 Onboarding"]
+  subgraph laneA ["A · Вход"]
+    a1["A1 · 01 Login"]
+    a2["A2 · 10 Sign Up"]
+    a3["A3 · 08 Onboarding"]
   end
-  subgraph laneB ["Б · Обучение и квиз"]
-    b1["Б1 · 02 Course List"]
-    b2["Б2 · 03 Lesson"]
-    b21["Б2.1 · 15 Lesson AI"]
-    b22["Б2.2 · 13 Exit Modal"]
-    b3["Б3 · 04 Quiz"]
+  subgraph laneB ["B · Обучение и квиз"]
+    b1["B1 · 02 Course List"]
+    b2["B2 · 03 Lesson"]
+    b21["B2.1 · 15 Lesson AI"]
+    b22["B2.2 · 13 Exit Modal"]
+    b3["B3 · 04 Quiz"]
     dQuiz{"Ответ верный?"}
-    b31["Б3.1 · 16 Quiz Feedback"]
-    b32["Б3.2 · 17 Cheat Sheet"]
-    b33["Б3.3 · 18 Quiz Success"]
-    b4["Б4 · 05 Quiz Result"]
+    b31["B3.1 · 16 Quiz Feedback"]
+    b32["B3.2 · 17 Cheat Sheet"]
+    b33["B3.3 · 18 Quiz Success"]
+    b4["B4 · 05 Quiz Result"]
   end
-  subgraph laneP ["П · Практика (ядро)"]
-    p30["П3.0 · Lesson Save (Default)"]
+  subgraph laneP ["C · Практика (ядро)"]
+    p30["C1 · Lesson Save (Default)"]
     dSave{"Сохранить удалось?"}
-    p3["П3 · Lesson Save (Saved)"]
-    p31["П3.1 · Lesson Save (Error)"]
-    p4["П4 · Practice Active"]
+    p3["C2 · Lesson Save (Saved)"]
+    p31["C2.1 · Lesson Save (Error)"]
+    p4["C3 · Practice Active"]
   end
 
   a1 -->|"Нажал «Create account»"| a2

@@ -1,16 +1,16 @@
 flowchart LR
   startTab(["Открыл вкладку Practice"])
-  startQuiz(["Из Б4 · 05 Quiz Result (ошибка)"])
-  subgraph laneP ["П · Практика (ядро)"]
-    g1["Г1 · 06 Practice Empty (Templates)"]
-    b1["Б1 · 02 Course List (Templates)"]
-    p30["П3.0 · Lesson Save (Default)"]
+  startQuiz(["Из B4 · 05 Quiz Result (ошибка)"])
+  subgraph laneP ["C · Практика (ядро)"]
+    g1["E1 · 06 Practice Empty (Templates)"]
+    b1["B1 · 02 Course List (Templates)"]
+    p30["C1 · Lesson Save (Default)"]
     dSave{"Сохранить удалось?"}
-    p3["П3 · Lesson Save (Saved)"]
-    p31["П3.1 · Lesson Save (Error)"]
-    p4["П4 · Practice Active"]
+    p3["C2 · Lesson Save (Saved)"]
+    p31["C2.1 · Lesson Save (Error)"]
+    p4["C3 · Practice Active"]
   end
-  finish(["Перешёл в Б2 Lesson / Б3 Quiz"])
+  finish(["Перешёл в B2 Lesson / B3 Quiz"])
 
   startTab --> g1
   g1 -->|"Нажал «Browse Courses»"| b1
